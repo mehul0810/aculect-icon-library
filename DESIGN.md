@@ -124,6 +124,10 @@ Admin markup and actions are owned by `src/AdminPage.php` and
 `assets/admin.css`. Uploaded-icon DataViews are authored in
 `assets/src/custom-icons-dataviews.js`, then rebuilt into `assets/build/`.
 Bounded native picker behavior uses `assets/bounded-picker.js` and its stylesheet.
+The collection tabs run horizontally at viewport widths up to 781px and
+vertically above that. Match the announced orientation and arrow-key navigation
+to the layout; leave perpendicular arrows to the browser. Resizing must not
+reset the active collection or move focus away from its tab.
 The initial request returns Core collection tabs and the first bounded icon
 page together. Subsequent requests return just the selected page.
 If initial artwork cannot load, retain the authorized collection tabs alongside
