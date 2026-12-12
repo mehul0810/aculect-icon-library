@@ -101,7 +101,16 @@
 					loading ? h('div', { role: 'status', 'aria-label': __('Loading…'), className: 'icon-library-picker-loading' }, h(wp.components.Spinner)) : null,
 					!loading && !error && !items.length ? h('p', null, __('No results found.')) : null,
 					!loading && !error ? h('div', { className: 'wp-block-icon__inserter-grid-icons-list', 'aria-label': __('Icon library') }, items.map(function (icon) {
-						return h(wp.components.Button, { key: icon.name, ref: icon.name === props.value ? selectedButton : undefined, className: 'wp-block-icon__inserter-grid-icons-list-item', variant: icon.name === props.value ? 'primary' : undefined, __next40pxDefaultSize: true, onClick: function () { props.onSelect(icon); } },
+						var isCurrent = icon.name === props.value;
+						return h(wp.components.Button, {
+							key: icon.name,
+							ref: isCurrent ? selectedButton : undefined,
+							'aria-current': isCurrent ? 'true' : undefined,
+							className: 'wp-block-icon__inserter-grid-icons-list-item',
+							variant: isCurrent ? 'primary' : undefined,
+							__next40pxDefaultSize: true,
+							onClick: function () { props.onSelect(icon); }
+						},
 							h('span', { className: 'wp-block-icon__inserter-grid-icons-list-item-icon' }, h(wp.element.RawHTML, null, icon.content)), h('span', { className: 'wp-block-icon__inserter-grid-icons-list-item-title' }, icon.label));
 					})) : null,
 					!loading && !error && result && result.total ? h('div', { className: 'icon-library-picker-pagination' },

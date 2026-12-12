@@ -5,8 +5,7 @@ const vm = require('node:vm');
 const { createGate, pagePath } = require('../assets/bounded-picker.js');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-for (const recovery of ['offline-retry', 'asset-retry', 'asset-switch']) {
-test('bootstrap recovery keeps the appropriate collection controls: ' + recovery, async () => {
+function openPicker(value = '') {
 	const requests = [];
 	const listeners = {};
 	const focused = [];
@@ -80,12 +79,48 @@ test('bootstrap recovery keeps the appropriate collection controls: ' + recovery
 	}
 	const IconEdit = wrapped(() => null)({ name: 'core/icon' }).type;
 	const edit = runner(IconEdit);
-	const props = { isSelected: true, attributes: { icon: '' }, Original: () => null, setAttributes() {} };
+	const props = { isSelected: true, attributes: { icon: value }, Original: () => null, setAttributes() {} };
 	edit.render(props);
-	listeners.click({ target: { closest: () => ({ getAttribute: () => 'Choose icon', closest: () => ({}) }) }, preventDefault() {}, stopPropagation() {} });
-	const Picker = find(edit.render(props), node => node.type && node.type.name === 'Picker').type;
-	const picker = runner(Picker);
-	const pickerProps = { value: '', onClose() {}, onSelect() {} };
+	listeners.click({ target: { closest: () => ({ getAttribute: () => value ? 'Replace' : 'Choose icon', closest: () => ({}) }) }, preventDefault() {}, stopPropagation() {} });
+	const modal = find(edit.render(props), node => node.type && node.type.name === 'Picker');
+	return { picker: runner(modal.type), pickerProps: modal.props, edit, requests, find, focused, media, get orientationListener() { return orientationListener; } };
+}
+
+test('Replace only marks the saved icon current, even on later pages and filtered results', async t => {
+	t.mock.timers.enable({ apis: ['setTimeout'] });
+	const { picker, pickerProps, edit, requests, find } = openPicker('external/two');
+	const render = () => picker.render(pickerProps);
+	const other = { name: 'another/two', label: 'Two', content: '<svg />' };
+	const saved = { name: 'external/two', label: 'Two', content: '<svg />' };
+	render();
+	await tick();
+	assert.equal(new URL(requests[0].options.path, 'https://example.test').searchParams.get('selected'), saved.name);
+	requests[0].resolve({ collections: [], collection: '', items: [other, saved], total: 50, page: 2, per_page: 48, total_pages: 2 });
+	await tick();
+	const tree = render();
+	const tile = find(tree, node => node.props.key === saved.name);
+	assert.equal(tile.props['aria-current'], 'true');
+	assert.equal(tile.children[1].children[0], 'Two');
+	assert.equal(tile.props.variant, 'primary');
+	assert.equal(find(tree, node => node.props.key === other.name).props['aria-current'], undefined);
+	find(tree, node => node.type === 'search').props.onChange('another');
+	render();
+	t.mock.timers.tick(250);
+	render();
+	await tick();
+	requests[1].resolve({ items: [other], total: 1, page: 1, per_page: 48, total_pages: 1 });
+	await tick();
+	const filtered = render();
+	assert.ok(find(filtered, node => node.props.key === other.name));
+	assert.equal(find(filtered, node => node.props['aria-current']), null);
+	assert.equal(find(filtered, node => node.props.role === 'tab' && node.props['aria-selected']).props.id, 'ail-tab-all');
+	picker.unmount(); edit.unmount();
+});
+
+for (const recovery of ['offline-retry', 'asset-retry', 'asset-switch']) {
+test('bootstrap recovery keeps the appropriate collection controls: ' + recovery, async () => {
+	const harness = openPicker();
+	const { picker, pickerProps, edit, requests, find, focused, media } = harness;
 	let tree = picker.render(pickerProps);
 	await tick();
 	assert.equal(requests.length, 1);
@@ -120,6 +155,7 @@ test('bootstrap recovery keeps the appropriate collection controls: ' + recovery
 	assert.equal(requests.length, 2, 'the successful open needs one request; the failed attempt adds one retry');
 	assert.equal(find(tree, node => node.props.role === 'tab' && node.props.id === 'ail-tab-' + targetCollection).props['aria-selected'], true);
 	assert.ok(find(tree, node => node.type === 'button' && node.children[1] && node.children[1].children[0] === 'One'));
+	assert.equal(find(tree, node => node.props['aria-current']), null);
 	find(tree, node => node.type === 'button' && node.children[0] === 'Next').props.onClick();
 	picker.render(pickerProps);
 	await tick();
@@ -141,7 +177,7 @@ test('bootstrap recovery keeps the appropriate collection controls: ' + recovery
 	});
 	activeTab().props.onKeyDown(key('ArrowRight'));
 	assert.equal(consumed, false, 'vertical tabs do not consume horizontal arrows');
-	media.matches = true; orientationListener();
+	media.matches = true; harness.orientationListener();
 	tree = picker.render(pickerProps);
 	assert.equal(tablist().props['aria-orientation'], 'horizontal');
 	assert.equal(activeTab().props.id, 'ail-tab-' + targetCollection, 'resize preserves the selection');
@@ -150,7 +186,7 @@ test('bootstrap recovery keeps the appropriate collection controls: ' + recovery
 	activeTab().props.onKeyDown(key('ArrowRight'));
 	assert.equal(consumed, true, 'horizontal arrow navigates horizontal tabs');
 	picker.unmount(); edit.unmount();
-	assert.equal(orientationListener, undefined);
+	assert.equal(harness.orientationListener, undefined);
 });
 }
 

@@ -131,6 +131,8 @@ The collection tabs run horizontally at viewport widths up to 781px and
 vertically above that. Match the announced orientation and arrow-key navigation
 to the layout; leave perpendicular arrows to the browser. Resizing must not
 reset the active collection or move focus away from its tab.
+Only the tile matching the saved icon identifier has `aria-current="true"`.
+When the current page or filter hides it, no other tile inherits that state.
 The initial request returns Core collection tabs and the first bounded icon
 page together. Subsequent requests return just the selected page.
 If initial artwork cannot load, retain the authorized collection tabs alongside
