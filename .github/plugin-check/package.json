@@ -4,13 +4,14 @@
   "version": "1.0.0",
   "description": "Pinned runtime for the GitHub Actions Plugin Check job.",
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=24.18.0",
+    "npm": ">=11.16.0"
   },
   "dependencies": {
-    "@wordpress/env": "11.15.0"
+    "@wordpress/env": "12.3.0"
   },
   "overrides": {
-    "@wp-playground/cli": "3.1.54",
-    "qs": "6.16.0"
+    "@wp-playground/cli": "3.1.68",
+    "qs": "6.17.2"
   }
 }
