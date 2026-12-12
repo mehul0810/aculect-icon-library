@@ -37,8 +37,9 @@ request.
 
 ## Development Setup
 
-Requirements are WordPress 7.1+, PHP 7.4+, Composer, Node.js 20.19+, and
-npm 10.2.3+.
+Requirements are WordPress 7.1+, PHP 7.4+, Composer, and the Node.js 24
+version in `.nvmrc` with its bundled npm 11. Run `nvm install` and `nvm use`
+from the project root to match CI.
 Deterministic ZIP packaging additionally requires a build PHP whose Zip extension
 provides `ZipArchive::setMtimeName()`. A PHP 7.4 test environment with an older
 Zip extension can set `ICON_LIBRARY_BUILD_PHP=/path/to/build-php` when running
@@ -51,7 +52,7 @@ checkout whose root contains `wp-includes/blocks.php`.
 
 ```bash
 composer install
-npm ci
+npm ci --ignore-scripts --prefer-offline
 WP_CORE_DIR=/path/to/wordpress composer check
 npm run test:js
 npm run build
