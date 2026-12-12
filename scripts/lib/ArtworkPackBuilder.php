@@ -15,19 +15,32 @@ final class ArtworkPackBuilder {
 	/**
 	 * Encodes relative paths mapped to exact SVG byte strings.
 	 *
-	 * @param array $records Artwork indexed by relative path.
+	 * @param array  $records Artwork indexed by relative path.
+	 * @param string $family Family slug for the measured compression order.
 	 * @return string Packed, seekable JSON.
 	 * @throws RuntimeException When artwork cannot be represented safely.
 	 */
-	public static function build( $records ) {
+	public static function build( $records, $family = '' ) {
 		foreach ( $records as $path => $content ) {
 			if ( ! ArtworkPack::is_valid_path( $path ) || ! is_string( $content ) || '' === $content ) {
 				throw new RuntimeException( 'Invalid artwork record.' );
 			}
 		}
-		// Place similar SVG prefixes within the ZIP compressor's sliding window.
-		// Identical strings share an offset; bucket order below is path-stable.
-		asort( $records, SORT_STRING );
+		// Keep styles of the same icon in the ZIP compressor's sliding window.
+		// Measured exceptions compress better by style directory or SVG prefix.
+		if ( 'font-awesome' === $family ) {
+			ksort( $records, SORT_STRING );
+		} elseif ( 'rune' === $family || 'tabler-icons' === $family ) {
+			asort( $records, SORT_STRING );
+		} else {
+			uksort(
+				$records,
+				static function ( $left, $right ) {
+					$order = strcmp( basename( $left ), basename( $right ) );
+					return 0 === $order ? strcmp( $left, $right ) : $order;
+				}
+			);
+		}
 		$buckets = array_fill( 0, ArtworkPack::BUCKETS, array() );
 		$unique  = array();
 		$art     = '[';

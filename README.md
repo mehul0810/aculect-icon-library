@@ -342,7 +342,8 @@ proof. Historical review notes do not establish present release readiness.
 `composer package` creates one versioned bundled ZIP in `build/` from an explicit
 production allowlist. It includes all ten supported families, manifest assets,
 license and exclusion material, and Heroicons aliases. The packager groups
-similar SVGs for compression without rewriting their bytes. It verifies that
+styles of the same icon by filename unless the family compresses better in
+path or SVG order. It does not rewrite SVG bytes. It verifies that
 the shared index restores every source record and saved name. The archive includes
 deterministic `data/package-profile.json` metadata. `--bridge` is unsupported.
 Packaging does not publish or deploy the artifact.

@@ -140,9 +140,13 @@ class ArtworkPackTest extends TestCase {
 		for ( $i = 0; $i <= ArtworkPack::BUCKETS; $i++ ) {
 			$records[ $i . '.svg' ] = '<svg/>';
 		}
-		$pack = ArtworkPackBuilder::build( $records );
-		$this->assertSame( $pack, ArtworkPackBuilder::build( array_reverse( $records, true ) ) );
-		$this->assertSame( 1, substr_count( $pack, '"<svg/>"' ) );
+		$records['outline/a.svg'] = '<svg>outline</svg>';
+		$records['solid/a.svg']   = '<svg>solid</svg>';
+		foreach ( array( 'heroicons', 'font-awesome', 'rune', 'tabler-icons' ) as $family ) {
+			$pack = ArtworkPackBuilder::build( $records, $family );
+			$this->assertSame( $pack, ArtworkPackBuilder::build( array_reverse( $records, true ), $family ) );
+			$this->assertSame( 1, substr_count( $pack, '"<svg/>"' ) );
+		}
 		$this->expectException( RuntimeException::class );
 		ArtworkPackBuilder::build( array( 'invalid.svg' => array() ) + $records );
 	}

@@ -199,7 +199,7 @@ foreach ( glob( $icons_root . '/*/manifest.json' ) as $manifest_path ) {
 		}
 	}
 	try {
-		$generated_files[ 'assets/icons/' . $collection . '/artwork.json' ] = ArtworkPackBuilder::build( $artwork );
+		$generated_files[ 'assets/icons/' . $collection . '/artwork.json' ] = ArtworkPackBuilder::build( $artwork, $collection );
 	} catch ( RuntimeException $exception ) {
 		fwrite( STDERR, sprintf( "Artwork pack is invalid: %s (%s)\n", $collection, $exception->getMessage() ) );
 		exit( 1 );
