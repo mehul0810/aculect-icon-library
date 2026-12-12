@@ -20,6 +20,10 @@ if ( count( $argv ) > 1 ) {
 	exit( 1 );
 }
 
+// Load the same guarded artwork format used by the WordPress runtime.
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', $root . '/' );
+}
 require_once __DIR__ . '/lib/CollectionBuild.php';
 require_once $root . '/src/ArtworkPack.php';
 require_once __DIR__ . '/lib/ArtworkPackBuilder.php';
