@@ -123,8 +123,11 @@ The following filters are available for integrations:
 ## Manifest Shape
 
 Source manifests live under `assets/icons/{collection}/manifest.json`.
-The production ZIP stores shared fields in `catalog-index.json` and compact
-manifest fields in the same order. Use `ManifestLoader::get_manifest()` or
+The production ZIP stores labels and byte locations in `catalog-index.json`.
+Each label has a 12-character hex prefix (seven digits for the offset, five
+for the length) for a direct read from the local artwork array. The manifest
+stores the full SHA-256 digests together as Base64, in catalog order.
+Use `ManifestLoader::get_manifest()` or
 the `icon_library_icon_manifest` filter rather than parsing packaged JSON.
 Both expose the source schema, including each icon's IDs and checksum:
 

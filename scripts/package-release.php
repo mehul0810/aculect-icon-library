@@ -6,7 +6,6 @@
  */
 
 use IconLibrary\Build\CollectionBuild;
-use IconLibrary\Build\ArtworkPackBuilder;
 use IconLibrary\Build\BundledIndexBuilder;
 
 $root = dirname( __DIR__ );
@@ -147,34 +146,7 @@ foreach ( glob( $icons_root . '/*/manifest.json' ) as $manifest_path ) {
 		}
 		exit( 1 );
 	}
-	try {
-		list( $catalog, $compact_manifest ) = BundledIndexBuilder::build( $manifest );
-	} catch ( RuntimeException $exception ) {
-		fwrite( STDERR, $exception->getMessage() . "\n" );
-		exit( 1 );
-	}
-	$generated_files[ 'assets/icons/' . $collection . '/catalog-index.json' ] = $catalog;
-	$json_names = array( 'manifest.json', 'metadata.json' );
-	if ( file_exists( $base . '/exclusions.json' ) || is_link( $base . '/exclusions.json' ) ) {
-		$json_names[] = 'exclusions.json';
-	}
-	foreach ( $json_names as $json_name ) {
-		$json_path = 'assets/icons/' . $collection . '/' . $json_name;
-		$decoded   = 'manifest.json' === $json_name ? (object) $compact_manifest : json_decode( file_get_contents( $source_file( $json_name ) ) );
-		if ( JSON_ERROR_NONE !== json_last_error() || ! is_object( $decoded ) ) {
-			fwrite( STDERR, "Invalid bundled JSON: $json_path\n" );
-			exit( 1 );
-		}
-		$compact = json_encode( $decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
-		if ( JSON_ERROR_NONE !== json_last_error() || ! is_string( $compact ) ) {
-			fwrite( STDERR, "Invalid bundled JSON: $json_path\n" );
-			exit( 1 );
-		}
-		$generated_files[ $json_path ] = $compact . "\n";
-	}
-	$files['.'][]               = 'assets/icons/' . $collection . '/LICENSE';
-	$profile['icon_families'][] = $collection;
-	$artwork                    = array();
+	$artwork = array();
 	foreach ( $manifest['icons'] as $icon ) {
 		if ( empty( $icon['path'] ) || false !== strpos( $icon['path'], '..' ) ) {
 			fwrite( STDERR, "Manifest contains an unsafe icon path.\n" );
@@ -199,11 +171,33 @@ foreach ( glob( $icons_root . '/*/manifest.json' ) as $manifest_path ) {
 		}
 	}
 	try {
-		$generated_files[ 'assets/icons/' . $collection . '/artwork.json' ] = ArtworkPackBuilder::build( $artwork, $collection );
+		list( $catalog, $compact_manifest, $pack ) = BundledIndexBuilder::build( $manifest, $artwork );
 	} catch ( RuntimeException $exception ) {
-		fwrite( STDERR, sprintf( "Artwork pack is invalid: %s (%s)\n", $collection, $exception->getMessage() ) );
+		fwrite( STDERR, $exception->getMessage() . "\n" );
 		exit( 1 );
 	}
+	$generated_files[ 'assets/icons/' . $collection . '/catalog-index.json' ] = $catalog;
+	$generated_files[ 'assets/icons/' . $collection . '/artwork.json' ]       = $pack;
+	$json_names = array( 'manifest.json', 'metadata.json' );
+	if ( file_exists( $base . '/exclusions.json' ) || is_link( $base . '/exclusions.json' ) ) {
+		$json_names[] = 'exclusions.json';
+	}
+	foreach ( $json_names as $json_name ) {
+		$json_path = 'assets/icons/' . $collection . '/' . $json_name;
+		$decoded   = 'manifest.json' === $json_name ? (object) $compact_manifest : json_decode( file_get_contents( $source_file( $json_name ) ) );
+		if ( JSON_ERROR_NONE !== json_last_error() || ! is_object( $decoded ) ) {
+			fwrite( STDERR, "Invalid bundled JSON: $json_path\n" );
+			exit( 1 );
+		}
+		$compact = json_encode( $decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+		if ( JSON_ERROR_NONE !== json_last_error() || ! is_string( $compact ) ) {
+			fwrite( STDERR, "Invalid bundled JSON: $json_path\n" );
+			exit( 1 );
+		}
+		$generated_files[ $json_path ] = $compact . "\n";
+	}
+	$files['.'][]               = 'assets/icons/' . $collection . '/LICENSE';
+	$profile['icon_families'][] = $collection;
 }
 
 sort( $profile['icon_families'] );

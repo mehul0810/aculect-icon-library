@@ -7,6 +7,7 @@
 
 namespace IconLibrary\Build;
 
+use IconLibrary\ArtworkPack;
 use IconLibrary\BundledIconIndex;
 use IconLibrary\IconNameIndex;
 use RuntimeException;
@@ -17,23 +18,29 @@ final class BundledIndexBuilder {
 	 * Compile the index and verify all original fields in their original order.
 	 *
 	 * @param array $manifest Validated family manifest.
-	 * @return array Index JSON and compact manifest.
+	 * @param array $artwork Exact SVG bytes keyed by path.
+	 * @return array Index JSON, compact manifest and seekable artwork.
 	 * @throws RuntimeException If the production format cannot reproduce the source.
 	 */
-	public static function build( $manifest ) {
-		$slug       = $manifest['slug'];
-		$icons      = $manifest['icons'];
-		$items      = array();
-		$aliases    = array();
-		$keywords   = array();
-		$sets       = array();
-		$categories = array();
+	public static function build( $manifest, $artwork ) {
+		$slug                     = $manifest['slug'];
+		$icons                    = $manifest['icons'];
+		list( $locations, $body ) = ArtworkPackBuilder::build( $artwork, $slug );
+		$items                    = array();
+		$aliases                  = array();
+		$keywords                 = array();
+		$sets                     = array();
+		$categories               = array();
 		foreach ( $icons as $icon ) {
-			$name                               = $icon['coreIconName'];
-			$suffix                             = substr( $name, strlen( $slug ) + 1 );
-			$stem                               = basename( $icon['path'], '.svg' );
-			$items[ $icon['variant'] ][ $stem ] = $icon['label'];
-			$category                           = array_search( $icon['categories'], $sets, true );
+			$name   = $icon['coreIconName'];
+			$suffix = substr( $name, strlen( $slug ) + 1 );
+			$stem   = basename( $icon['path'], '.svg' );
+			if ( ! isset( $locations[ $icon['path'] ] ) ) {
+				throw new RuntimeException( 'Missing or repeated artwork path: ' . $name );
+			}
+			$items[ $icon['variant'] ][ $stem ] = $locations[ $icon['path'] ] . $icon['label'];
+			unset( $locations[ $icon['path'] ] );
+			$category = array_search( $icon['categories'], $sets, true );
 			if ( false === $category ) {
 				$category = count( $sets );
 				$sets[]   = $icon['categories'];
@@ -54,6 +61,7 @@ final class BundledIndexBuilder {
 			'slug'    => $slug,
 			'items'   => $items,
 			'aliases' => $aliases,
+			'legacy'  => $locations,
 		);
 		$json = json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 		if ( ! is_string( $json ) ) {
@@ -65,7 +73,7 @@ final class BundledIndexBuilder {
 			'sets'       => $sets,
 			'categories' => $categories,
 			'keywords'   => $keywords,
-			'sha256'     => implode( '', array_column( $icons, 'sha256' ) ),
+			'sha256'     => base64_encode( hex2bin( implode( '', array_column( $icons, 'sha256' ) ) ) ),
 		);
 		$index             = new BundledIconIndex( $slug, $json );
 		if ( $index->manifest_icons( $manifest['icons'] ) !== $icons ) {
@@ -79,6 +87,7 @@ final class BundledIndexBuilder {
 				}
 			}
 		}
-		return array( $json, $manifest );
+		$header = json_encode( array( ArtworkPack::VERSION, $manifest['icons']['index'], strlen( $body ) ) );
+		return array( $json, $manifest, '[' . $header . ",\n" . $body . "]\n" );
 	}
 }

@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Keeps one ordered lookup per bundled family; no SVG reads are needed here. */
 final class BundledIconIndex {
-	public const VERSION = 1;
+	public const VERSION = 2;
 
 	/** Collection slug.
 	 *
@@ -21,7 +21,7 @@ final class BundledIconIndex {
 	 */
 	private $slug;
 
-	/** Ordered variant => stem => label entries.
+	/** Ordered variant => stem => location and label entries.
 	 *
 	 * @var array
 	 */
@@ -32,6 +32,12 @@ final class BundledIconIndex {
 	 * @var array
 	 */
 	private $aliases;
+
+	/** Legacy artwork files without a picker row.
+	 *
+	 * @var array
+	 */
+	private $legacy;
 
 	/** Identifies the generated manifest/index pair, not an artwork checksum.
 	 *
@@ -47,7 +53,7 @@ final class BundledIconIndex {
 	 */
 	public function __construct( $slug, $json ) {
 		$data = json_decode( $json, true, 5 );
-		if ( self::VERSION !== ( $data['version'] ?? null ) || ( $data['slug'] ?? null ) !== $slug || ! is_array( $data['items'] ?? null ) || ! is_array( $data['aliases'] ?? null ) ) {
+		if ( self::VERSION !== ( $data['version'] ?? null ) || ( $data['slug'] ?? null ) !== $slug || ! is_array( $data['items'] ?? null ) || ! is_array( $data['aliases'] ?? null ) || ! is_array( $data['legacy'] ?? null ) ) {
 			return;
 		}
 		foreach ( $data['items'] as $variant => $group ) {
@@ -58,7 +64,39 @@ final class BundledIconIndex {
 		$this->slug    = $slug;
 		$this->items   = $data['items'];
 		$this->aliases = $data['aliases'];
+		$this->legacy  = $data['legacy'];
 		$this->digest  = hash( 'crc32b', $json );
+	}
+
+	/**
+	 * Test the binding on either the pack header or the compact manifest.
+	 *
+	 * @param mixed $digest Catalog digest.
+	 * @return bool
+	 */
+	public function matches( $digest ) {
+		return null !== $this->digest && $digest === $this->digest;
+	}
+
+	/**
+	 * Resolve a complete key without scanning any other rows or SVGs.
+	 *
+	 * @param string $path Validated, exact relative SVG path.
+	 * @return array|null Offset and length relative to the SVG array.
+	 */
+	public function location( $path ) {
+		$record = $this->legacy[ $path ] ?? null;
+		if ( null === $record ) {
+			$parts = explode( '/', substr( $path, 0, -4 ), 2 );
+			if ( ! isset( $parts[1] ) ) {
+				return null;
+			}
+			$record = $this->items[ $parts[0] ][ $parts[1] ] ?? null;
+		}
+		if ( ! is_string( $record ) || ! preg_match( '/^[0-9a-f]{12}/', $record ) ) {
+			return null;
+		}
+		return array( hexdec( substr( $record, 0, 7 ) ), hexdec( substr( $record, 7, 5 ) ) );
 	}
 
 	/**
@@ -75,12 +113,13 @@ final class BundledIconIndex {
 		foreach ( $items as $variant => $group ) {
 			$directory = $variant . '/';
 			$suffix    = '-' . $variant;
-			foreach ( $group as $stem => $label ) {
-				if ( ! is_string( $label ) || ! preg_match( '/^[a-z0-9][a-z0-9_-]*$/D', (string) $stem ) ) {
+			foreach ( $group as $stem => $record ) {
+				if ( ! is_string( $record ) || strlen( $record ) <= ArtworkPack::LOCATION_BYTES || ! preg_match( '/^[a-z0-9][a-z0-9_-]*$/D', (string) $stem ) ) {
 					return null;
 				}
-				$path = $directory . $stem . '.svg';
-				$name = $prefix . $stem . $suffix;
+				$label = substr( $record, ArtworkPack::LOCATION_BYTES );
+				$path  = $directory . $stem . '.svg';
+				$name  = $prefix . $stem . $suffix;
 				if ( null === $columns ) {
 					$rows[] = array( $name, $label, $variant, $path );
 					continue;
@@ -150,15 +189,20 @@ final class BundledIconIndex {
 	 * @return array|null
 	 */
 	public function manifest_icons( $columns ) {
-		if ( null === $this->items || ( $columns['index'] ?? null ) !== $this->digest ) {
+		if ( ! $this->matches( $columns['index'] ?? null ) ) {
 			return null;
 		}
 		$count = array_sum( array_map( 'count', $this->items ) );
 		if ( ! is_array( $columns['sets'] ?? null ) || ! is_array( $columns['categories'] ?? null ) || count( $columns['categories'] ) !== $count ||
 			! is_array( $columns['keywords'] ?? null ) || count( $columns['keywords'] ) !== $count ||
-			! is_string( $columns['sha256'] ?? null ) || strlen( $columns['sha256'] ) !== $count * 64 || 1 !== preg_match( '/^[a-f0-9]+$/D', $columns['sha256'] ) ) {
+			! is_string( $columns['sha256'] ?? null ) || strlen( $columns['sha256'] ) !== 4 * (int) ceil( $count * 32 / 3 ) ) {
 			return null;
 		}
+		$hashes = base64_decode( $columns['sha256'], true );
+		if ( false === $hashes || strlen( $hashes ) !== $count * 32 || base64_encode( $hashes ) !== $columns['sha256'] ) {
+			return null;
+		}
+		$columns['sha256'] = bin2hex( $hashes );
 		return $this->rows( $this->items, $columns );
 	}
 }

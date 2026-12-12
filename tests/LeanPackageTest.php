@@ -115,15 +115,24 @@ class LeanPackageTest extends TestCase {
 			}
 			$pack = json_decode( $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/artwork.json' ), true );
 			$this->assertIsArray( $pack );
-			$this->assertCount( \IconLibrary\ArtworkPack::BUCKETS + 2, $pack );
+			$this->assertCount( 2, $pack );
 			$this->assertCount( 3, $pack[0] );
 			$this->assertSame( \IconLibrary\ArtworkPack::VERSION, $pack[0][0] );
-			$mapped = array();
-			foreach ( array_slice( $pack, 1, \IconLibrary\ArtworkPack::BUCKETS ) as $bucket_number => $bucket ) {
-				foreach ( $bucket as $path => $offset ) {
+			$json = $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/catalog-index.json' );
+			$this->assertSame( hash( 'crc32b', $json ), $pack[0][1] );
+			$index   = new \IconLibrary\BundledIconIndex( $family, $json );
+			$catalog = json_decode( $json, true );
+			$mapped  = array();
+			foreach ( $catalog['legacy'] as $path => $record ) {
+				$this->assertSame( \IconLibrary\ArtworkPack::LOCATION_BYTES, strlen( $record ) );
+				$mapped[ $path ] = $index->location( $path );
+			}
+			foreach ( $catalog['items'] as $variant => $group ) {
+				foreach ( $group as $stem => $record ) {
+					$path = $variant . '/' . $stem . '.svg';
 					$this->assertArrayNotHasKey( $path, $mapped );
-					$this->assertSame( $bucket_number, \IconLibrary\ArtworkPack::bucket( $path ) );
-					$mapped[ $path ] = $offset;
+					$this->assertNotNull( $index->location( $path ) );
+					$mapped[ $path ] = $index->location( $path );
 				}
 			}
 			ksort( $records );

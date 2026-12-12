@@ -17,7 +17,7 @@ final class ArtworkPackBuilder {
 	 *
 	 * @param array  $records Artwork indexed by relative path.
 	 * @param string $family Family slug for the measured compression order.
-	 * @return string Packed, seekable JSON.
+	 * @return array Fixed-width locations by path, and a JSON array of SVG strings.
 	 * @throws RuntimeException When artwork cannot be represented safely.
 	 */
 	public static function build( $records, $family = '' ) {
@@ -41,9 +41,9 @@ final class ArtworkPackBuilder {
 				}
 			);
 		}
-		$buckets = array_fill( 0, ArtworkPack::BUCKETS, array() );
-		$unique  = array();
-		$art     = '[';
+		$locations = array();
+		$unique    = array();
+		$art       = '[';
 		foreach ( $records as $path => $content ) {
 			$digest = hash( 'sha256', $content );
 			if ( isset( $unique[ $digest ] ) && $unique[ $digest ]['content'] !== $content ) {
@@ -64,24 +64,15 @@ final class ArtworkPackBuilder {
 				);
 				$art              .= $encoded;
 			}
-			$buckets[ ArtworkPack::bucket( $path ) ][ $path ] = array( $unique[ $digest ]['offset'], $unique[ $digest ]['length'] );
-		}
-		$art   .= ']';
-		$lines  = '';
-		$starts = array( 0 );
-		foreach ( $buckets as $bucket ) {
-			ksort( $bucket, SORT_STRING );
-			$line = json_encode( (object) $bucket, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
-			if ( ! is_string( $line ) || strlen( $line ) + 2 > ArtworkPack::MAX_BUCKET_BYTES ) {
-				throw new RuntimeException( 'Artwork index bucket exceeds format limits.' );
+			$record = $unique[ $digest ];
+			// One fixed prefix per label keeps PHP from allocating a nested array per icon.
+			$location = sprintf( '%07x%05x', $record['offset'], $record['length'] );
+			if ( strlen( $location ) !== ArtworkPack::LOCATION_BYTES ) {
+				throw new RuntimeException( 'Artwork location exceeds format limits.' );
 			}
-			$lines   .= $line . ",\n";
-			$starts[] = strlen( $lines );
+			$locations[ $path ] = $location;
 		}
-		$header = json_encode( array( ArtworkPack::VERSION, $starts, strlen( $art ) ), JSON_UNESCAPED_SLASHES );
-		if ( ! is_string( $header ) ) {
-			throw new RuntimeException( 'Artwork header could not be encoded.' );
-		}
-		return '[' . $header . ",\n" . $lines . $art . "]\n";
+		ksort( $locations, SORT_STRING );
+		return array( $locations, $art . ']' );
 	}
 }

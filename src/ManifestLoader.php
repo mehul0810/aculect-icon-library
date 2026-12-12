@@ -381,8 +381,8 @@ class ManifestLoader {
 	private function get_pack( $slug ) {
 		if ( ! array_key_exists( $slug, $this->packs ) ) {
 			$directory            = $this->base_dir . $slug;
-			$path                 = $directory . '/artwork.json';
-			$this->packs[ $slug ] = file_exists( $path ) || is_link( $path ) ? new ArtworkPack( $directory ) : null;
+			$index                = $this->bundled_index( $slug );
+			$this->packs[ $slug ] = $index ? new ArtworkPack( $directory, $index ) : null;
 		}
 		return $this->packs[ $slug ];
 	}
