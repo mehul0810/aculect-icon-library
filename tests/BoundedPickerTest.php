@@ -52,13 +52,19 @@ class BoundedPickerTest extends TestCase {
 	}
 
 	public function test_selected_late_icon_and_search_never_load_unrelated_artwork() {
+		// The selected icon is already registered. Only a different search
+		// result should add one read to the final page's 25.
 		$core = $this->fixture( 26 );
 		$data = $core->get_picker_page( 'bounded-solid', '', 0, 48, 'bounded-solid/item-120' );
 		$this->assertSame( 3, $data['page'] );
 		$this->assertCount( 25, $data['items'] );
+		$selected = $data['items'][24];
 		$data = $core->get_picker_page( '', 'ITEM-120', 0, 48 );
 		$this->assertSame( 1, $data['total'] );
 		$this->assertSame( 'bounded-solid/item-120', $data['items'][0]['name'] );
+		$this->assertSame( $selected, $data['items'][0] );
+		$data = $core->get_picker_page( '', 'ITEM-001', 0, 48 );
+		$this->assertSame( array( 'bounded-solid/item-001' ), array_column( $data['items'], 'name' ) );
 	}
 
 	public function test_disabled_collection_stays_absent_and_external_provider_is_preserved() {

@@ -1103,27 +1103,8 @@ class CoreIconRegistrar {
 		}
 
 		$core_icon_name = sanitize_text_field( $icon['coreIconName'] );
-		$file_path      = $this->collection_registry->get_svg_path( $collection_slug, $icon['path'] );
-		$svg_content    = null === $file_path ? $this->collection_registry->get_svg_content( $collection_slug, $icon['path'] ) : null;
-
-		if ( 0 !== strpos( $core_icon_name, $collection_slug . '/' ) || ( null === $file_path && ( ! is_string( $svg_content ) || '' === trim( $svg_content ) ) ) ) {
+		if ( 0 !== strpos( $core_icon_name, $collection_slug . '/' ) ) {
 			return;
-		}
-
-		$icon_args = array(
-			'label' => sanitize_text_field( $icon['label'] ),
-		);
-
-		if ( $this->is_core_incompatible_icon( $collection_slug, $icon ) ) {
-			$content = $this->get_marked_stroked_content( $collection_slug, $icon['path'] );
-			if ( null === $content ) {
-				return;
-			}
-			$icon_args['content'] = $content;
-		} elseif ( null !== $file_path ) {
-			$icon_args['file_path'] = $file_path;
-		} else {
-			$icon_args['content'] = $svg_content;
 		}
 
 		if ( $style_slug ) {
@@ -1141,8 +1122,27 @@ class CoreIconRegistrar {
 			}
 		}
 
+		$icon_args = array( 'label' => sanitize_text_field( $icon['label'] ) );
+		$stroked   = $this->is_core_incompatible_icon( $collection_slug, $icon );
+		$file_path = $stroked ? null : $this->collection_registry->get_svg_path( $collection_slug, $icon['path'] );
+		if ( null !== $file_path ) {
+			$icon_args['file_path'] = $file_path;
+		} else {
+			$content = $stroked ? $this->get_marked_stroked_content( $collection_slug, $icon['path'] ) : $this->collection_registry->get_svg_content( $collection_slug, $icon['path'] );
+			if ( ! is_string( $content ) || '' === trim( $content ) ) {
+				return;
+			}
+			$icon_args['content'] = $content;
+		}
+
 		$this->registered_icons[ $core_icon_name ] = (bool) wp_register_icon( $core_icon_name, $icon_args );
 		if ( $this->registered_icons[ $core_icon_name ] ) {
+			// Core sanitizes inline artwork on registration. Track that exact value
+			// for ownership checks on blog switches, without hydrating file paths.
+			if ( isset( $icon_args['content'], $registry ) && method_exists( $registry, 'get_registered_icon' ) ) {
+				$registered           = $registry->get_registered_icon( $core_icon_name );
+				$icon_args['content'] = $registered['content'] ?? $icon_args['content'];
+			}
 			$this->owned_icons[ $core_icon_name ] = $icon_args;
 		}
 	}

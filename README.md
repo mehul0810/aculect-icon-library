@@ -14,11 +14,11 @@ collections, using the same WordPress editing workflow.
 - **Bring your own SVGs.** Upload supported artwork, search your icons, and edit
   display labels without changing the names used by saved blocks.
 - **Keep assets on your site.** Bundled libraries and custom uploads use local
-  SVG files. No icon-service account, icon font, or CDN is required.
+  SVG artwork. No icon-service account, icon font, or CDN is required.
 - **Connect compatible tools.** WordPress Abilities let authorized automation
   clients discover icons and edit Icon blocks.
 
-This branch prepares **1.2.4**. For published packages, see
+This branch prepares **1.3.0**. For published packages, see
 [GitHub Releases](https://github.com/mehul0810/aculect-icon-library/releases).
 
 [Get started](#requirements-and-quick-start) | [Included libraries](#bundled-libraries) |
@@ -96,9 +96,12 @@ its uninstall routine removes shared custom-icon data.
 
 WordPress 7.1 exposes public functions for registering icon collections and
 icons. `IconLibrary\CoreIconRegistrar` maps enabled plugin manifests to
-`wp_register_icon_collection()` and `wp_register_icon()`. Icon SVG files are
-passed by absolute `file_path`, allowing Core to load and sanitize their
-contents lazily when the REST API or renderer requests them.
+`wp_register_icon_collection()` and `wp_register_icon()`. The distribution ZIP
+stores each family's artwork in one indexed JSON file. The plugin reads only
+the requested records and supplies their `content` to Core for sanitization.
+Source checkouts retain the individual SVGs. Loose local files can still use
+Core's lazy `file_path` registration. Use registered icon names, not paths
+inside the plugin, to reference bundled artwork.
 
 ## Extension Hooks
 
