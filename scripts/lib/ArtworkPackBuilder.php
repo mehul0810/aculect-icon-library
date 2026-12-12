@@ -20,14 +20,18 @@ final class ArtworkPackBuilder {
 	 * @throws RuntimeException When artwork cannot be represented safely.
 	 */
 	public static function build( $records ) {
-		ksort( $records, SORT_STRING );
-		$buckets = array_fill( 0, ArtworkPack::BUCKETS, array() );
-		$unique  = array();
-		$art     = '[';
 		foreach ( $records as $path => $content ) {
 			if ( ! ArtworkPack::is_valid_path( $path ) || ! is_string( $content ) || '' === $content ) {
 				throw new RuntimeException( 'Invalid artwork record.' );
 			}
+		}
+		// Place similar SVG prefixes within the ZIP compressor's sliding window.
+		// Identical strings share an offset; bucket order below is path-stable.
+		asort( $records, SORT_STRING );
+		$buckets = array_fill( 0, ArtworkPack::BUCKETS, array() );
+		$unique  = array();
+		$art     = '[';
+		foreach ( $records as $path => $content ) {
 			$digest = hash( 'sha256', $content );
 			if ( isset( $unique[ $digest ] ) && $unique[ $digest ]['content'] !== $content ) {
 				throw new RuntimeException( 'Artwork hash collision.' );
@@ -53,6 +57,7 @@ final class ArtworkPackBuilder {
 		$lines  = '';
 		$starts = array( 0 );
 		foreach ( $buckets as $bucket ) {
+			ksort( $bucket, SORT_STRING );
 			$line = json_encode( (object) $bucket, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 			if ( ! is_string( $line ) || strlen( $line ) + 2 > ArtworkPack::MAX_BUCKET_BYTES ) {
 				throw new RuntimeException( 'Artwork index bucket exceeds format limits.' );

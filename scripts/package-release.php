@@ -7,6 +7,7 @@
 
 use IconLibrary\Build\CollectionBuild;
 use IconLibrary\Build\ArtworkPackBuilder;
+use IconLibrary\Build\BundledIndexBuilder;
 
 $root = dirname( __DIR__ );
 
@@ -27,6 +28,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/lib/CollectionBuild.php';
 require_once $root . '/src/ArtworkPack.php';
 require_once __DIR__ . '/lib/ArtworkPackBuilder.php';
+require_once $root . '/src/BundledIconIndex.php';
+require_once $root . '/src/IconNameIndex.php';
+require_once __DIR__ . '/lib/BundledIndexBuilder.php';
 
 if ( ! class_exists( 'ZipArchive' ) ) {
 	fwrite( STDERR, "The Zip extension is required.\n" );
@@ -78,6 +82,7 @@ $files['.']      = array_merge(
 		array(
 			'AbilityRegistrar',
 			'ArtworkPack',
+			'BundledIconIndex',
 			'AdminActions',
 			'AdminPage',
 			'BlockTreeEditor',
@@ -142,13 +147,20 @@ foreach ( glob( $icons_root . '/*/manifest.json' ) as $manifest_path ) {
 		}
 		exit( 1 );
 	}
+	try {
+		list( $catalog, $compact_manifest ) = BundledIndexBuilder::build( $manifest );
+	} catch ( RuntimeException $exception ) {
+		fwrite( STDERR, $exception->getMessage() . "\n" );
+		exit( 1 );
+	}
+	$generated_files[ 'assets/icons/' . $collection . '/catalog-index.json' ] = $catalog;
 	$json_names = array( 'manifest.json', 'metadata.json' );
 	if ( file_exists( $base . '/exclusions.json' ) || is_link( $base . '/exclusions.json' ) ) {
 		$json_names[] = 'exclusions.json';
 	}
 	foreach ( $json_names as $json_name ) {
 		$json_path = 'assets/icons/' . $collection . '/' . $json_name;
-		$decoded   = json_decode( file_get_contents( $source_file( $json_name ) ) );
+		$decoded   = 'manifest.json' === $json_name ? (object) $compact_manifest : json_decode( file_get_contents( $source_file( $json_name ) ) );
 		if ( JSON_ERROR_NONE !== json_last_error() || ! is_object( $decoded ) ) {
 			fwrite( STDERR, "Invalid bundled JSON: $json_path\n" );
 			exit( 1 );
@@ -160,8 +172,6 @@ foreach ( glob( $icons_root . '/*/manifest.json' ) as $manifest_path ) {
 		}
 		$generated_files[ $json_path ] = $compact . "\n";
 	}
-	$files['.'][]               = 'assets/icons/' . $collection . '/picker-index.json';
-	$files['.'][]               = 'assets/icons/' . $collection . '/saved-index.json';
 	$files['.'][]               = 'assets/icons/' . $collection . '/LICENSE';
 	$profile['icon_families'][] = $collection;
 	$artwork                    = array();

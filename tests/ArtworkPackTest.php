@@ -1,5 +1,9 @@
 <?php
-/** @package IconLibrary */
+/**
+ * Tests for seekable artwork storage.
+ *
+ * @package IconLibrary
+ */
 
 use IconLibrary\ArtworkPack;
 use IconLibrary\Build\ArtworkPackBuilder;
@@ -10,15 +14,26 @@ require_once dirname( __DIR__ ) . '/scripts/lib/ArtworkPackBuilder.php';
 
 /** Exercises the actual package reader, including malformed data and links. */
 class ArtworkPackTest extends TestCase {
+	/** Temporary collection directory.
+	 *
+	 * @var string
+	 */
 	private $root;
+
+	/** Path to the test pack.
+	 *
+	 * @var string
+	 */
 	private $file;
 
+	/** Creates an isolated family directory for each test. */
 	protected function setUp(): void {
 		$this->root = sys_get_temp_dir() . '/ail-pack-' . bin2hex( random_bytes( 8 ) );
 		mkdir( $this->root . '/example', 0700, true );
 		$this->file = $this->root . '/example/artwork.json';
 	}
 
+	/** Removes just the fixture and any symlinks created by the test. */
 	protected function tearDown(): void {
 		foreach ( array( $this->file, $this->root . '/example/icon.svg', $this->root . '/other.json', $this->root . '/linked' ) as $path ) {
 			if ( is_link( $path ) || is_file( $path ) ) {
@@ -29,17 +44,32 @@ class ArtworkPackTest extends TestCase {
 		rmdir( $this->root );
 	}
 
+	/**
+	 * Open a fresh loader with a specific on-disk pack.
+	 *
+	 * @param string $bytes Pack contents.
+	 * @return ManifestLoader
+	 */
 	private function load( $bytes ) {
 		file_put_contents( $this->file, $bytes );
 		clearstatcache();
 		return new ManifestLoader( $this->root );
 	}
 
+	/** Loose source files must not override the shipped artwork. */
 	public function test_packed_paths_are_exact_local_keys_and_loose_source_still_works() {
 		$svg = "<svg><title>\u{2605}</title></svg>\n";
 		file_put_contents( $this->root . '/example/icon.svg', 'old' );
 		$this->assertSame( 'old', ( new ManifestLoader( $this->root ) )->get_svg_content( 'example', 'icon.svg' ) );
-		$loader = $this->load( ArtworkPackBuilder::build( array( 'first.svg' => $svg, 'icon.svg' => '<svg/>', 'style/icon.svg' => $svg ) ) );
+		$loader = $this->load(
+			ArtworkPackBuilder::build(
+				array(
+					'first.svg'      => $svg,
+					'icon.svg'       => '<svg/>',
+					'style/icon.svg' => $svg,
+				)
+			)
+		);
 		$this->assertNull( $loader->get_svg_path( 'example', 'icon.svg' ) );
 		$this->assertSame( '<svg/>', $loader->get_svg_content( 'example', 'icon.svg' ) );
 		$this->assertSame( $svg, $loader->get_svg_content( 'example', 'style/icon.svg' ) );
@@ -50,6 +80,7 @@ class ArtworkPackTest extends TestCase {
 		}
 	}
 
+	/** Malformed packs must fail closed even alongside old SVG files. */
 	public function test_invalid_directory_or_record_never_uses_stale_files() {
 		file_put_contents( $this->root . '/example/icon.svg', 'old' );
 		$pack = ArtworkPackBuilder::build( array( 'icon.svg' => '<svg/>' ) );
@@ -74,6 +105,7 @@ class ArtworkPackTest extends TestCase {
 		}
 	}
 
+	/** Links cannot redirect a lookup to another family. */
 	public function test_links_to_other_packs_or_family_directories_are_rejected() {
 		$content = ArtworkPackBuilder::build( array( 'icon.svg' => '<svg/>' ) );
 		$loader  = $this->load( $content );
@@ -84,15 +116,38 @@ class ArtworkPackTest extends TestCase {
 		$this->assertNull( $loader->get_svg_content( 'example', 'icon.svg' ) );
 	}
 
+	/** A lookup does not depend on unrelated buckets. */
 	public function test_only_the_requested_bucket_is_decoded() {
 		$this->assertNotSame( ArtworkPack::bucket( 'one.svg' ), ArtworkPack::bucket( 'two.svg' ) );
-		$pack = ArtworkPackBuilder::build( array( 'one.svg' => '<svg/>', 'two.svg' => '<svg></svg>' ) );
+		$pack = ArtworkPackBuilder::build(
+			array(
+				'one.svg' => '<svg/>',
+				'two.svg' => '<svg></svg>',
+			)
+		);
 		// Damage an unrelated bucket without changing its size.
 		$loader = $this->load( str_replace( '"two.svg":', '"two.svg"!', $pack ) );
 		$this->assertSame( '<svg/>', $loader->get_svg_content( 'example', 'one.svg' ) );
 		$this->assertNull( $loader->get_svg_content( 'example', 'two.svg' ) );
 	}
 
+	/** Identical artwork in the same bucket must not depend on input order. */
+	public function test_reordered_and_duplicate_artwork_produces_identical_bytes() {
+		$records = array(
+			'z.svg' => '<svg/>',
+			'a.svg' => '<svg></svg>',
+		);
+		for ( $i = 0; $i <= ArtworkPack::BUCKETS; $i++ ) {
+			$records[ $i . '.svg' ] = '<svg/>';
+		}
+		$pack = ArtworkPackBuilder::build( $records );
+		$this->assertSame( $pack, ArtworkPackBuilder::build( array_reverse( $records, true ) ) );
+		$this->assertSame( 1, substr_count( $pack, '"<svg/>"' ) );
+		$this->expectException( RuntimeException::class );
+		ArtworkPackBuilder::build( array( 'invalid.svg' => array() ) + $records );
+	}
+
+	/** Encoded records must fit the reader's byte limit. */
 	public function test_builder_rejects_oversize_records() {
 		$this->expectException( RuntimeException::class );
 		ArtworkPackBuilder::build( array( 'icon.svg' => str_repeat( 'x', ArtworkPack::MAX_RECORD_BYTES ) ) );

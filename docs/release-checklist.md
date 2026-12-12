@@ -16,7 +16,9 @@
   `artwork.json` and no loose library SVGs. Read every manifest path and
   legacy Heroicons alias through the production loader. Compare with the
   validated source bytes (normalized for legacy artwork). Verify the derived
-  count, licenses, exclusions and generated picker and saved-name indexes.
+  count, licenses and exclusions. Compare every decoded manifest, picker row
+  and saved-name lookup from the shared `catalog-index.json` with the source
+  files. Do not ship the separate picker and saved-name indexes.
 - Confirm deterministic `data/package-profile.json` metadata identifies the
   `bundled` profile.
 - Confirm runtime migration/install/discovery/transport code, `assets/library-installer.js`,
@@ -25,8 +27,9 @@
   are present only for the read-only saved-runtime provider closure and that
   packaged wiring cannot reach write/install methods.
 - Run Plugin Check against the extracted production ZIP.
-- Confirm the packed ZIP stays under its 4,000,000-byte regression budget
-  and retains all package assets. The independent distribution ceiling remains
+- Confirm the ZIP stays below 3,000,000 bytes and the sum of its uncompressed
+  file sizes stays below 13,000,000 bytes with all package assets intact.
+  The independent distribution ceiling remains
   10,000,000 bytes.
 
 ## WordPress.org Package

@@ -50,7 +50,7 @@ class LeanPackageTest extends TestCase {
 		$this->assertSame( 0, $this->run_packager( array() ) );
 		$archive = $this->root . '/build/aculect-icon-library.' . $this->version . '.zip';
 		$this->assertFileExists( $archive );
-		$this->assertLessThan( 4000000, filesize( $archive ) );
+		$this->assertLessThan( 3000000, filesize( $archive ) );
 		$hash = hash_file( 'sha256', $archive );
 		$this->assertSame( 0, $this->run_packager( array() ) );
 		$this->assertSame( $hash, hash_file( 'sha256', $archive ) );
@@ -59,7 +59,12 @@ class LeanPackageTest extends TestCase {
 
 		$zip = new ZipArchive();
 		$this->assertTrue( true === $zip->open( $archive ) );
-		$names = $this->zip_names( $zip );
+		$names           = $this->zip_names( $zip );
+		$installed_bytes = 0;
+		foreach ( $names as $name ) {
+			$installed_bytes += $zip->statName( $name )['size'];
+		}
+		$this->assertLessThan( 13000000, $installed_bytes );
 		$this->assertLessThan( 250, count( $names ) );
 		foreach ( array( 'custom-icons-dataviews.asset.php', 'custom-icons-dataviews.js', 'uploaded-icons-table.js' ) as $asset ) {
 			$path = 'assets/build/' . $asset;
@@ -76,14 +81,22 @@ class LeanPackageTest extends TestCase {
 			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/LICENSE', $names );
 			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/manifest.json', $names );
 			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/metadata.json', $names );
-			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/picker-index.json', $names );
-			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/saved-index.json', $names );
+			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/catalog-index.json', $names );
+			$this->assertNotContains( 'aculect-icon-library/assets/icons/' . $family . '/picker-index.json', $names );
+			$this->assertNotContains( 'aculect-icon-library/assets/icons/' . $family . '/saved-index.json', $names );
 			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/artwork.json', $names );
-			foreach ( array( 'LICENSE', 'picker-index.json', 'saved-index.json' ) as $preserved_file ) {
-				$this->assertSame( file_get_contents( dirname( $manifest_path ) . '/' . $preserved_file ), $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/' . $preserved_file ) );
-			}
-			foreach ( array( 'manifest.json', 'metadata.json' ) as $json_file ) {
-				$this->assertEquals( json_decode( file_get_contents( dirname( $manifest_path ) . '/' . $json_file ) ), json_decode( $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/' . $json_file ) ) );
+			$this->assertSame( file_get_contents( dirname( $manifest_path ) . '/LICENSE' ), $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/LICENSE' ) );
+			$this->assertSame( $manifest, $loader->get_manifest( $family ) );
+			$metadata = json_decode( file_get_contents( dirname( $manifest_path ) . '/metadata.json' ), true );
+			$this->assertSame( $metadata, json_decode( $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/metadata.json' ), true ) );
+			$this->assertSame( $metadata, $loader->get_metadata( $family ) );
+			$this->assertSame( json_decode( file_get_contents( dirname( $manifest_path ) . '/picker-index.json' ), true ), $loader->get_picker_rows( $family ) );
+			$source = new \IconLibrary\ManifestLoader( $this->root . '/assets/icons/' );
+			$saved  = json_decode( file_get_contents( dirname( $manifest_path ) . '/saved-index.json' ), true );
+			foreach ( array_keys( $saved['names'] ) as $name ) {
+				$expected = $source->get_saved_icon( $family, $name );
+				$this->assertNotNull( $expected, $name );
+				$this->assertSame( $expected, $loader->get_saved_icon( $family, $name ), $name );
 			}
 			if ( is_file( dirname( $manifest_path ) . '/exclusions.json' ) ) {
 				$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/exclusions.json', $names );

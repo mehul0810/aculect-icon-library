@@ -7,7 +7,11 @@
 
 use IconLibrary\ManifestLoader;
 use IconLibrary\IconNameIndex;
+use IconLibrary\BundledIconIndex;
+use IconLibrary\Build\BundledIndexBuilder;
 use PHPUnit\Framework\TestCase;
+
+require_once dirname( __DIR__ ) . '/scripts/lib/BundledIndexBuilder.php';
 
 /** Tests manifest loading and request-specific filtering over shared raw manifests. */
 class ManifestLoaderTest extends TestCase {
@@ -29,9 +33,107 @@ class ManifestLoaderTest extends TestCase {
 
 	/** Removes the temporary collection fixture. */
 	protected function tearDown(): void {
-		unlink( $this->directory . '/test/manifest.json' );
+		foreach ( glob( $this->directory . '/test/*.json' ) as $file ) {
+			unlink( $file );
+		}
 		rmdir( $this->directory . '/test' );
 		rmdir( $this->directory );
+	}
+
+	/** A small family with one numeric stem and two independent styles. */
+	private function fixture_manifest() {
+		$icons = array();
+		foreach ( array( 'solid', 'default' ) as $variant ) {
+			$icons[] = array(
+				'id'           => 'test/' . $variant . '/0',
+				'coreIconName' => 'test/0-' . $variant,
+				'label'        => 'Zero',
+				'variant'      => $variant,
+				'categories'   => array( 'general' ),
+				'keywords'     => array( '0' ),
+				'path'         => $variant . '/0.svg',
+				'sha256'       => hash( 'sha256', $variant ),
+			);
+		}
+		return array(
+			'slug'  => 'test',
+			'icons' => $icons,
+		);
+	}
+
+	/** Extensions see the complete source schema, not the packed columns. */
+	public function test_packed_manifest_filters_receive_exact_unfiltered_data() {
+		$source                 = $this->fixture_manifest();
+		list( $json, $compact ) = BundledIndexBuilder::build( $source );
+		file_put_contents( $this->directory . '/test/manifest.json', json_encode( $compact ) );
+		file_put_contents( $this->directory . '/test/catalog-index.json', $json );
+		$GLOBALS['icon_library_test_filters']['icon_library_icon_manifest'] = array(
+			function ( $manifest ) use ( $source ) {
+				$this->assertSame( $source, $manifest );
+				$manifest['icons'][0]['label'] = 'Filtered';
+				return $manifest;
+			},
+		);
+		try {
+			$loader = new ManifestLoader( $this->directory );
+			$this->assertNull( $loader->get_picker_rows( 'test' ) );
+			$this->assertNull( $loader->get_saved_icon( 'test', 'test/0-solid' ) );
+			$this->assertSame( 'Filtered', $loader->get_manifest( 'test' )['icons'][0]['label'] );
+		} finally {
+			unset( $GLOBALS['icon_library_test_filters']['icon_library_icon_manifest'] );
+		}
+		$this->assertSame( $source, ( new ManifestLoader( $this->directory ) )->get_manifest( 'test' ) );
+	}
+
+	/** Missing or broken packages must not use stale loose indexes or wrong variants. */
+	public function test_packed_index_rejects_bad_aliases_and_partial_installs() {
+		list( $json, $compact ) = BundledIndexBuilder::build( $this->fixture_manifest() );
+		$root                   = $this->directory . '/test/';
+		file_put_contents( $root . 'manifest.json', json_encode( $compact ) );
+		file_put_contents( $root . 'artwork.json', '[]' );
+		file_put_contents( $root . 'picker-index.json', '[["test/old","Old","default","old.svg"]]' );
+		file_put_contents( $root . 'saved-index.json', '{"version":1,"names":{"test/old":0},"icons":[["test/old","Old","default","old.svg",false]]}' );
+		file_put_contents( $root . 'metadata.json', '{"slug":"test","iconCount":2,"variants":[]}' );
+		foreach ( array( null, 'invalid', substr( $json, 0, -4 ), str_replace( '"test"', '"other"', $json ) ) as $bytes ) {
+			if ( null !== $bytes ) {
+				file_put_contents( $root . 'catalog-index.json', $bytes );
+			}
+			$loader = new ManifestLoader( $this->directory );
+			$this->assertNull( $loader->get_picker_rows( 'test' ) );
+			$this->assertNull( $loader->get_saved_icon( 'test', 'test/old' ) );
+			$this->assertNull( $loader->get_manifest( 'test' ) );
+		}
+		file_put_contents( $root . 'catalog-index.json', $json );
+		$loader = new ManifestLoader( $this->directory );
+		$this->assertSame( 'solid/0.svg', $loader->get_saved_icon( 'test', 'test-solid/0-solid' )['icon']['path'] );
+		foreach ( array( 'other/0-solid', 'test-default/0-solid', 'test-solid/0', 'test/unknown-solid', '0-solid' ) as $name ) {
+			$this->assertNull( $loader->get_saved_icon( 'test', $name ) );
+		}
+	}
+
+	/** The reader checks the pairing, lengths and category references before use. */
+	public function test_mismatched_or_truncated_catalog_columns_are_rejected() {
+		list( $json, $compact ) = BundledIndexBuilder::build( $this->fixture_manifest() );
+		$index                  = new BundledIconIndex( 'test', $json );
+		foreach ( array(
+			'index'      => 'stale',
+			'sha256'     => str_repeat( '0', 127 ),
+			'categories' => array( 0, 44 ),
+			'sets'       => array(),
+			'keywords'   => array( null, 'invalid' ),
+		) as $column => $value ) {
+			$bad            = $compact['icons'];
+			$bad[ $column ] = $value;
+			$this->assertNull( $index->manifest_icons( $bad ) );
+		}
+	}
+
+	/** A new source field cannot silently disappear from a packed manifest. */
+	public function test_compiler_rejects_lossy_round_trip() {
+		$manifest                         = $this->fixture_manifest();
+		$manifest['icons'][0]['archived'] = true;
+		$this->expectException( RuntimeException::class );
+		BundledIndexBuilder::build( $manifest );
 	}
 
 	/** Persistent cache stores raw data and filters each request independently. */
