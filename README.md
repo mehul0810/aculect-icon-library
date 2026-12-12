@@ -2,7 +2,7 @@
 
 SVG icons for the native WordPress Icon block.
 
-Choose from ten bundled icon libraries, preview their artwork, and enable the
+Choose from bundled icon libraries, preview their artwork, and enable the
 styles you need in the block editor. Add your own SVG icons alongside Heroicons,
 Bootstrap Icons, Font Awesome Free, Tabler, Radix, and the other included
 collections, using the same WordPress editing workflow.
@@ -32,6 +32,10 @@ project.
 
 | Icon library | Included styles |
 | --- | --- |
+| [Lucide](https://github.com/lucide-icons/lucide) | Outline subset |
+| [Keyline Icons](https://github.com/keyline-icons/keyline-icons) | Rounded Stroke subset |
+| [Hugeicons Free](https://github.com/hugeicons/hugeicons) | Selected Stroke Rounded icons |
+| [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) | Selected 24px Regular and Filled pairs |
 | [Heroicons](https://heroicons.com/) | Outline (opt-in) and Solid |
 | [Bootstrap Icons](https://icons.getbootstrap.com/) | Default and Filled |
 | [Font Awesome Free](https://fontawesome.com/) | Solid, Regular, and Brands |
@@ -122,8 +126,14 @@ The following filters are available for integrations:
 
 ## Manifest Shape
 
-Bundled libraries live under `assets/icons/{collection}/manifest.json`.
-Each icon has an internal library ID, a Core-compatible ID, and a checksum:
+Source manifests live under `assets/icons/{collection}/manifest.json`.
+The production ZIP stores labels and byte locations in `catalog-index.json`.
+Each label has a 12-character hex prefix (seven digits for the offset, five
+for the length) for a direct read from the local artwork array. The manifest
+stores the full SHA-256 digests together as Base64, in catalog order.
+Use `ManifestLoader::get_manifest()` or
+the `icon_library_icon_manifest` filter rather than parsing packaged JSON.
+Both expose the source schema, including each icon's IDs and checksum:
 
 ```json
 {
@@ -281,6 +291,8 @@ deletion is performed implicitly.
 
 ## Importing bundled libraries
 
+For the four native-style additions, see the [pinned source and import instructions](docs/curated-130.md).
+
 ```bash
 git clone --depth=1 https://github.com/tailwindlabs/heroicons.git /tmp/heroicons
 php scripts/import-heroicons.php /tmp/heroicons
@@ -337,8 +349,11 @@ the [release checklist](docs/release-checklist.md) for required current-candidat
 proof. Historical review notes do not establish present release readiness.
 
 `composer package` creates one versioned bundled ZIP in `build/` from an explicit
-production allowlist. It includes all ten supported families, manifest assets,
-license and exclusion material, and Heroicons aliases. The archive includes
+production allowlist. It includes all supported families, manifest assets,
+license and exclusion material, and Heroicons aliases. The packager groups
+styles of the same icon by filename unless the family compresses better in
+path or SVG order. It does not rewrite SVG bytes. It verifies that
+the shared index restores every source record and saved name. The archive includes
 deterministic `data/package-profile.json` metadata. `--bridge` is unsupported.
 Packaging does not publish or deploy the artifact.
 The root `.distignore` mirrors the development paths excluded by compatible
@@ -409,6 +424,10 @@ Keep sensitive details out of public issues.
 Aculect Icon Library is licensed under GPLv2 or later. Bundled icon libraries
 retain their upstream licenses: [Heroicons (MIT)](https://github.com/tailwindlabs/heroicons),
 [Bootstrap Icons (MIT)](https://github.com/twbs/icons),
+[Lucide (ISC and MIT)](https://github.com/lucide-icons/lucide),
+[Keyline Icons (MIT)](https://github.com/keyline-icons/keyline-icons),
+[Hugeicons Free (MIT)](https://github.com/hugeicons/hugeicons),
+[Fluent UI System Icons (MIT, including the bundled third-party NOTICE)](https://github.com/microsoft/fluentui-system-icons),
 [Font Awesome Free](https://fontawesome.com/license/free),
 [Tabler Icons (MIT)](https://github.com/tabler/tabler-icons),
 [Radix Icons (MIT)](https://github.com/radix-ui/icons),

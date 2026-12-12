@@ -22,6 +22,10 @@ In **Appearance → Icons**, preview a library before adding it. Enable just the
 
 Available libraries and styles:
 
+* **Lucide:** Outline subset.
+* **Keyline Icons:** Rounded Stroke subset.
+* **Hugeicons Free:** Selected Stroke Rounded icons.
+* **Fluent UI System Icons:** Selected 24px Regular and Filled pairs.
 * **Heroicons:** Outline and Solid.
 * **Bootstrap Icons:** Default and Filled.
 * **Font Awesome Free:** Solid, Regular, and Brands. Pro icons are not included.
@@ -117,6 +121,10 @@ are recorded in package.json and package-lock.json.
 
 Bundled libraries remain under their upstream terms:
 
+* Lucide: https://github.com/lucide-icons/lucide (ISC and MIT).
+* Keyline Icons: https://github.com/keyline-icons/keyline-icons (MIT).
+* Hugeicons Free: https://github.com/hugeicons/hugeicons (MIT).
+* Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons (MIT, including the bundled third-party NOTICE).
 * Heroicons: https://github.com/tailwindlabs/heroicons (MIT license).
 * Bootstrap Icons: https://github.com/twbs/icons (MIT license).
 * Font Awesome Free: https://fontawesome.com/license/free (Font Awesome Free license).
@@ -132,7 +140,11 @@ Bundled libraries remain under their upstream terms:
 
 = 1.3.0 =
 
-* Download a smaller plugin with all the same icon libraries included. Existing Icon blocks keep their artwork without a migration or an extra download.
+* Added support for [Lucide](https://github.com/lucide-icons/lucide), outline subset.
+* Added support for [Keyline Icons](https://github.com/keyline-icons/keyline-icons), rounded Stroke subset.
+* Added support for [Hugeicons Free](https://github.com/hugeicons/hugeicons), selected Stroke Rounded icons.
+* Added support for [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), selected 24px Regular and Filled pairs.
+* Download a smaller plugin while keeping the original icon libraries. Existing Icon blocks keep their artwork without a migration or an extra download.
 
 = 1.2.4 =
 

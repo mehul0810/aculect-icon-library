@@ -12,11 +12,13 @@
   `ZipArchive::setMtimeName()`, and confirm identical SHA-256 hashes.
 - Confirm the package is one `bundled` profile and that `--bridge` fails with
   usage error rather than creating another artifact.
-- Inspect the ZIP: it must include ten bundled families, each with one local
+- Inspect the ZIP: it must include the fourteen reviewed families, each with one local
   `artwork.json` and no loose library SVGs. Read every manifest path and
   legacy Heroicons alias through the production loader. Compare with the
   validated source bytes (normalized for legacy artwork). Verify the derived
-  count, licenses, exclusions and generated picker and saved-name indexes.
+  count, licenses and exclusions. Compare every decoded manifest, picker row
+  and saved-name lookup from the shared `catalog-index.json` with the source
+  files. Do not ship the separate picker and saved-name indexes.
 - Confirm deterministic `data/package-profile.json` metadata identifies the
   `bundled` profile.
 - Confirm runtime migration/install/discovery/transport code, `assets/library-installer.js`,
@@ -25,9 +27,15 @@
   are present only for the read-only saved-runtime provider closure and that
   packaged wiring cannot reach write/install methods.
 - Run Plugin Check against the extracted production ZIP.
-- Confirm the packed ZIP stays under its 4,000,000-byte regression budget
-  and retains all package assets. The independent distribution ceiling remains
-  10,000,000 bytes.
+- Keep the original ten families and plugin below 3,000,000 ZIP bytes and
+  13,000,000 uncompressed bytes. Count ZIP headers against this base.
+  Check the four additions against their individual limits in
+  `tests/LeanPackageTest.php`; keep the combined package below 5,000,000 ZIP
+  bytes and 22,000,000 uncompressed bytes. Confirm every new license and the
+  separate Fluent UI NOTICE.
+- Exercise all styles together on an isolated site. Compare the full native
+  REST response and the bounded picker separately, recording the effective PHP
+  memory limit, peak allocation, result count and response hash for each.
 
 ## WordPress.org Package
 

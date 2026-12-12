@@ -5,7 +5,7 @@ release. The production package does not include the installer, discovery,
 transport, or runtime catalog data, and the release documentation makes no
 claim that those controls are available to users.
 
-The **Install Library** tab selects from the ten families already bundled in
+The **Install Library** tab selects from the families already bundled in
 the plugin ZIP. Selection adds one family to **Library** without enabling it.
 Disabling retains the selection. Removing the selection disables and hides the
 family from Library, but does not delete its packaged artwork or saved icon IDs.

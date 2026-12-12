@@ -6,7 +6,7 @@
  */
 
 use IconLibrary\Build\CollectionBuild;
-use IconLibrary\Build\ArtworkPackBuilder;
+use IconLibrary\Build\BundledIndexBuilder;
 
 $root = dirname( __DIR__ );
 
@@ -27,6 +27,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/lib/CollectionBuild.php';
 require_once $root . '/src/ArtworkPack.php';
 require_once __DIR__ . '/lib/ArtworkPackBuilder.php';
+require_once $root . '/src/BundledIconIndex.php';
+require_once $root . '/src/IconNameIndex.php';
+require_once __DIR__ . '/lib/BundledIndexBuilder.php';
 
 if ( ! class_exists( 'ZipArchive' ) ) {
 	fwrite( STDERR, "The Zip extension is required.\n" );
@@ -78,6 +81,7 @@ $files['.']      = array_merge(
 		array(
 			'AbilityRegistrar',
 			'ArtworkPack',
+			'BundledIconIndex',
 			'AdminActions',
 			'AdminPage',
 			'BlockTreeEditor',
@@ -142,29 +146,7 @@ foreach ( glob( $icons_root . '/*/manifest.json' ) as $manifest_path ) {
 		}
 		exit( 1 );
 	}
-	$json_names = array( 'manifest.json', 'metadata.json' );
-	if ( file_exists( $base . '/exclusions.json' ) || is_link( $base . '/exclusions.json' ) ) {
-		$json_names[] = 'exclusions.json';
-	}
-	foreach ( $json_names as $json_name ) {
-		$json_path = 'assets/icons/' . $collection . '/' . $json_name;
-		$decoded   = json_decode( file_get_contents( $source_file( $json_name ) ) );
-		if ( JSON_ERROR_NONE !== json_last_error() || ! is_object( $decoded ) ) {
-			fwrite( STDERR, "Invalid bundled JSON: $json_path\n" );
-			exit( 1 );
-		}
-		$compact = json_encode( $decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
-		if ( JSON_ERROR_NONE !== json_last_error() || ! is_string( $compact ) ) {
-			fwrite( STDERR, "Invalid bundled JSON: $json_path\n" );
-			exit( 1 );
-		}
-		$generated_files[ $json_path ] = $compact . "\n";
-	}
-	$files['.'][]               = 'assets/icons/' . $collection . '/picker-index.json';
-	$files['.'][]               = 'assets/icons/' . $collection . '/saved-index.json';
-	$files['.'][]               = 'assets/icons/' . $collection . '/LICENSE';
-	$profile['icon_families'][] = $collection;
-	$artwork                    = array();
+	$artwork = array();
 	foreach ( $manifest['icons'] as $icon ) {
 		if ( empty( $icon['path'] ) || false !== strpos( $icon['path'], '..' ) ) {
 			fwrite( STDERR, "Manifest contains an unsafe icon path.\n" );
@@ -189,17 +171,60 @@ foreach ( glob( $icons_root . '/*/manifest.json' ) as $manifest_path ) {
 		}
 	}
 	try {
-		$generated_files[ 'assets/icons/' . $collection . '/artwork.json' ] = ArtworkPackBuilder::build( $artwork );
+		list( $catalog, $compact_manifest, $pack ) = BundledIndexBuilder::build( $manifest, $artwork );
 	} catch ( RuntimeException $exception ) {
-		fwrite( STDERR, sprintf( "Artwork pack is invalid: %s (%s)\n", $collection, $exception->getMessage() ) );
+		fwrite( STDERR, $exception->getMessage() . "\n" );
 		exit( 1 );
 	}
+	$generated_files[ 'assets/icons/' . $collection . '/catalog-index.json' ] = $catalog;
+	$generated_files[ 'assets/icons/' . $collection . '/artwork.json' ]       = $pack;
+	$json_names = array( 'manifest.json', 'metadata.json' );
+	if ( file_exists( $base . '/exclusions.json' ) || is_link( $base . '/exclusions.json' ) ) {
+		$json_names[] = 'exclusions.json';
+	}
+	foreach ( $json_names as $json_name ) {
+		$json_path = 'assets/icons/' . $collection . '/' . $json_name;
+		$decoded   = 'manifest.json' === $json_name ? (object) $compact_manifest : json_decode( file_get_contents( $source_file( $json_name ) ) );
+		if ( JSON_ERROR_NONE !== json_last_error() || ! is_object( $decoded ) ) {
+			fwrite( STDERR, "Invalid bundled JSON: $json_path\n" );
+			exit( 1 );
+		}
+		$compact = json_encode( $decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+		if ( JSON_ERROR_NONE !== json_last_error() || ! is_string( $compact ) ) {
+			fwrite( STDERR, "Invalid bundled JSON: $json_path\n" );
+			exit( 1 );
+		}
+		$generated_files[ $json_path ] = $compact . "\n";
+	}
+	$files['.'][] = 'assets/icons/' . $collection . '/LICENSE';
+	if ( 'fluent-ui' === $collection ) {
+		$source_file( 'NOTICE' );
+		$files['.'][] = 'assets/icons/fluent-ui/NOTICE';
+	}
+	$profile['icon_families'][] = $collection;
 }
 
 sort( $profile['icon_families'] );
-if ( 10 !== count( $profile['icon_families'] ) ) {
-	fwrite( STDERR, "Exactly ten bundled icon families are required for this package.\n" );
+$reviewed_families = array( 'bootstrap-icons', 'fluent-ui', 'font-awesome', 'heroicons', 'hugeicons', 'iconoir', 'ionicons', 'keyline', 'lucide', 'material-icons', 'phosphor', 'radix', 'rune', 'tabler-icons' );
+if ( $profile['icon_families'] !== $reviewed_families ) {
+	fwrite( STDERR, "Bundled families differ from the reviewed package inventory.\n" );
 	exit( 1 );
+}
+
+// The new importers pin their sources. Do not silently omit or replace notices on repack.
+$notices = array(
+	'fluent-ui/LICENSE' => '69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f',
+	'fluent-ui/NOTICE'  => '2fb367a84df52c8b6f8401119708014b327f595554d41712d7407151c9ce73ef',
+	'hugeicons/LICENSE' => '1658d8213209df7b9b86dfc05d724ede48d00dbc27abc15976ec7adec9601cde',
+	'keyline/LICENSE'   => 'c9eaf07fee7f7eed72daec177408132b0a48eca8db0c831e1f7bf28e3b1ccefc',
+	'lucide/LICENSE'    => 'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57',
+);
+foreach ( $notices as $name => $expected ) {
+	$notice = CollectionBuild::get_contained_source_file( $icons_root, $name );
+	if ( ! hash_equals( $expected, hash_file( 'sha256', $notice ) ) ) {
+		fwrite( STDERR, "Review the changed upstream notice before packaging: $name\n" );
+		exit( 1 );
+	}
 }
 
 $profile_json = json_encode( $profile, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );

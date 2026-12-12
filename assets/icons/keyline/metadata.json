@@ -1,0 +1,33 @@
+{
+    "schemaVersion": 2,
+    "slug": "keyline",
+    "name": "Keyline Icons",
+    "description": "Selected rounded Stroke icons from Keyline Icons.",
+    "version": "commit 0a4385b",
+    "license": {
+        "name": "MIT",
+        "url": "https://github.com/keyline-icons/keyline-icons/blob/0a4385b467690653498a67917e554d1de6a6bfd1/LICENSE"
+    },
+    "source": {
+        "name": "keyline-icons/keyline-icons",
+        "url": "https://github.com/keyline-icons/keyline-icons",
+        "revision": "0a4385b467690653498a67917e554d1de6a6bfd1"
+    },
+    "variants": [
+        {
+            "slug": "stroke",
+            "label": "Stroke",
+            "coreCompatible": false,
+            "defaultEnabled": true,
+            "iconCount": 992
+        }
+    ],
+    "categories": [
+        {
+            "slug": "general",
+            "label": "General",
+            "iconCount": 992
+        }
+    ],
+    "iconCount": 992
+}

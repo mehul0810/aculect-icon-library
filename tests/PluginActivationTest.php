@@ -33,6 +33,27 @@ class PluginActivationTest extends TestCase {
 		$this->assertFalse( $registry->set_collection_enabled( 'heroicons', true ) );
 	}
 
+	/** A default style must not enable a family or override a saved empty preference. */
+	public function test_new_families_have_a_style_ready_for_explicit_activation() {
+		$loader   = new IconLibrary\ManifestLoader( ICON_LIBRARY_DIR . 'assets/icons' );
+		$defaults = array(
+			'lucide'    => 'outline',
+			'keyline'   => 'stroke',
+			'hugeicons' => 'stroke-rounded',
+			'fluent-ui' => 'regular',
+		);
+		$registry = new IconLibrary\CollectionRegistry( $loader );
+		foreach ( $defaults as $family => $style ) {
+			$this->assertSame( array( $style ), $registry->get_enabled_variants( $family ), $family );
+			$this->assertFalse( $registry->get_collection( $family )['enabled'] );
+		}
+		$GLOBALS['icon_library_test_options'][ Plugin::OPTION_ENABLED_VARIANTS ] = array_fill_keys( array_keys( $defaults ), array() );
+		$registry = new IconLibrary\CollectionRegistry( $loader );
+		foreach ( $defaults as $family => $style ) {
+			$this->assertSame( array(), $registry->get_enabled_variants( $family ) );
+		}
+	}
+
 	/** The default registry discovers the complete bundle without enabling it. */
 	public function test_default_registry_discovers_every_bundled_collection_disabled() {
 		$GLOBALS['icon_library_test_options'][ Plugin::OPTION_ENABLED_COLLECTIONS ] = array();
@@ -40,7 +61,7 @@ class PluginActivationTest extends TestCase {
 		$registry = new IconLibrary\CollectionRegistry( $loader, new IconLibrary\CustomIconRepository( new IconLibrary\SvgSanitizer() ) );
 		$slugs    = $loader->get_collection_slugs();
 
-		$this->assertCount( 10, $slugs );
+		$this->assertCount( 14, $slugs );
 		$this->assertSame( $slugs, array_keys( $registry->get_collections() ) );
 		$this->assertSame( array(), $registry->get_enabled_collection_slugs() );
 		$this->assertFalse( $registry->get_collection( $slugs[0] )['enabled'] );

@@ -58,6 +58,76 @@ class ManifestLoader {
 	private $saved_indexes = array();
 
 	/**
+	 * Ordered shared indexes for production packages only.
+	 *
+	 * @var array<string,BundledIconIndex|null>
+	 */
+	private $bundled_indexes = array();
+
+	/**
+	 * Drop only the working data for a completed bundled discovery scan.
+	 * A filtered manifest must keep its request-specific result. Never evict
+	 * another request's copy from a persistent object cache.
+	 *
+	 * @param string $slug Scanned family.
+	 */
+	public function release_scan_data( $slug ) {
+		if ( ! isset( $this->manifests[ $slug ] ) && ! isset( $this->bundled_indexes[ $slug ] ) ) {
+			return;
+		}
+		// A warm object cache may have supplied the manifest without an index read.
+		if ( has_filter( 'icon_library_icon_manifest' ) || ! $this->has_pack( $slug ) ) {
+			return;
+		}
+		unset( $this->manifests[ $slug ], $this->bundled_indexes[ $slug ], $this->packs[ $slug ] );
+		if ( ! wp_using_ext_object_cache() ) {
+			wp_cache_delete( $this->manifest_cache_key( $slug ), 'icon_library' );
+		}
+	}
+
+	/**
+	 * Separate deterministic package timestamps across plugin upgrades.
+	 *
+	 * @param string $slug Validated family.
+	 * @return string
+	 */
+	private function manifest_cache_key( $slug ) {
+		return 'manifest_' . md5( $this->base_dir ) . '_' . $slug . '_' . ( defined( 'ICON_LIBRARY_VERSION' ) ? ICON_LIBRARY_VERSION : 'dev' );
+	}
+
+	/**
+	 * Even partial packages must not pick up obsolete loose indexes.
+	 *
+	 * @param string $slug Validated slug.
+	 * @return bool
+	 */
+	private function has_pack( $slug ) {
+		$directory = $this->base_dir . $slug;
+		$path      = $directory . '/catalog-index.json';
+		return file_exists( $path ) || is_link( $path ) || file_exists( $directory . '/artwork.json' ) || is_link( $directory . '/artwork.json' );
+	}
+
+	/**
+	 * Source checkouts still use the separate generated indexes.
+	 *
+	 * @param string $slug Validated slug.
+	 * @return BundledIconIndex|null
+	 */
+	private function bundled_index( $slug ) {
+		if ( ! array_key_exists( $slug, $this->bundled_indexes ) ) {
+			$directory = $this->base_dir . $slug;
+			$path      = $directory . '/catalog-index.json';
+			$index     = null;
+			if ( $this->has_pack( $slug ) ) {
+				$available = ! is_link( $directory ) && ! is_link( $path ) && is_file( $path ) && is_readable( $path );
+				$index     = new BundledIconIndex( $slug, $available ? (string) file_get_contents( $path ) : '' );
+			}
+			$this->bundled_indexes[ $slug ] = $index;
+		}
+		return $this->bundled_indexes[ $slug ];
+	}
+
+	/**
 	 * Resolves a saved name from build-time data without hydrating the manifest.
 	 *
 	 * @param string $slug Collection slug.
@@ -69,26 +139,27 @@ class ManifestLoader {
 			return null;
 		}
 
-		if ( ! array_key_exists( $slug, $this->saved_indexes ) ) {
-			$path                         = $this->base_dir . $slug . '/saved-index.json';
-			$data                         = is_readable( $path ) ? json_decode( file_get_contents( $path ), true ) : null;
-			$this->saved_indexes[ $slug ] = 1 === ( $data['version'] ?? null ) && is_array( $data['names'] ?? null ) && is_array( $data['icons'] ?? null ) ? $data : null;
+		$index = $this->bundled_index( $slug );
+		if ( $index ) {
+			$row = $index->saved_row( $name );
+			if ( null === $row ) {
+				return null;
+			}
+			$row[] = false;
+			$mode  = null;
+		} else {
+			$source = $this->saved_source_row( $slug, $name );
+			if ( null === $source ) {
+				return null;
+			}
+			list( $row, $mode ) = $source;
 		}
-		$data      = $this->saved_indexes[ $slug ];
-		$reference = $data['names'][ $name ] ?? null;
-		if ( ! is_int( $reference ) || $reference < 0 || $reference >= count( $data['icons'] ) * IconNameIndex::MODE_COUNT ) {
-			return null;
-		}
-		$row = $data['icons'][ intdiv( $reference, IconNameIndex::MODE_COUNT ) ] ?? null;
-		if ( ! is_string( $row[0] ?? null ) || ! is_string( $row[1] ?? null ) || ! is_string( $row[2] ?? null ) || ! is_string( $row[3] ?? null ) || ! is_bool( $row[4] ?? null ) ) {
-			return null;
-		}
-		$mode    = $reference % IconNameIndex::MODE_COUNT;
 		$variant = sanitize_key( $row[2] );
 		$names   = IconNameIndex::names( $slug, $row[0], $variant, $row[3] );
-		if ( ( $names[ $name ] ?? null ) !== $mode ) {
+		if ( ! isset( $names[ $name ] ) || ( null !== $mode && $names[ $name ] !== $mode ) ) {
 			return null;
 		}
+		$mode     = $names[ $name ];
 		$manifest = $this->get_metadata( $slug );
 		if ( null === $manifest ) {
 			return null;
@@ -115,6 +186,31 @@ class ManifestLoader {
 	}
 
 	/**
+	 * Reads the source index's icon row and expected alias mode.
+	 *
+	 * @param string $slug Collection slug.
+	 * @param string $name Saved icon name.
+	 * @return array|null
+	 */
+	private function saved_source_row( $slug, $name ) {
+		if ( ! array_key_exists( $slug, $this->saved_indexes ) ) {
+			$path                         = $this->base_dir . $slug . '/saved-index.json';
+			$data                         = is_readable( $path ) ? json_decode( file_get_contents( $path ), true ) : null;
+			$this->saved_indexes[ $slug ] = 1 === ( $data['version'] ?? null ) && is_array( $data['names'] ?? null ) && is_array( $data['icons'] ?? null ) ? $data : null;
+		}
+		$data      = $this->saved_indexes[ $slug ];
+		$reference = $data['names'][ $name ] ?? null;
+		if ( ! is_int( $reference ) || $reference < 0 || $reference >= count( $data['icons'] ) * IconNameIndex::MODE_COUNT ) {
+			return null;
+		}
+		$row = $data['icons'][ intdiv( $reference, IconNameIndex::MODE_COUNT ) ] ?? null;
+		if ( ! is_string( $row[0] ?? null ) || ! is_string( $row[1] ?? null ) || ! is_string( $row[2] ?? null ) || ! is_string( $row[3] ?? null ) || ! is_bool( $row[4] ?? null ) ) {
+			return null;
+		}
+		return array( $row, $reference % IconNameIndex::MODE_COUNT );
+	}
+
+	/**
 	 * Reads the generated ordered picker index when runtime filters are absent.
 	 *
 	 * @param string $slug Collection slug.
@@ -125,6 +221,11 @@ class ManifestLoader {
 			return null;
 		}
 		if ( array_key_exists( $slug, $this->picker_rows ) ) {
+			return $this->picker_rows[ $slug ];
+		}
+		$index = $this->bundled_index( $slug );
+		if ( $index ) {
+			$this->picker_rows[ $slug ] = $index->picker_rows();
 			return $this->picker_rows[ $slug ];
 		}
 		$path = $this->base_dir . $slug . '/picker-index.json';
@@ -256,9 +357,7 @@ class ManifestLoader {
 			return null;
 		}
 
-		// Include the package version so deterministic build timestamps cannot
-		// preserve an older manifest in a persistent object cache after upgrade.
-		$cache_key = 'manifest_' . md5( $this->base_dir ) . '_' . $slug . '_' . ( defined( 'ICON_LIBRARY_VERSION' ) ? ICON_LIBRARY_VERSION : 'dev' );
+		$cache_key = $this->manifest_cache_key( $slug );
 		$modified  = (int) filemtime( $path );
 		$cached    = wp_cache_get( $cache_key, 'icon_library' );
 		$manifest  = is_array( $cached ) && isset( $cached['modified'], $cached['manifest'] ) && $modified === $cached['modified'] ? $cached['manifest'] : false;
@@ -273,6 +372,14 @@ class ManifestLoader {
 
 			if ( ! is_array( $manifest ) || empty( $manifest['slug'] ) || $slug !== $manifest['slug'] ) {
 				return null;
+			}
+
+			$index = $this->bundled_index( $slug );
+			if ( $index || isset( $manifest['icons']['index'] ) ) {
+				$manifest['icons'] = $index ? $index->manifest_icons( $manifest['icons'] ?? null ) : null;
+				if ( null === $manifest['icons'] ) {
+					return null;
+				}
 			}
 
 			wp_cache_set(
@@ -313,8 +420,8 @@ class ManifestLoader {
 	private function get_pack( $slug ) {
 		if ( ! array_key_exists( $slug, $this->packs ) ) {
 			$directory            = $this->base_dir . $slug;
-			$path                 = $directory . '/artwork.json';
-			$this->packs[ $slug ] = file_exists( $path ) || is_link( $path ) ? new ArtworkPack( $directory ) : null;
+			$index                = $this->bundled_index( $slug );
+			$this->packs[ $slug ] = $index ? new ArtworkPack( $directory, $index ) : null;
 		}
 		return $this->packs[ $slug ];
 	}

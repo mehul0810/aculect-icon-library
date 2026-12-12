@@ -200,11 +200,11 @@ class BundledAdminPageTest extends TestCase {
 		return ob_get_clean();
 	}
 
-	/** All ten bundled families appear in local installation choices. */
+	/** All bundled families appear in local installation choices. */
 	public function test_install_tab_lists_all_bundled_families() {
 		$_GET['tab'] = 'install';
 		$collections = array();
-		foreach ( array( 'rune', 'iconoir', 'tabler-icons', 'ionicons', 'material-icons', 'bootstrap-icons', 'heroicons', 'phosphor', 'radix', 'font-awesome' ) as $slug ) {
+		foreach ( array( 'rune', 'iconoir', 'tabler-icons', 'ionicons', 'material-icons', 'bootstrap-icons', 'heroicons', 'phosphor', 'radix', 'font-awesome', 'lucide', 'keyline', 'hugeicons', 'fluent-ui' ) as $slug ) {
 			$collections[ $slug ] = array(
 				'slug'     => $slug,
 				'name'     => $slug,
@@ -222,7 +222,7 @@ class BundledAdminPageTest extends TestCase {
 		foreach ( array_keys( $collections ) as $slug ) {
 			$this->assertStringContainsString( '<h3>' . $slug . '</h3>', $html );
 		}
-		$this->assertSame( 10, substr_count( $html, 'class="icon-library-collection-row"' ) );
+		$this->assertSame( count( $collections ), substr_count( $html, 'class="icon-library-collection-row"' ) );
 		$this->assertSame( 3, substr_count( $html, 'class="icon-library-tab ' ) );
 		$this->assertStringContainsString( 'Install Library', $html );
 		$this->assertStringNotContainsString( 'icon_library_install_package', $html );

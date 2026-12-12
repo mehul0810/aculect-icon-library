@@ -73,6 +73,53 @@ class CoreIconRegistrarTest extends TestCase {
 		wp_unregister_icon( 'ownership-proof/one' );
 	}
 
+	/** A family with no active style must not retain its manifest during a bulk scan. */
+	public function test_bulk_scan_releases_families_without_enabled_variants() {
+		$registry = $this->getMockBuilder( CollectionRegistry::class )->disableOriginalConstructor()->getMock();
+		$registry->method( 'get_enabled_collection_slugs' )->willReturn( array( 'one', 'two' ) );
+		$registry->method( 'get_manifest' )->willReturn( array( 'icons' => array( array( 'variant' => 'outline' ) ) ) );
+		$registry->method( 'get_enabled_variants' )->willReturn( array() );
+		$released = array();
+		$registry->expects( $this->exactly( 2 ) )->method( 'release_scan_data' )->willReturnCallback(
+			static function ( $slug ) use ( &$released ) {
+				$released[] = $slug;
+			}
+		);
+		( new CoreIconRegistrar( $registry ) )->register_icons();
+		$this->assertSame( array( 'one', 'two' ), $released );
+	}
+
+	/** Ownership checks ignore Core metadata but respect third-party replacements. */
+	public function test_switch_blog_preserves_replaced_inline_registrations() {
+		foreach ( array( 'label', 'content', 'unchanged' ) as $changed ) {
+			$collection = $this->getMockBuilder( CollectionRegistry::class )->disableOriginalConstructor()->onlyMethods( array( 'get_svg_path', 'get_svg_content', 'clear_request_caches' ) )->getMock();
+			$collection->method( 'get_svg_path' )->willReturn( null );
+			$collection->method( 'get_svg_content' )->willReturn( '<svg><path d="M0 0"/></svg>' );
+			$registrar = new CoreIconRegistrar( $collection );
+			$method    = new ReflectionMethod( CoreIconRegistrar::class, 'register_icon' );
+			if ( PHP_VERSION_ID < 80100 ) {
+				$method->setAccessible( true );
+			}
+			$name = 'ownership-inline/' . $changed;
+			$method->invoke( $registrar, 'ownership-inline', array( 'coreIconName' => $name, 'label' => 'Original', 'path' => 'one.svg' ) );
+			$core = WP_Icons_Registry::get_instance();
+			$icon = $core->get_registered_icon( $name );
+			$this->assertTrue( $registrar->owns_registered_icon( $name, $icon ) );
+			if ( 'unchanged' !== $changed ) {
+				$icon[ $changed ] = 'external replacement';
+				$core->set_registered_icon( $name, $icon );
+				$this->assertFalse( $registrar->owns_registered_icon( $name, $core->get_registered_icon( $name ) ) );
+			}
+			$registrar->reset_for_blog_switch();
+			if ( 'unchanged' === $changed ) {
+				$this->assertNull( $core->get_registered_icon( $name ) );
+			} else {
+				$this->assertSame( 'external replacement', $core->get_registered_icon( $name )[ $changed ] );
+				wp_unregister_icon( $name );
+			}
+		}
+	}
+
 	public function test_mobile_picker_compat_style_is_scoped_to_wordpress_71() {
 		$registry  = $this->getMockBuilder( CollectionRegistry::class )->disableOriginalConstructor()->getMock();
 		$registrar = new CoreIconRegistrar( $registry );

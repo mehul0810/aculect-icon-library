@@ -1,0 +1,4238 @@
+{
+    "schemaVersion": 2,
+    "slug": "hugeicons",
+    "name": "Hugeicons",
+    "description": "A curated selection of MIT-licensed Hugeicons Free Stroke Rounded icons.",
+    "version": "4.3.5",
+    "license": {
+        "name": "MIT",
+        "url": "https://github.com/hugeicons/hugeicons/blob/bf880d758a69ab69edb278f8b529579fac54e5df/LICENSE.md"
+    },
+    "source": {
+        "name": "@hugeicons/core-free-icons",
+        "url": "https://github.com/hugeicons/hugeicons",
+        "revision": "bf880d758a69ab69edb278f8b529579fac54e5df"
+    },
+    "variants": [
+        {
+            "slug": "stroke-rounded",
+            "label": "Stroke Rounded",
+            "coreCompatible": false,
+            "defaultEnabled": true,
+            "iconCount": 272
+        }
+    ],
+    "categories": [
+        {
+            "slug": "general",
+            "label": "General",
+            "iconCount": 272
+        }
+    ],
+    "icons": [
+        {
+            "id": "hugeicons/stroke-rounded/align-bottom",
+            "coreIconName": "hugeicons/align-bottom-stroke-rounded",
+            "label": "Align Bottom",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "bottom"
+            ],
+            "path": "stroke-rounded/align-bottom.svg",
+            "sha256": "42748163df9db8aabfc002f6b95e5bbdcd50f6947e2a3a8f9aaf992712711474"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-box-bottom-center",
+            "coreIconName": "hugeicons/align-box-bottom-center-stroke-rounded",
+            "label": "Align Box Bottom Center",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "box",
+                "bottom",
+                "center"
+            ],
+            "path": "stroke-rounded/align-box-bottom-center.svg",
+            "sha256": "62224485f0069f60c858d37436e0bc6376b59f1d0aa52a5a658a3548414a2a5f"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-box-bottom-left",
+            "coreIconName": "hugeicons/align-box-bottom-left-stroke-rounded",
+            "label": "Align Box Bottom Left",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "box",
+                "bottom",
+                "left"
+            ],
+            "path": "stroke-rounded/align-box-bottom-left.svg",
+            "sha256": "c87ca6bb736a7630afcaa666aed259576dacec31c8740261fa8282700731d105"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-box-bottom-right",
+            "coreIconName": "hugeicons/align-box-bottom-right-stroke-rounded",
+            "label": "Align Box Bottom Right",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "box",
+                "bottom",
+                "right"
+            ],
+            "path": "stroke-rounded/align-box-bottom-right.svg",
+            "sha256": "c95e2c770d8236b654a7ed720407824cac66a4a34943542bf02ef3b33afa8a47"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-box-middle-center",
+            "coreIconName": "hugeicons/align-box-middle-center-stroke-rounded",
+            "label": "Align Box Middle Center",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "box",
+                "middle",
+                "center"
+            ],
+            "path": "stroke-rounded/align-box-middle-center.svg",
+            "sha256": "d75561b45ffb154ff5782011ba39ddadff97e2be3e8888617602791dfad3eef0"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-box-middle-left",
+            "coreIconName": "hugeicons/align-box-middle-left-stroke-rounded",
+            "label": "Align Box Middle Left",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "box",
+                "middle",
+                "left"
+            ],
+            "path": "stroke-rounded/align-box-middle-left.svg",
+            "sha256": "7f57f3ae41d230ac5553a3d1454d659768a557c3e40a740b4b4ba1d40f0cbe83"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-box-middle-right",
+            "coreIconName": "hugeicons/align-box-middle-right-stroke-rounded",
+            "label": "Align Box Middle Right",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "box",
+                "middle",
+                "right"
+            ],
+            "path": "stroke-rounded/align-box-middle-right.svg",
+            "sha256": "86b5beaf5492a2f16f2305940003dcb7136e5239c1014952f1f40ce2e5b3a8cc"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-box-top-center",
+            "coreIconName": "hugeicons/align-box-top-center-stroke-rounded",
+            "label": "Align Box Top Center",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "box",
+                "top",
+                "center"
+            ],
+            "path": "stroke-rounded/align-box-top-center.svg",
+            "sha256": "bd7043e83bf9a7b99949ae8ee929d1448b91fbf4999f53f3425e2c1881c86b98"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-box-top-left",
+            "coreIconName": "hugeicons/align-box-top-left-stroke-rounded",
+            "label": "Align Box Top Left",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "box",
+                "top",
+                "left"
+            ],
+            "path": "stroke-rounded/align-box-top-left.svg",
+            "sha256": "476ecd372b8866b2e35ecb63d66c7f3d4533b160b794c804e6e4017cecde4d59"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-box-top-right",
+            "coreIconName": "hugeicons/align-box-top-right-stroke-rounded",
+            "label": "Align Box Top Right",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "box",
+                "top",
+                "right"
+            ],
+            "path": "stroke-rounded/align-box-top-right.svg",
+            "sha256": "05e20e83b794aa90df410615dca79a84aeb0477304a06cbf412b6f3f588e5377"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-end-horizontal",
+            "coreIconName": "hugeicons/align-end-horizontal-stroke-rounded",
+            "label": "Align End Horizontal",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "end",
+                "horizontal"
+            ],
+            "path": "stroke-rounded/align-end-horizontal.svg",
+            "sha256": "1333123c938f9b485cb4f5392870d000833e336bc3088ef246da74b796999cfa"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-end-vertical",
+            "coreIconName": "hugeicons/align-end-vertical-stroke-rounded",
+            "label": "Align End Vertical",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "end",
+                "vertical"
+            ],
+            "path": "stroke-rounded/align-end-vertical.svg",
+            "sha256": "995e8728e5e50e02732ffa00a051d15689971615abe593478d8074968b90af9b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-horizontal-center",
+            "coreIconName": "hugeicons/align-horizontal-center-stroke-rounded",
+            "label": "Align Horizontal Center",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "horizontal",
+                "center"
+            ],
+            "path": "stroke-rounded/align-horizontal-center.svg",
+            "sha256": "92eabf6614eafb69f15018274c4783c8625e09b83532d48aa7e187f9f520b622"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-horizontal-distribute-center",
+            "coreIconName": "hugeicons/align-horizontal-distribute-center-stroke-rounded",
+            "label": "Align Horizontal Distribute Center",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "horizontal",
+                "distribute",
+                "center"
+            ],
+            "path": "stroke-rounded/align-horizontal-distribute-center.svg",
+            "sha256": "8758bd470ed3c259d97876db3ada803d58a7ef370790678997f288ad9b924240"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-horizontal-distribute-end",
+            "coreIconName": "hugeicons/align-horizontal-distribute-end-stroke-rounded",
+            "label": "Align Horizontal Distribute End",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "horizontal",
+                "distribute",
+                "end"
+            ],
+            "path": "stroke-rounded/align-horizontal-distribute-end.svg",
+            "sha256": "9c1176431df8adf4d82a9a10a0f581e0edf656c6d1e2f34afe7d5751a588de63"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-horizontal-distribute-start",
+            "coreIconName": "hugeicons/align-horizontal-distribute-start-stroke-rounded",
+            "label": "Align Horizontal Distribute Start",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "horizontal",
+                "distribute",
+                "start"
+            ],
+            "path": "stroke-rounded/align-horizontal-distribute-start.svg",
+            "sha256": "9dc2acb29031949ab56f5275e9a34cf9a07ae68f5a5e509607eb0ec4eee17fd8"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-horizontal-justify-center",
+            "coreIconName": "hugeicons/align-horizontal-justify-center-stroke-rounded",
+            "label": "Align Horizontal Justify Center",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "horizontal",
+                "justify",
+                "center"
+            ],
+            "path": "stroke-rounded/align-horizontal-justify-center.svg",
+            "sha256": "943a69488f58ee25e843999807c0403877e621dceaeba0054ba4e4e6c61044b6"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-horizontal-justify-end",
+            "coreIconName": "hugeicons/align-horizontal-justify-end-stroke-rounded",
+            "label": "Align Horizontal Justify End",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "horizontal",
+                "justify",
+                "end"
+            ],
+            "path": "stroke-rounded/align-horizontal-justify-end.svg",
+            "sha256": "2952b5450eb59c97e116826bb2178d5e01488d3571e99e96de0a7a2da05334f7"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-horizontal-justify-start",
+            "coreIconName": "hugeicons/align-horizontal-justify-start-stroke-rounded",
+            "label": "Align Horizontal Justify Start",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "horizontal",
+                "justify",
+                "start"
+            ],
+            "path": "stroke-rounded/align-horizontal-justify-start.svg",
+            "sha256": "886c934b026dd41640d854567bc0d953c2ad0b59bb6d213d5e92933ca5df50da"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-horizontal-space-around",
+            "coreIconName": "hugeicons/align-horizontal-space-around-stroke-rounded",
+            "label": "Align Horizontal Space Around",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "horizontal",
+                "space",
+                "around"
+            ],
+            "path": "stroke-rounded/align-horizontal-space-around.svg",
+            "sha256": "5d88fec053e5804028ecd3720d919f818037eec978e4c338a9a94425c01c59a5"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-horizontal-space-between",
+            "coreIconName": "hugeicons/align-horizontal-space-between-stroke-rounded",
+            "label": "Align Horizontal Space Between",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "horizontal",
+                "space",
+                "between"
+            ],
+            "path": "stroke-rounded/align-horizontal-space-between.svg",
+            "sha256": "eeeb5b347db385c01eddf4dc1708062d6ceb0566d66ec8e49e14abc4a1ec7515"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-left",
+            "coreIconName": "hugeicons/align-left-stroke-rounded",
+            "label": "Align Left",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "left"
+            ],
+            "path": "stroke-rounded/align-left.svg",
+            "sha256": "9c6a90d4bad9ce61539f4873dedee347292671184b8b0e669d37c78216100e7a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-right",
+            "coreIconName": "hugeicons/align-right-stroke-rounded",
+            "label": "Align Right",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "right"
+            ],
+            "path": "stroke-rounded/align-right.svg",
+            "sha256": "4964e8928285e9489153f8cc5d70963c9d1717ef98ef52a53f7f8bf74bdcea59"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-start-horizontal",
+            "coreIconName": "hugeicons/align-start-horizontal-stroke-rounded",
+            "label": "Align Start Horizontal",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "start",
+                "horizontal"
+            ],
+            "path": "stroke-rounded/align-start-horizontal.svg",
+            "sha256": "79f4cd46f758799b4a0ff9f80a200e5807b1e3ba3bb762b1f135df37137eb5f3"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-start-vertical",
+            "coreIconName": "hugeicons/align-start-vertical-stroke-rounded",
+            "label": "Align Start Vertical",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "start",
+                "vertical"
+            ],
+            "path": "stroke-rounded/align-start-vertical.svg",
+            "sha256": "01a275baea47f7f076e938fed23514abfb5427d7e59229ebd9d56302f2cf8ca5"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-top",
+            "coreIconName": "hugeicons/align-top-stroke-rounded",
+            "label": "Align Top",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "top"
+            ],
+            "path": "stroke-rounded/align-top.svg",
+            "sha256": "36a11c4d1a42da6863f2b86373cac17be1a100342cafdce4f19661a68d31185d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-vertical-center",
+            "coreIconName": "hugeicons/align-vertical-center-stroke-rounded",
+            "label": "Align Vertical Center",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "vertical",
+                "center"
+            ],
+            "path": "stroke-rounded/align-vertical-center.svg",
+            "sha256": "a3f2fa0b3b4be6af60f4a2db7c2590015c742dce5ae5f1270b5358b7a0b145c1"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-vertical-distribute-center",
+            "coreIconName": "hugeicons/align-vertical-distribute-center-stroke-rounded",
+            "label": "Align Vertical Distribute Center",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "vertical",
+                "distribute",
+                "center"
+            ],
+            "path": "stroke-rounded/align-vertical-distribute-center.svg",
+            "sha256": "4c3cc4c5e5c3ce6ce40329fef7041872094de11bec3aa4e87b2f6f38ed2713f9"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-vertical-distribute-end",
+            "coreIconName": "hugeicons/align-vertical-distribute-end-stroke-rounded",
+            "label": "Align Vertical Distribute End",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "vertical",
+                "distribute",
+                "end"
+            ],
+            "path": "stroke-rounded/align-vertical-distribute-end.svg",
+            "sha256": "3ee0fdfd542a8eec1997d7357c2da98631c6f2bd0b1e660d289725f244766f46"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-vertical-distribute-start",
+            "coreIconName": "hugeicons/align-vertical-distribute-start-stroke-rounded",
+            "label": "Align Vertical Distribute Start",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "vertical",
+                "distribute",
+                "start"
+            ],
+            "path": "stroke-rounded/align-vertical-distribute-start.svg",
+            "sha256": "61b1d4bc174bbd59c4ae41a53593825d628150d3d2fec1157715ee6945cc594a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-vertical-justify-center",
+            "coreIconName": "hugeicons/align-vertical-justify-center-stroke-rounded",
+            "label": "Align Vertical Justify Center",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "vertical",
+                "justify",
+                "center"
+            ],
+            "path": "stroke-rounded/align-vertical-justify-center.svg",
+            "sha256": "49bccb5bcd2ae016150e494a8cb1c2bcd0f84555d263b996fd899a86ce4e312f"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-vertical-justify-end",
+            "coreIconName": "hugeicons/align-vertical-justify-end-stroke-rounded",
+            "label": "Align Vertical Justify End",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "vertical",
+                "justify",
+                "end"
+            ],
+            "path": "stroke-rounded/align-vertical-justify-end.svg",
+            "sha256": "1995bf4a96a54e006fe063be1463be51eb5494e968c7818f6a7334a114bbd0e5"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-vertical-justify-start",
+            "coreIconName": "hugeicons/align-vertical-justify-start-stroke-rounded",
+            "label": "Align Vertical Justify Start",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "vertical",
+                "justify",
+                "start"
+            ],
+            "path": "stroke-rounded/align-vertical-justify-start.svg",
+            "sha256": "7ca90cf6a827b01f6553749887b08798d2449934d6fbc8c87a29ea374e1e66c7"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-vertical-space-around",
+            "coreIconName": "hugeicons/align-vertical-space-around-stroke-rounded",
+            "label": "Align Vertical Space Around",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "vertical",
+                "space",
+                "around"
+            ],
+            "path": "stroke-rounded/align-vertical-space-around.svg",
+            "sha256": "2f3c5a437a4320a17d4a55f27a8558e9b22134f4994cbe848e0cacf185968bc9"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/align-vertical-space-between",
+            "coreIconName": "hugeicons/align-vertical-space-between-stroke-rounded",
+            "label": "Align Vertical Space Between",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "align",
+                "vertical",
+                "space",
+                "between"
+            ],
+            "path": "stroke-rounded/align-vertical-space-between.svg",
+            "sha256": "34697c8453563f260feeae53655f694efbbd69cc66987b9356ac1096f5ed507c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-all-direction",
+            "coreIconName": "hugeicons/arrow-all-direction-stroke-rounded",
+            "label": "Arrow All Direction",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "all",
+                "direction"
+            ],
+            "path": "stroke-rounded/arrow-all-direction.svg",
+            "sha256": "b8f30456666f361d7f282d622450d9ef691ba82b19de0b21cebd7c4133116dbe"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-big-down-dash",
+            "coreIconName": "hugeicons/arrow-big-down-dash-stroke-rounded",
+            "label": "Arrow Big Down Dash",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "big",
+                "down",
+                "dash"
+            ],
+            "path": "stroke-rounded/arrow-big-down-dash.svg",
+            "sha256": "d62a966add7aee97c9b52e333645b0caf7cc80b9a2d51166866a1e72e7d28008"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-big-left-dash",
+            "coreIconName": "hugeicons/arrow-big-left-dash-stroke-rounded",
+            "label": "Arrow Big Left Dash",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "big",
+                "left",
+                "dash"
+            ],
+            "path": "stroke-rounded/arrow-big-left-dash.svg",
+            "sha256": "75ffa28c547cd927499e7302f71003c9f96c9b69a2834a97449789979ac11f78"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-big-up-dash",
+            "coreIconName": "hugeicons/arrow-big-up-dash-stroke-rounded",
+            "label": "Arrow Big Up Dash",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "big",
+                "up",
+                "dash"
+            ],
+            "path": "stroke-rounded/arrow-big-up-dash.svg",
+            "sha256": "c5757db5efafab66b4092a3208343599856c4682f838d2216e1a320661aa74c2"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-data-transfer-diagonal",
+            "coreIconName": "hugeicons/arrow-data-transfer-diagonal-stroke-rounded",
+            "label": "Arrow Data Transfer Diagonal",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "data",
+                "transfer",
+                "diagonal"
+            ],
+            "path": "stroke-rounded/arrow-data-transfer-diagonal.svg",
+            "sha256": "23c1d8a2fe9418b3f7de83d93cc9e9748daed35f057b7c3d8e68b52aea3de996"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-data-transfer-horizontal",
+            "coreIconName": "hugeicons/arrow-data-transfer-horizontal-stroke-rounded",
+            "label": "Arrow Data Transfer Horizontal",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "data",
+                "transfer",
+                "horizontal"
+            ],
+            "path": "stroke-rounded/arrow-data-transfer-horizontal.svg",
+            "sha256": "25bd3b8dca05cd042c0a4183fe878aa8c5000f24a7cd06bd72c4e06e016816dc"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-data-transfer-vertical",
+            "coreIconName": "hugeicons/arrow-data-transfer-vertical-stroke-rounded",
+            "label": "Arrow Data Transfer Vertical",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "data",
+                "transfer",
+                "vertical"
+            ],
+            "path": "stroke-rounded/arrow-data-transfer-vertical.svg",
+            "sha256": "df6c138e184faede484a03bb10e2746691fb9bdec8a9fdb3d2636f2d9817413b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-diagonal",
+            "coreIconName": "hugeicons/arrow-diagonal-stroke-rounded",
+            "label": "Arrow Diagonal",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "diagonal"
+            ],
+            "path": "stroke-rounded/arrow-diagonal.svg",
+            "sha256": "01f8e9b5c68f686f0d8ada2edd37696d809d5217b2327879df4727079d508b1d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down01",
+            "coreIconName": "hugeicons/arrow-down01-stroke-rounded",
+            "label": "Arrow Down01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down01"
+            ],
+            "path": "stroke-rounded/arrow-down01.svg",
+            "sha256": "3384220f30e4c3f755cdc5f47c6d57b67dff1ae015ba789b1fdff8f768a0af0a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down02",
+            "coreIconName": "hugeicons/arrow-down02-stroke-rounded",
+            "label": "Arrow Down02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down02"
+            ],
+            "path": "stroke-rounded/arrow-down02.svg",
+            "sha256": "2c29569873d73e4283f0a0fbcce1ba624752d34f9875a71e81caf0a4789b505b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down04",
+            "coreIconName": "hugeicons/arrow-down04-stroke-rounded",
+            "label": "Arrow Down04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down04"
+            ],
+            "path": "stroke-rounded/arrow-down04.svg",
+            "sha256": "c75e1f1f21178f8febf638290ad59cb430000481db7249dd21aaee46e7f83595"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down05",
+            "coreIconName": "hugeicons/arrow-down05-stroke-rounded",
+            "label": "Arrow Down05",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down05"
+            ],
+            "path": "stroke-rounded/arrow-down05.svg",
+            "sha256": "9c118dde45c71383d83493a912db1c5ad5fa9f0961fa965deeed1e96875bd565"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-az",
+            "coreIconName": "hugeicons/arrow-down-az-stroke-rounded",
+            "label": "Arrow Down AZ",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "az"
+            ],
+            "path": "stroke-rounded/arrow-down-az.svg",
+            "sha256": "f174b73a2967244fcfa5db4d9675549a7641f1046f47db4502ec94588059b31a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-big",
+            "coreIconName": "hugeicons/arrow-down-big-stroke-rounded",
+            "label": "Arrow Down Big",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "big"
+            ],
+            "path": "stroke-rounded/arrow-down-big.svg",
+            "sha256": "09569873064268f5e940a67b37ba56c45c08eb2c691049136431f8208a1702a9"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-double",
+            "coreIconName": "hugeicons/arrow-down-double-stroke-rounded",
+            "label": "Arrow Down Double",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "double"
+            ],
+            "path": "stroke-rounded/arrow-down-double.svg",
+            "sha256": "4e27c71c97479987ec979d8e1406b5004a7f1adb0e78ee0a6a17ee5b58abe2e6"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-from-line",
+            "coreIconName": "hugeicons/arrow-down-from-line-stroke-rounded",
+            "label": "Arrow Down From Line",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "from",
+                "line"
+            ],
+            "path": "stroke-rounded/arrow-down-from-line.svg",
+            "sha256": "8749a3226b0ae0e18865a5d35db9312b9f777196400c4b21bd38e4bbc45ea50d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-left01",
+            "coreIconName": "hugeicons/arrow-down-left01-stroke-rounded",
+            "label": "Arrow Down Left01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "left01"
+            ],
+            "path": "stroke-rounded/arrow-down-left01.svg",
+            "sha256": "d618eb8387609767576bc195e619a537c46b70b944719141cc502e044c8242cf"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-left02",
+            "coreIconName": "hugeicons/arrow-down-left02-stroke-rounded",
+            "label": "Arrow Down Left02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "left02"
+            ],
+            "path": "stroke-rounded/arrow-down-left02.svg",
+            "sha256": "f0c65d98f347b42f97c4e3bdd9739934d347399d3aca0e64416200144739320e"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-narrow-wide",
+            "coreIconName": "hugeicons/arrow-down-narrow-wide-stroke-rounded",
+            "label": "Arrow Down Narrow Wide",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "narrow",
+                "wide"
+            ],
+            "path": "stroke-rounded/arrow-down-narrow-wide.svg",
+            "sha256": "8b1fb6b362fb2fa77d52b9e2a1374c7eeb39a30e4054d71c87b3c6c73db42ec2"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-one-zero",
+            "coreIconName": "hugeicons/arrow-down-one-zero-stroke-rounded",
+            "label": "Arrow Down One Zero",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "one",
+                "zero"
+            ],
+            "path": "stroke-rounded/arrow-down-one-zero.svg",
+            "sha256": "2f19c73712854093d96ffbb24310ba95d8bb52fae1f3aa079ca8937e329a9191"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-right01",
+            "coreIconName": "hugeicons/arrow-down-right01-stroke-rounded",
+            "label": "Arrow Down Right01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "right01"
+            ],
+            "path": "stroke-rounded/arrow-down-right01.svg",
+            "sha256": "9038fc8f2df8e83e26ddc74319a9a76165cb63b410d65a9d8f0778f6473f85eb"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-right02",
+            "coreIconName": "hugeicons/arrow-down-right02-stroke-rounded",
+            "label": "Arrow Down Right02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "right02"
+            ],
+            "path": "stroke-rounded/arrow-down-right02.svg",
+            "sha256": "296d9cee56347bb3b9c9cdbf9725c09fea5ca49357d5e38cf035b7d98f21ff6c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-to-dot",
+            "coreIconName": "hugeicons/arrow-down-to-dot-stroke-rounded",
+            "label": "Arrow Down To Dot",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "to",
+                "dot"
+            ],
+            "path": "stroke-rounded/arrow-down-to-dot.svg",
+            "sha256": "cbe40c786d09ae8092b83816862b00df954b0eeb3592519f63eeb6fef4f6102a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-wide-narrow",
+            "coreIconName": "hugeicons/arrow-down-wide-narrow-stroke-rounded",
+            "label": "Arrow Down Wide Narrow",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "wide",
+                "narrow"
+            ],
+            "path": "stroke-rounded/arrow-down-wide-narrow.svg",
+            "sha256": "8fbe90476821013d049b0ca0ab11f87870e7ade71c437cfd3e4ccfc7a62c6fb5"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-za",
+            "coreIconName": "hugeicons/arrow-down-za-stroke-rounded",
+            "label": "Arrow Down Za",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "za"
+            ],
+            "path": "stroke-rounded/arrow-down-za.svg",
+            "sha256": "f9ad05d153324e292a3dfc89a4a1f4e668a39909f8adffa1a126db5a866257aa"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-down-zero-one",
+            "coreIconName": "hugeicons/arrow-down-zero-one-stroke-rounded",
+            "label": "Arrow Down Zero One",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "down",
+                "zero",
+                "one"
+            ],
+            "path": "stroke-rounded/arrow-down-zero-one.svg",
+            "sha256": "7d7560f43534417ff44e89fbfd78ce2c30b850a348a10408a8dec285b28d2445"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-expand01",
+            "coreIconName": "hugeicons/arrow-expand01-stroke-rounded",
+            "label": "Arrow Expand01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "expand01"
+            ],
+            "path": "stroke-rounded/arrow-expand01.svg",
+            "sha256": "dbffb7f73b04ed2e03cecbda222e65e14564e2e287bfc8bcfcf31eea987c610b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-expand02",
+            "coreIconName": "hugeicons/arrow-expand02-stroke-rounded",
+            "label": "Arrow Expand02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "expand02"
+            ],
+            "path": "stroke-rounded/arrow-expand02.svg",
+            "sha256": "8cd8f972459232a548774bde492ba2e0f2c3af4f91d98c9f392836804935e43f"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-expand-diagonal01",
+            "coreIconName": "hugeicons/arrow-expand-diagonal01-stroke-rounded",
+            "label": "Arrow Expand Diagonal01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "expand",
+                "diagonal01"
+            ],
+            "path": "stroke-rounded/arrow-expand-diagonal01.svg",
+            "sha256": "57d31e989f6d600156ec8607fef23cccf4471279f1523582cfce5f5fe2ee76bd"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-expand-diagonal02",
+            "coreIconName": "hugeicons/arrow-expand-diagonal02-stroke-rounded",
+            "label": "Arrow Expand Diagonal02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "expand",
+                "diagonal02"
+            ],
+            "path": "stroke-rounded/arrow-expand-diagonal02.svg",
+            "sha256": "eadde141bf08d0a3638503de541159aa2a54ed78056d1a322155fd7a3673a597"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-expand",
+            "coreIconName": "hugeicons/arrow-expand-stroke-rounded",
+            "label": "Arrow Expand",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "expand"
+            ],
+            "path": "stroke-rounded/arrow-expand.svg",
+            "sha256": "f25a9349f375950be779bbd404acf052cda97a01a1121b51213d3f21a8173c6a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-horizontal",
+            "coreIconName": "hugeicons/arrow-horizontal-stroke-rounded",
+            "label": "Arrow Horizontal",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "horizontal"
+            ],
+            "path": "stroke-rounded/arrow-horizontal.svg",
+            "sha256": "04bd16bf7c43367fda0438421144ae92e543a34e9056e8d48058aad4830b09ea"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-left01",
+            "coreIconName": "hugeicons/arrow-left01-stroke-rounded",
+            "label": "Arrow Left01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "left01"
+            ],
+            "path": "stroke-rounded/arrow-left01.svg",
+            "sha256": "0135f9cb639fb60b950d94c0a0701a14381ddf7c6d8a523a2a26915abd0be02b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-left02",
+            "coreIconName": "hugeicons/arrow-left02-stroke-rounded",
+            "label": "Arrow Left02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "left02"
+            ],
+            "path": "stroke-rounded/arrow-left02.svg",
+            "sha256": "8027b619116be2c71d0a3452279f04b22e1090db167fbb896bc4b34a17d35e63"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-left04",
+            "coreIconName": "hugeicons/arrow-left04-stroke-rounded",
+            "label": "Arrow Left04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "left04"
+            ],
+            "path": "stroke-rounded/arrow-left04.svg",
+            "sha256": "4ee816fe5bfa94575c987548dd0cc50ce5ce8ea0e754bd1de2f831651e4628e7"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-left05",
+            "coreIconName": "hugeicons/arrow-left05-stroke-rounded",
+            "label": "Arrow Left05",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "left05"
+            ],
+            "path": "stroke-rounded/arrow-left05.svg",
+            "sha256": "bad743d219c3bbf4744b3cbf682cd31f90fe1e2eafecee5e890821c700e61e1e"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-left-big",
+            "coreIconName": "hugeicons/arrow-left-big-stroke-rounded",
+            "label": "Arrow Left Big",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "left",
+                "big"
+            ],
+            "path": "stroke-rounded/arrow-left-big.svg",
+            "sha256": "1f055d47dce9f14a82372915c9dd497785df1cc79de6c68dcdd6f261e5eb84b7"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-left-double",
+            "coreIconName": "hugeicons/arrow-left-double-stroke-rounded",
+            "label": "Arrow Left Double",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "left",
+                "double"
+            ],
+            "path": "stroke-rounded/arrow-left-double.svg",
+            "sha256": "e934ca870e8bca9387dd7962485de1218de8459de1ba3fe6ec4c8c46f02dc4d0"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-left-from-line",
+            "coreIconName": "hugeicons/arrow-left-from-line-stroke-rounded",
+            "label": "Arrow Left From Line",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "left",
+                "from",
+                "line"
+            ],
+            "path": "stroke-rounded/arrow-left-from-line.svg",
+            "sha256": "73a4c2ac89d7c836cf2ebbae0ad2aa37838a4d6f1aee22efe0bfef276801c8ea"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-left-right",
+            "coreIconName": "hugeicons/arrow-left-right-stroke-rounded",
+            "label": "Arrow Left Right",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "left",
+                "right"
+            ],
+            "path": "stroke-rounded/arrow-left-right.svg",
+            "sha256": "8b6010110d5f606713e66b72e332d6195d76c481aefbdb40c69440aba932e5e2"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-move-down-left",
+            "coreIconName": "hugeicons/arrow-move-down-left-stroke-rounded",
+            "label": "Arrow Move Down Left",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "move",
+                "down",
+                "left"
+            ],
+            "path": "stroke-rounded/arrow-move-down-left.svg",
+            "sha256": "73eaaa5becebd9db468139177f34305e4644a635274fed6518a4d9d25880a196"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-move-down-right",
+            "coreIconName": "hugeicons/arrow-move-down-right-stroke-rounded",
+            "label": "Arrow Move Down Right",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "move",
+                "down",
+                "right"
+            ],
+            "path": "stroke-rounded/arrow-move-down-right.svg",
+            "sha256": "2bbe5ab16d0bce8783b935889afca6fadd5ebfccd240062cb96cb20d60839ace"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-move-left-down",
+            "coreIconName": "hugeicons/arrow-move-left-down-stroke-rounded",
+            "label": "Arrow Move Left Down",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "move",
+                "left",
+                "down"
+            ],
+            "path": "stroke-rounded/arrow-move-left-down.svg",
+            "sha256": "2d92760e1cb89492843da2eb5be70298874ae1a06d0a6899dcfd8b3184645250"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-move-right-down",
+            "coreIconName": "hugeicons/arrow-move-right-down-stroke-rounded",
+            "label": "Arrow Move Right Down",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "move",
+                "right",
+                "down"
+            ],
+            "path": "stroke-rounded/arrow-move-right-down.svg",
+            "sha256": "5d707d56ac744cf93032e972d105d627055a495dd8927c355f2e1257a1dd219d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-move-up-left",
+            "coreIconName": "hugeicons/arrow-move-up-left-stroke-rounded",
+            "label": "Arrow Move Up Left",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "move",
+                "up",
+                "left"
+            ],
+            "path": "stroke-rounded/arrow-move-up-left.svg",
+            "sha256": "a484a6701895c863932bb619606fa318c6ae18bbbe221e004a5aa66a52c2693b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-move-up-right",
+            "coreIconName": "hugeicons/arrow-move-up-right-stroke-rounded",
+            "label": "Arrow Move Up Right",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "move",
+                "up",
+                "right"
+            ],
+            "path": "stroke-rounded/arrow-move-up-right.svg",
+            "sha256": "0de00a4fb012c38ce2abeadeeb3fce1d66c099df6c81af90cabd8828069a2fd7"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-reload-horizontal",
+            "coreIconName": "hugeicons/arrow-reload-horizontal-stroke-rounded",
+            "label": "Arrow Reload Horizontal",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "reload",
+                "horizontal"
+            ],
+            "path": "stroke-rounded/arrow-reload-horizontal.svg",
+            "sha256": "e8bc7b6814b61f04df14090adcae47dc921802c84dbc3abec9a3f942c269e0b5"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-reload-vertical",
+            "coreIconName": "hugeicons/arrow-reload-vertical-stroke-rounded",
+            "label": "Arrow Reload Vertical",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "reload",
+                "vertical"
+            ],
+            "path": "stroke-rounded/arrow-reload-vertical.svg",
+            "sha256": "a51e7cb18622d3619387a167f89bc9843ed8bdf4d77359933ab14a914141c801"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-right01",
+            "coreIconName": "hugeicons/arrow-right01-stroke-rounded",
+            "label": "Arrow Right01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "right01"
+            ],
+            "path": "stroke-rounded/arrow-right01.svg",
+            "sha256": "aaaaf33e8150a69d6b5d01a40e807bc7c138a4aa29c569a472832b4b0c17bf68"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-right02",
+            "coreIconName": "hugeicons/arrow-right02-stroke-rounded",
+            "label": "Arrow Right02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "right02"
+            ],
+            "path": "stroke-rounded/arrow-right02.svg",
+            "sha256": "39fec0bd73062136d386dbae323affc3209b420fb25745962d0c0ed6a7e76c05"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-right04",
+            "coreIconName": "hugeicons/arrow-right04-stroke-rounded",
+            "label": "Arrow Right04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "right04"
+            ],
+            "path": "stroke-rounded/arrow-right04.svg",
+            "sha256": "dc6baf6b0f46735b78431f8bf90f36a1d212711d59b200cc1c7ace55fc0388c4"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-right05",
+            "coreIconName": "hugeicons/arrow-right05-stroke-rounded",
+            "label": "Arrow Right05",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "right05"
+            ],
+            "path": "stroke-rounded/arrow-right05.svg",
+            "sha256": "74bce5706687ca2c663b1adcef4d80dc561d90693ea7b605ccd2bb041db48c78"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-right-big",
+            "coreIconName": "hugeicons/arrow-right-big-stroke-rounded",
+            "label": "Arrow Right Big",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "right",
+                "big"
+            ],
+            "path": "stroke-rounded/arrow-right-big.svg",
+            "sha256": "60ce9b692a3a9e00c03f5405f52ed75e454cb6f8a906b02c1d78170687b323b6"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-right-double",
+            "coreIconName": "hugeicons/arrow-right-double-stroke-rounded",
+            "label": "Arrow Right Double",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "right",
+                "double"
+            ],
+            "path": "stroke-rounded/arrow-right-double.svg",
+            "sha256": "0d4706f1f2287e6f304e393292151ab5642255bc69899db441f27c64d744b6bb"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-right-from-line",
+            "coreIconName": "hugeicons/arrow-right-from-line-stroke-rounded",
+            "label": "Arrow Right From Line",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "right",
+                "from",
+                "line"
+            ],
+            "path": "stroke-rounded/arrow-right-from-line.svg",
+            "sha256": "3e0a91e5317961a6417c81cee01a46fe2df6917f75c019ff4543badcad1319d7"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-shrink01",
+            "coreIconName": "hugeicons/arrow-shrink01-stroke-rounded",
+            "label": "Arrow Shrink01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "shrink01"
+            ],
+            "path": "stroke-rounded/arrow-shrink01.svg",
+            "sha256": "f35b55b7f1e042086ea558ef40b71fa65db2090107baede22d211ce8f5e3f39b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-shrink02",
+            "coreIconName": "hugeicons/arrow-shrink02-stroke-rounded",
+            "label": "Arrow Shrink02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "shrink02"
+            ],
+            "path": "stroke-rounded/arrow-shrink02.svg",
+            "sha256": "0a0a70405deeb4ed33a0570458399ee2b43a442c70855015ec5314b619066e1a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-shrink",
+            "coreIconName": "hugeicons/arrow-shrink-stroke-rounded",
+            "label": "Arrow Shrink",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "shrink"
+            ],
+            "path": "stroke-rounded/arrow-shrink.svg",
+            "sha256": "d76a9a6bb333b129101b49d8520d5e719e59fd0adf88deaded9836ffd39a70c0"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-turn-backward",
+            "coreIconName": "hugeicons/arrow-turn-backward-stroke-rounded",
+            "label": "Arrow Turn Backward",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "turn",
+                "backward"
+            ],
+            "path": "stroke-rounded/arrow-turn-backward.svg",
+            "sha256": "4cf50d531a2f3985858d2a058f8e89b404fee6260a04cdf6e9e624e04166c6ff"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-turn-down",
+            "coreIconName": "hugeicons/arrow-turn-down-stroke-rounded",
+            "label": "Arrow Turn Down",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "turn",
+                "down"
+            ],
+            "path": "stroke-rounded/arrow-turn-down.svg",
+            "sha256": "115a71ec4315e19be1a483ed7298c3368645d9bc4857eee0db80bae43bca8882"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-turn-forward",
+            "coreIconName": "hugeicons/arrow-turn-forward-stroke-rounded",
+            "label": "Arrow Turn Forward",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "turn",
+                "forward"
+            ],
+            "path": "stroke-rounded/arrow-turn-forward.svg",
+            "sha256": "3c0c27664e7b5a40be524527ce46c978c1b99c4b891e4432cc144004a3522abc"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-turn-up",
+            "coreIconName": "hugeicons/arrow-turn-up-stroke-rounded",
+            "label": "Arrow Turn Up",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "turn",
+                "up"
+            ],
+            "path": "stroke-rounded/arrow-turn-up.svg",
+            "sha256": "39103297172c96919e7ac2b7441f8add4663784a31c3044299061f9323b3814a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up01",
+            "coreIconName": "hugeicons/arrow-up01-stroke-rounded",
+            "label": "Arrow Up01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up01"
+            ],
+            "path": "stroke-rounded/arrow-up01.svg",
+            "sha256": "d23dec9dae060045945689dbe9ac25d291b343b3273d0e4c9ff6bb2b3016cdbf"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up02",
+            "coreIconName": "hugeicons/arrow-up02-stroke-rounded",
+            "label": "Arrow Up02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up02"
+            ],
+            "path": "stroke-rounded/arrow-up02.svg",
+            "sha256": "c66ac97edf6447c8014c2e526b5f3bbbe83f709ec21d6f2b986faf26446a8f9c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up04",
+            "coreIconName": "hugeicons/arrow-up04-stroke-rounded",
+            "label": "Arrow Up04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up04"
+            ],
+            "path": "stroke-rounded/arrow-up04.svg",
+            "sha256": "160051d4d17dac21a3a6e2536e19fa887a07e45284ab2172bc4e22ae59043dcf"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up05",
+            "coreIconName": "hugeicons/arrow-up05-stroke-rounded",
+            "label": "Arrow Up05",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up05"
+            ],
+            "path": "stroke-rounded/arrow-up05.svg",
+            "sha256": "54f96de404d48e53f50ac2e73efcb241eba6731a38d5e065a71fcada19848b86"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-az",
+            "coreIconName": "hugeicons/arrow-up-az-stroke-rounded",
+            "label": "Arrow Up Az",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "az"
+            ],
+            "path": "stroke-rounded/arrow-up-az.svg",
+            "sha256": "37a0b866ed345044df7524a9f18ee6e40365d8bf20934578be717dd1582af70d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-big",
+            "coreIconName": "hugeicons/arrow-up-big-stroke-rounded",
+            "label": "Arrow Up Big",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "big"
+            ],
+            "path": "stroke-rounded/arrow-up-big.svg",
+            "sha256": "126997c2d1b664a99fa9844d488324696a2a28260d4dab48b74cb1c29fd9aa25"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-double",
+            "coreIconName": "hugeicons/arrow-up-double-stroke-rounded",
+            "label": "Arrow Up Double",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "double"
+            ],
+            "path": "stroke-rounded/arrow-up-double.svg",
+            "sha256": "04ab23fa5779d64ee09efabcce3340d1371bfdc46ceb57b72239a49333181e74"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-down",
+            "coreIconName": "hugeicons/arrow-up-down-stroke-rounded",
+            "label": "Arrow Up Down",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "down"
+            ],
+            "path": "stroke-rounded/arrow-up-down.svg",
+            "sha256": "a5a6e449d879f9cdb0fcc17b5200c1a94cc3522f9e0a69007d44cf0dd0ea267a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-from-dot",
+            "coreIconName": "hugeicons/arrow-up-from-dot-stroke-rounded",
+            "label": "Arrow Up From Dot",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "from",
+                "dot"
+            ],
+            "path": "stroke-rounded/arrow-up-from-dot.svg",
+            "sha256": "a0ad84199d4fcd74051c4e9e113feb0bd48bbec6cf1691ff63ea8df33be7a1e8"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-from-line",
+            "coreIconName": "hugeicons/arrow-up-from-line-stroke-rounded",
+            "label": "Arrow Up From Line",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "from",
+                "line"
+            ],
+            "path": "stroke-rounded/arrow-up-from-line.svg",
+            "sha256": "d0e502ed52be77459fe1847b54767e085d20df42b9cfe98d4dde969072928e41"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-left01",
+            "coreIconName": "hugeicons/arrow-up-left01-stroke-rounded",
+            "label": "Arrow Up Left01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "left01"
+            ],
+            "path": "stroke-rounded/arrow-up-left01.svg",
+            "sha256": "d88905a85c6b622cda0c7ed2425c6833a92582361c9736d93035d331608b0f29"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-left02",
+            "coreIconName": "hugeicons/arrow-up-left02-stroke-rounded",
+            "label": "Arrow Up Left02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "left02"
+            ],
+            "path": "stroke-rounded/arrow-up-left02.svg",
+            "sha256": "973ff3a4457ffce64beb3f136166b6e5c20ffdf3e3a5a62ae6c7323c91f5b938"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-narrow-wide",
+            "coreIconName": "hugeicons/arrow-up-narrow-wide-stroke-rounded",
+            "label": "Arrow Up Narrow Wide",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "narrow",
+                "wide"
+            ],
+            "path": "stroke-rounded/arrow-up-narrow-wide.svg",
+            "sha256": "b81212ed03f8d60f74dc6e456b568d41b2d42f6dfcdfe6a83075a1fadaa751fa"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-one-zero",
+            "coreIconName": "hugeicons/arrow-up-one-zero-stroke-rounded",
+            "label": "Arrow Up One Zero",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "one",
+                "zero"
+            ],
+            "path": "stroke-rounded/arrow-up-one-zero.svg",
+            "sha256": "dabc17e15b921f513f33e02833fe4ad32e8b53769ce87d76f420200c3f4ed72c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-right01",
+            "coreIconName": "hugeicons/arrow-up-right01-stroke-rounded",
+            "label": "Arrow Up Right01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "right01"
+            ],
+            "path": "stroke-rounded/arrow-up-right01.svg",
+            "sha256": "ac2a8b9f365e64de601f261374f1f99aec6c29d9b588bde938f26795df66f84d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-right02",
+            "coreIconName": "hugeicons/arrow-up-right02-stroke-rounded",
+            "label": "Arrow Up Right02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "right02"
+            ],
+            "path": "stroke-rounded/arrow-up-right02.svg",
+            "sha256": "9010107f1b09b4763d12447b302f50ba7ee9d473e8dbca94a116d37a026bb4fc"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-right-stack",
+            "coreIconName": "hugeicons/arrow-up-right-stack-stroke-rounded",
+            "label": "Arrow Up Right Stack",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "right",
+                "stack"
+            ],
+            "path": "stroke-rounded/arrow-up-right-stack.svg",
+            "sha256": "b32d0a86353ecec8403c57b382f62721d6b782fed14aed5b133234567398be79"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-wide-narrow",
+            "coreIconName": "hugeicons/arrow-up-wide-narrow-stroke-rounded",
+            "label": "Arrow Up Wide Narrow",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "wide",
+                "narrow"
+            ],
+            "path": "stroke-rounded/arrow-up-wide-narrow.svg",
+            "sha256": "374291b015dcbdf2c458736dec1df2d1d8751f5c7f62b080e8f0c8c886fd7c8f"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-za",
+            "coreIconName": "hugeicons/arrow-up-za-stroke-rounded",
+            "label": "Arrow Up ZA",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "za"
+            ],
+            "path": "stroke-rounded/arrow-up-za.svg",
+            "sha256": "bb7688879aabc85e0de28f54d1e2c9eeccbaabf83b94a8868fcd920b37dfa219"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-up-zero-one",
+            "coreIconName": "hugeicons/arrow-up-zero-one-stroke-rounded",
+            "label": "Arrow Up Zero One",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "up",
+                "zero",
+                "one"
+            ],
+            "path": "stroke-rounded/arrow-up-zero-one.svg",
+            "sha256": "6f4cbad5ee419eb95c7a97a3da50ce29059bd51e47249b4b402045f8b2bb2999"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/arrow-vertical",
+            "coreIconName": "hugeicons/arrow-vertical-stroke-rounded",
+            "label": "Arrow Vertical",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "arrow",
+                "vertical"
+            ],
+            "path": "stroke-rounded/arrow-vertical.svg",
+            "sha256": "54d4cbd896fdf86ca2ac30c9b36281297f2a15d3d71259e43d052a361c8cae57"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar01",
+            "coreIconName": "hugeicons/calendar01-stroke-rounded",
+            "label": "Calendar01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar01"
+            ],
+            "path": "stroke-rounded/calendar01.svg",
+            "sha256": "ac1ad6369d6c1e62b8cacf81d32ba08b2c0b9a7b413012b9474f6d4ce774eb2a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar02",
+            "coreIconName": "hugeicons/calendar02-stroke-rounded",
+            "label": "Calendar02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar02"
+            ],
+            "path": "stroke-rounded/calendar02.svg",
+            "sha256": "bcd0f9662f0ff1ff51fc2bb5ef05212fdb832af57b2a35a7e958f4af236320e9"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar03",
+            "coreIconName": "hugeicons/calendar03-stroke-rounded",
+            "label": "Calendar03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar03"
+            ],
+            "path": "stroke-rounded/calendar03.svg",
+            "sha256": "d812c751b37d769fd3bd9ea72326bb911ea788d707c0320497b12be00ec97f62"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar04",
+            "coreIconName": "hugeicons/calendar04-stroke-rounded",
+            "label": "Calendar04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar04"
+            ],
+            "path": "stroke-rounded/calendar04.svg",
+            "sha256": "92e87fdd352a42d4e1f8c463cf20c29e96286e59da66dda799b98c73887f53e8"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar05",
+            "coreIconName": "hugeicons/calendar05-stroke-rounded",
+            "label": "Calendar05",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar05"
+            ],
+            "path": "stroke-rounded/calendar05.svg",
+            "sha256": "57e6d145ed318afa6089ee64359d0c0d2aa7ac2d010f57c2f29af3f5501d9589"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-add01",
+            "coreIconName": "hugeicons/calendar-add01-stroke-rounded",
+            "label": "Calendar Add01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "add01"
+            ],
+            "path": "stroke-rounded/calendar-add01.svg",
+            "sha256": "62c2824b5e545e4789f7e0e867c5428fe862cf715fe859e5bbd389e2b62d9700"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-add02",
+            "coreIconName": "hugeicons/calendar-add02-stroke-rounded",
+            "label": "Calendar Add02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "add02"
+            ],
+            "path": "stroke-rounded/calendar-add02.svg",
+            "sha256": "62c46c0a24f0456a131d5ffbc0a3737c55e92febafc0e9abe8fb050d6560fa91"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-analysis",
+            "coreIconName": "hugeicons/calendar-analysis-stroke-rounded",
+            "label": "Calendar Analysis",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "analysis"
+            ],
+            "path": "stroke-rounded/calendar-analysis.svg",
+            "sha256": "c37dc9c7bd4ddfc6c55f4e5afeb26f2909f2e35f1f0db662c326941c293a1444"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-arrow-down",
+            "coreIconName": "hugeicons/calendar-arrow-down-stroke-rounded",
+            "label": "Calendar Arrow Down",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "arrow",
+                "down"
+            ],
+            "path": "stroke-rounded/calendar-arrow-down.svg",
+            "sha256": "7a0a408eac4423327891a6a90c05385bf72c153e48d11672fbd3f67083693c55"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-arrow-up",
+            "coreIconName": "hugeicons/calendar-arrow-up-stroke-rounded",
+            "label": "Calendar Arrow Up",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "arrow",
+                "up"
+            ],
+            "path": "stroke-rounded/calendar-arrow-up.svg",
+            "sha256": "2adde979b6c1ca48c06ec2014f58b0249e9ba09cdae09d784564c1cc97250fd7"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-block01",
+            "coreIconName": "hugeicons/calendar-block01-stroke-rounded",
+            "label": "Calendar Block01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "block01"
+            ],
+            "path": "stroke-rounded/calendar-block01.svg",
+            "sha256": "056b4d8f7cf8738f270761d798dab93fca664139c14b19266e5f544c3a9653af"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-block02",
+            "coreIconName": "hugeicons/calendar-block02-stroke-rounded",
+            "label": "Calendar Block02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "block02"
+            ],
+            "path": "stroke-rounded/calendar-block02.svg",
+            "sha256": "f3cb608e8f097af431fc4c889d0b263f7e5bdd4aad664de0b3e63cb6b33e598e"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-check01",
+            "coreIconName": "hugeicons/calendar-check01-stroke-rounded",
+            "label": "Calendar Check01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "check01"
+            ],
+            "path": "stroke-rounded/calendar-check01.svg",
+            "sha256": "26688dfb20adf8a0e3b9d8c39bd9e94a43f99d01b5dd3e015389a3f4b18ef889"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-check",
+            "coreIconName": "hugeicons/calendar-check-stroke-rounded",
+            "label": "Calendar Check",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "check"
+            ],
+            "path": "stroke-rounded/calendar-check.svg",
+            "sha256": "0133951874c6425fa6480d661290e598ecd88ad3832169aa41ed8ab8e59b5169"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-check-in01",
+            "coreIconName": "hugeicons/calendar-check-in01-stroke-rounded",
+            "label": "Calendar Check In01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "check",
+                "in01"
+            ],
+            "path": "stroke-rounded/calendar-check-in01.svg",
+            "sha256": "8b5f4d692a7c5e1593593cc1f92bf503038b8e87809c7783dbe2364878eb3737"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-check-in02",
+            "coreIconName": "hugeicons/calendar-check-in02-stroke-rounded",
+            "label": "Calendar Check In02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "check",
+                "in02"
+            ],
+            "path": "stroke-rounded/calendar-check-in02.svg",
+            "sha256": "b09d3d556dbab545b8122a9a6696e943c6784f1a29f1cbd5d12e240132d940d9"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-check-out01",
+            "coreIconName": "hugeicons/calendar-check-out01-stroke-rounded",
+            "label": "Calendar Check Out01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "check",
+                "out01"
+            ],
+            "path": "stroke-rounded/calendar-check-out01.svg",
+            "sha256": "2d0d51d7e8db7482df29a428943c071adb8d846e6f61abe9acb2d5b8afec82e0"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-check-out02",
+            "coreIconName": "hugeicons/calendar-check-out02-stroke-rounded",
+            "label": "Calendar Check Out02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "check",
+                "out02"
+            ],
+            "path": "stroke-rounded/calendar-check-out02.svg",
+            "sha256": "add1155705e6d0e14e56396939e903eaa176ebb60d2d222c60c65525b9e29a26"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-clock",
+            "coreIconName": "hugeicons/calendar-clock-stroke-rounded",
+            "label": "Calendar Clock",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "clock"
+            ],
+            "path": "stroke-rounded/calendar-clock.svg",
+            "sha256": "32f472572e937d59a9515b636f50198819d6413dfaf636421689c1ac3d0486ae"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-cog",
+            "coreIconName": "hugeicons/calendar-cog-stroke-rounded",
+            "label": "Calendar Cog",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "cog"
+            ],
+            "path": "stroke-rounded/calendar-cog.svg",
+            "sha256": "8762206afecf278b46a2a51f3a0651f4265805f00a0f90f3a970e0c30a817189"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-date1",
+            "coreIconName": "hugeicons/calendar-date1-stroke-rounded",
+            "label": "Calendar Date1",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "date1"
+            ],
+            "path": "stroke-rounded/calendar-date1.svg",
+            "sha256": "9679e37de740b889b7a6f94d3f29c8b0b7cfa9f33b00c843ee1e2b33e29003be"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-date-one",
+            "coreIconName": "hugeicons/calendar-date-one-stroke-rounded",
+            "label": "Calendar Date One",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "date",
+                "one"
+            ],
+            "path": "stroke-rounded/calendar-date-one.svg",
+            "sha256": "9679e37de740b889b7a6f94d3f29c8b0b7cfa9f33b00c843ee1e2b33e29003be"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-days",
+            "coreIconName": "hugeicons/calendar-days-stroke-rounded",
+            "label": "Calendar Days",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "days"
+            ],
+            "path": "stroke-rounded/calendar-days.svg",
+            "sha256": "1f1d9d344b4c0f9c04901f08c0e885f6d1591d87a9f3af97a15268fe23cb5cee"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-download01",
+            "coreIconName": "hugeicons/calendar-download01-stroke-rounded",
+            "label": "Calendar Download01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "download01"
+            ],
+            "path": "stroke-rounded/calendar-download01.svg",
+            "sha256": "8d049d2d997e9071d9b1e52a0d6b0520c10c237e4e0e5f43b6e0212d7c3ab695"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-download02",
+            "coreIconName": "hugeicons/calendar-download02-stroke-rounded",
+            "label": "Calendar Download02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "download02"
+            ],
+            "path": "stroke-rounded/calendar-download02.svg",
+            "sha256": "8eb48b0e8dfc8f8da7c4a1699fbbba884408a0b9085e633a147f18d40635f97b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-favorite01",
+            "coreIconName": "hugeicons/calendar-favorite01-stroke-rounded",
+            "label": "Calendar Favorite01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "favorite01"
+            ],
+            "path": "stroke-rounded/calendar-favorite01.svg",
+            "sha256": "343711740738435ab9182ce5ac13907e4bad1d9891f99b81a7527cc1bf11b26d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-favorite02",
+            "coreIconName": "hugeicons/calendar-favorite02-stroke-rounded",
+            "label": "Calendar Favorite02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "favorite02"
+            ],
+            "path": "stroke-rounded/calendar-favorite02.svg",
+            "sha256": "1e1ce5406c99de164686a2bd898ec8fa1d42c47dffbccf7a49f4d8ddd7ef10fa"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-fold",
+            "coreIconName": "hugeicons/calendar-fold-stroke-rounded",
+            "label": "Calendar Fold",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "fold"
+            ],
+            "path": "stroke-rounded/calendar-fold.svg",
+            "sha256": "7d18b8e09b5899e79b3ff2615246a2a920730a1eeee350f47564d3ea8ca5e772"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-lock01",
+            "coreIconName": "hugeicons/calendar-lock01-stroke-rounded",
+            "label": "Calendar Lock01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "lock01"
+            ],
+            "path": "stroke-rounded/calendar-lock01.svg",
+            "sha256": "3d7238aee25814a10d4a4f49423ff04349839892dd78a52f8ed9c5a850cc24e4"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-lock02",
+            "coreIconName": "hugeicons/calendar-lock02-stroke-rounded",
+            "label": "Calendar Lock02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "lock02"
+            ],
+            "path": "stroke-rounded/calendar-lock02.svg",
+            "sha256": "7d2ea61c33df6fde5b28da2dd2f4935a66a3482472597ef22c518eb3933f74b3"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-love01",
+            "coreIconName": "hugeicons/calendar-love01-stroke-rounded",
+            "label": "Calendar Love01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "love01"
+            ],
+            "path": "stroke-rounded/calendar-love01.svg",
+            "sha256": "8f8c8600581ea7672a7808c940d7dc78e0921d50acdb6d0e68e36cfe21c4b809"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-love02",
+            "coreIconName": "hugeicons/calendar-love02-stroke-rounded",
+            "label": "Calendar Love02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "love02"
+            ],
+            "path": "stroke-rounded/calendar-love02.svg",
+            "sha256": "04db34360b037663216d047679c871e620c966a841bd882c1b99e979cfff1e8b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-minus01",
+            "coreIconName": "hugeicons/calendar-minus01-stroke-rounded",
+            "label": "Calendar Minus01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "minus01"
+            ],
+            "path": "stroke-rounded/calendar-minus01.svg",
+            "sha256": "33d373c1b618518c622912b073371b8d209ad481f1f61575afac7f3842d315e0"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-minus02",
+            "coreIconName": "hugeicons/calendar-minus02-stroke-rounded",
+            "label": "Calendar Minus02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "minus02"
+            ],
+            "path": "stroke-rounded/calendar-minus02.svg",
+            "sha256": "ceb51f5ea0dca1993e0e257361af116c66a93aa470b72f0951456450b16a5796"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-minus",
+            "coreIconName": "hugeicons/calendar-minus-stroke-rounded",
+            "label": "Calendar Minus",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "minus"
+            ],
+            "path": "stroke-rounded/calendar-minus.svg",
+            "sha256": "14d1a7afb415979a29a8468a79bac70b003e3969b161212156af5d53267a262d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-mortarboard",
+            "coreIconName": "hugeicons/calendar-mortarboard-stroke-rounded",
+            "label": "Calendar Mortarboard",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "mortarboard"
+            ],
+            "path": "stroke-rounded/calendar-mortarboard.svg",
+            "sha256": "1c9aba6f91916162c6d9db61977cadd5141018e48b367d1e0e2eac2a25ba0332"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-off",
+            "coreIconName": "hugeicons/calendar-off-stroke-rounded",
+            "label": "Calendar Off",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "off"
+            ],
+            "path": "stroke-rounded/calendar-off.svg",
+            "sha256": "b19a8c48f42e30a2d35260e2a393b605d81b238c0787b329b93755ce5b646c3f"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-plus01",
+            "coreIconName": "hugeicons/calendar-plus01-stroke-rounded",
+            "label": "Calendar Plus01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "plus01"
+            ],
+            "path": "stroke-rounded/calendar-plus01.svg",
+            "sha256": "d95995f66f99ddf004b79cffce5dfb2cfd547067826de1ca195ec954f40eb8f6"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-plus",
+            "coreIconName": "hugeicons/calendar-plus-stroke-rounded",
+            "label": "Calendar Plus",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "plus"
+            ],
+            "path": "stroke-rounded/calendar-plus.svg",
+            "sha256": "3dece5664fa431b5a2db3138a4e2a094dfca43469e5dcdf5796276803c8ca81c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-range",
+            "coreIconName": "hugeicons/calendar-range-stroke-rounded",
+            "label": "Calendar Range",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "range"
+            ],
+            "path": "stroke-rounded/calendar-range.svg",
+            "sha256": "a5b6d7d595eee157b5f1b5ae3e7a823b3578800c1bb57df8b0f9b2f8ec041a30"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-remove01",
+            "coreIconName": "hugeicons/calendar-remove01-stroke-rounded",
+            "label": "Calendar Remove01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "remove01"
+            ],
+            "path": "stroke-rounded/calendar-remove01.svg",
+            "sha256": "7be46469c642c51fb158cff95fcfe6adbde8ece2a3b35dde808e09eba3313dac"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-remove02",
+            "coreIconName": "hugeicons/calendar-remove02-stroke-rounded",
+            "label": "Calendar Remove02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "remove02"
+            ],
+            "path": "stroke-rounded/calendar-remove02.svg",
+            "sha256": "92c2036e5998b64033838357de225e648e0f1a346c46d741ec7ea0ab178bc121"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-search",
+            "coreIconName": "hugeicons/calendar-search-stroke-rounded",
+            "label": "Calendar Search",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "search"
+            ],
+            "path": "stroke-rounded/calendar-search.svg",
+            "sha256": "8e9fab1b092deace419dfe1d57a98572535c3105b8e638be59b976d2a7eac85a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-setting01",
+            "coreIconName": "hugeicons/calendar-setting01-stroke-rounded",
+            "label": "Calendar Setting01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "setting01"
+            ],
+            "path": "stroke-rounded/calendar-setting01.svg",
+            "sha256": "59266ae3f852b678f1300821f313a807d712f441cfa3dbeb64851b2e4112a592"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-setting02",
+            "coreIconName": "hugeicons/calendar-setting02-stroke-rounded",
+            "label": "Calendar Setting02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "setting02"
+            ],
+            "path": "stroke-rounded/calendar-setting02.svg",
+            "sha256": "1d2250f8f60cdf86b53a29875b5491ffb355ca2c0fa5e2a3f60b364d746da78b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-sync",
+            "coreIconName": "hugeicons/calendar-sync-stroke-rounded",
+            "label": "Calendar Sync",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "sync"
+            ],
+            "path": "stroke-rounded/calendar-sync.svg",
+            "sha256": "9364d665dc056fdc3c0b29b1156dc55dc74e9c3bfc236fc0440af56eb2ce1740"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-upload01",
+            "coreIconName": "hugeicons/calendar-upload01-stroke-rounded",
+            "label": "Calendar Upload01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "upload01"
+            ],
+            "path": "stroke-rounded/calendar-upload01.svg",
+            "sha256": "28fbd2ffa3aa7ba2000d9f477e8585521656756f485779766fa959e92261ba44"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-upload02",
+            "coreIconName": "hugeicons/calendar-upload02-stroke-rounded",
+            "label": "Calendar Upload02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "upload02"
+            ],
+            "path": "stroke-rounded/calendar-upload02.svg",
+            "sha256": "e05260275d846bd759adf711d7c1bbd3f367ead4349dccf011436670cb41c2ad"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-user",
+            "coreIconName": "hugeicons/calendar-user-stroke-rounded",
+            "label": "Calendar User",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "user"
+            ],
+            "path": "stroke-rounded/calendar-user.svg",
+            "sha256": "a5464556f379979c302601f6a3b3ed2539bbde3b03cf8df2b9d55c468f393f42"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-x01",
+            "coreIconName": "hugeicons/calendar-x01-stroke-rounded",
+            "label": "Calendar X01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "x01"
+            ],
+            "path": "stroke-rounded/calendar-x01.svg",
+            "sha256": "dcc23bca4317c0290c2bf0e274cd467aafb06f4fbc2597c518bf6107a0ad4dff"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendar-x",
+            "coreIconName": "hugeicons/calendar-x-stroke-rounded",
+            "label": "Calendar X",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendar",
+                "x"
+            ],
+            "path": "stroke-rounded/calendar-x.svg",
+            "sha256": "06bd522f7c8eb107ed9b5ab590ffc5c5228346a019d986e99d5f6e922d1bbcb0"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/calendars",
+            "coreIconName": "hugeicons/calendars-stroke-rounded",
+            "label": "Calendars",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "calendars"
+            ],
+            "path": "stroke-rounded/calendars.svg",
+            "sha256": "e353213abd6cbc955c8b75d47bef423d5399dc0352fa22d73e0c016e4ad03675"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/checkmark-badge03",
+            "coreIconName": "hugeicons/checkmark-badge03-stroke-rounded",
+            "label": "Checkmark Badge03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "checkmark",
+                "badge03"
+            ],
+            "path": "stroke-rounded/checkmark-badge03.svg",
+            "sha256": "05dde890d8dd390ea3893d6e4db3eb529cb8d8f252d639ca94bd36a9d0ca104b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/checkmark-badge04",
+            "coreIconName": "hugeicons/checkmark-badge04-stroke-rounded",
+            "label": "Checkmark Badge04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "checkmark",
+                "badge04"
+            ],
+            "path": "stroke-rounded/checkmark-badge04.svg",
+            "sha256": "262161d950e6242079d482036131fd49fa18ee48741444b36b6e0c821e0d1d85"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock02",
+            "coreIconName": "hugeicons/clock02-stroke-rounded",
+            "label": "Clock02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock02"
+            ],
+            "path": "stroke-rounded/clock02.svg",
+            "sha256": "d794204adbeed16e6693a871152955f2938ea7201810b87fe311348d784da25c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock03",
+            "coreIconName": "hugeicons/clock03-stroke-rounded",
+            "label": "Clock03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock03"
+            ],
+            "path": "stroke-rounded/clock03.svg",
+            "sha256": "f0bf0af12306b89caca99fb079f261aa1eef7473fe8c4d1305834fe52843bf8f"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock04",
+            "coreIconName": "hugeicons/clock04-stroke-rounded",
+            "label": "Clock04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock04"
+            ],
+            "path": "stroke-rounded/clock04.svg",
+            "sha256": "161689e0d3437eddd7076cc15dc23aa703ddaa6929fd72c5847939bab098ad70"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock05",
+            "coreIconName": "hugeicons/clock05-stroke-rounded",
+            "label": "Clock05",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock05"
+            ],
+            "path": "stroke-rounded/clock05.svg",
+            "sha256": "6a3a726c7eb98f065cab3248839b61fc6d8114d6477489fa8c885e14eba11956"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock-add",
+            "coreIconName": "hugeicons/clock-add-stroke-rounded",
+            "label": "Clock Add",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock",
+                "add"
+            ],
+            "path": "stroke-rounded/clock-add.svg",
+            "sha256": "4488dc238cdbf7e0d1d6bec781565899960a923c19aa443279cfdea2faede11d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock-alert",
+            "coreIconName": "hugeicons/clock-alert-stroke-rounded",
+            "label": "Clock Alert",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock",
+                "alert"
+            ],
+            "path": "stroke-rounded/clock-alert.svg",
+            "sha256": "20a47150ae295e2dd62ce954f3a87ebe7a0dfb560ff605a09cf9821e34ae42d7"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock-arrow-down",
+            "coreIconName": "hugeicons/clock-arrow-down-stroke-rounded",
+            "label": "Clock Arrow Down",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock",
+                "arrow",
+                "down"
+            ],
+            "path": "stroke-rounded/clock-arrow-down.svg",
+            "sha256": "24bd2e8a0b76c61a631d3697ed2a1f9aa38b378153fb99f62f7af1a1e481075a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock-arrow-up",
+            "coreIconName": "hugeicons/clock-arrow-up-stroke-rounded",
+            "label": "Clock Arrow Up",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock",
+                "arrow",
+                "up"
+            ],
+            "path": "stroke-rounded/clock-arrow-up.svg",
+            "sha256": "2aad8c61572039a97813039107d533e713106c0c581702025daae6804eb57f90"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock-check",
+            "coreIconName": "hugeicons/clock-check-stroke-rounded",
+            "label": "Clock Check",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock",
+                "check"
+            ],
+            "path": "stroke-rounded/clock-check.svg",
+            "sha256": "0c36683028fcdc409b1b49cfe5e3ac224ad483bcdfcb4e27e85583770c579fec"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock-fading",
+            "coreIconName": "hugeicons/clock-fading-stroke-rounded",
+            "label": "Clock Fading",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock",
+                "fading"
+            ],
+            "path": "stroke-rounded/clock-fading.svg",
+            "sha256": "d41d8a3b46c9f61a9ed8bde6ecc7bacd1144d689fc6a9ef55d6f1c638c89a4d6"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/clock-plus",
+            "coreIconName": "hugeicons/clock-plus-stroke-rounded",
+            "label": "Clock Plus",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "clock",
+                "plus"
+            ],
+            "path": "stroke-rounded/clock-plus.svg",
+            "sha256": "c3d544c41bff786ac65c10625c65a4799714b28ffe6852ace57be370ca3d1579"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download01",
+            "coreIconName": "hugeicons/download01-stroke-rounded",
+            "label": "Download01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download01"
+            ],
+            "path": "stroke-rounded/download01.svg",
+            "sha256": "faa381ccfabf77e84a73c3b169be63fa6a294ab9cd3e442e773db8f1ae87555d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download02",
+            "coreIconName": "hugeicons/download02-stroke-rounded",
+            "label": "Download02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download02"
+            ],
+            "path": "stroke-rounded/download02.svg",
+            "sha256": "3e36b6488de37839e5c7250bd54b5b60a39fb65c0e5c2ee3568203ac9e276f2d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download03",
+            "coreIconName": "hugeicons/download03-stroke-rounded",
+            "label": "Download03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download03"
+            ],
+            "path": "stroke-rounded/download03.svg",
+            "sha256": "2f7b29975cec7bbca0988ac7d01d164b0af7856b1b635fdf7746b5f37fd9a8d4"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download04",
+            "coreIconName": "hugeicons/download04-stroke-rounded",
+            "label": "Download04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download04"
+            ],
+            "path": "stroke-rounded/download04.svg",
+            "sha256": "058c33a9166a3a28a559dfa82221ef8b5606311a42402991298e4fbd113a5f86"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download05",
+            "coreIconName": "hugeicons/download05-stroke-rounded",
+            "label": "Download05",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download05"
+            ],
+            "path": "stroke-rounded/download05.svg",
+            "sha256": "9c52b8495226ea20b12e833e912c68e698de56b9c32c126d857e41b7908747c4"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download06",
+            "coreIconName": "hugeicons/download06-stroke-rounded",
+            "label": "Download06",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download06"
+            ],
+            "path": "stroke-rounded/download06.svg",
+            "sha256": "fdca53d0a89d7f3dd98f5d1280772e4692948240619d44fc5621b85e6225da12"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download-circle01",
+            "coreIconName": "hugeicons/download-circle01-stroke-rounded",
+            "label": "Download Circle01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download",
+                "circle01"
+            ],
+            "path": "stroke-rounded/download-circle01.svg",
+            "sha256": "9a9e394f675a9c0f53fb8ab4a0dfab45d2a8a3e2ba65e643e0286254e9eae628"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download-circle02",
+            "coreIconName": "hugeicons/download-circle02-stroke-rounded",
+            "label": "Download Circle02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download",
+                "circle02"
+            ],
+            "path": "stroke-rounded/download-circle02.svg",
+            "sha256": "66e7c09f1bb915ab4d2c3ffc79afb84b0832f4b9d4e2e90345c6d751d70d489d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download-square01",
+            "coreIconName": "hugeicons/download-square01-stroke-rounded",
+            "label": "Download Square01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download",
+                "square01"
+            ],
+            "path": "stroke-rounded/download-square01.svg",
+            "sha256": "daa89f8d20b659a125cbcfe760fd80cc3bfd3134a3d398c4cc1d19fecf979eb0"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/download-square02",
+            "coreIconName": "hugeicons/download-square02-stroke-rounded",
+            "label": "Download Square02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "download",
+                "square02"
+            ],
+            "path": "stroke-rounded/download-square02.svg",
+            "sha256": "fb375e77c3176e33e5d133826b167ce223d9aac963838db72d4f4e042ae18c89"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/filter-add",
+            "coreIconName": "hugeicons/filter-add-stroke-rounded",
+            "label": "Filter Add",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "filter",
+                "add"
+            ],
+            "path": "stroke-rounded/filter-add.svg",
+            "sha256": "eb1e31599b08091b236b13fda44bcf566fc39b5ed34820272d5ee3884ffe46e2"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/filter-edit",
+            "coreIconName": "hugeicons/filter-edit-stroke-rounded",
+            "label": "Filter Edit",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "filter",
+                "edit"
+            ],
+            "path": "stroke-rounded/filter-edit.svg",
+            "sha256": "49ecfcbaf05cfa2671ce723e1f021ea4c445a632ac9d950d32c6dd0582b33f1b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/filter",
+            "coreIconName": "hugeicons/filter-stroke-rounded",
+            "label": "Filter",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "filter"
+            ],
+            "path": "stroke-rounded/filter.svg",
+            "sha256": "a70c45c9415b78622d58245e3b2789d889790c8100ec72dc52784be463dd20ff"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/filter-mail-edit",
+            "coreIconName": "hugeicons/filter-mail-edit-stroke-rounded",
+            "label": "Filter Mail Edit",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "filter",
+                "mail",
+                "edit"
+            ],
+            "path": "stroke-rounded/filter-mail-edit.svg",
+            "sha256": "01e493f676f646ce60ad7c04b41ee0d4ea9e8f67690c06df28384b5cd69ddd0b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/filter-mail",
+            "coreIconName": "hugeicons/filter-mail-stroke-rounded",
+            "label": "Filter Mail",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "filter",
+                "mail"
+            ],
+            "path": "stroke-rounded/filter-mail.svg",
+            "sha256": "2664f0eba1feba206676d599708b3869bad7200bee8e48bbec50ebb35e760292"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/filter-mail-remove",
+            "coreIconName": "hugeicons/filter-mail-remove-stroke-rounded",
+            "label": "Filter Mail Remove",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "filter",
+                "mail",
+                "remove"
+            ],
+            "path": "stroke-rounded/filter-mail-remove.svg",
+            "sha256": "acbed13371fe19287ec7eef1649d771d262b8a38d0f4db0512771aea775e2b42"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/filter-remove",
+            "coreIconName": "hugeicons/filter-remove-stroke-rounded",
+            "label": "Filter Remove",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "filter",
+                "remove"
+            ],
+            "path": "stroke-rounded/filter-remove.svg",
+            "sha256": "bde0604a4617b9d9f148b466c3a72028eecfe95a32d6ea87664d102160aa1455"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/filter-reset",
+            "coreIconName": "hugeicons/filter-reset-stroke-rounded",
+            "label": "Filter Reset",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "filter",
+                "reset"
+            ],
+            "path": "stroke-rounded/filter-reset.svg",
+            "sha256": "ec8d99d1413948aff5b215a06199a181a752b96a02fe081db1b5d35e450142ae"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/loading04",
+            "coreIconName": "hugeicons/loading04-stroke-rounded",
+            "label": "Loading04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "loading04"
+            ],
+            "path": "stroke-rounded/loading04.svg",
+            "sha256": "017b2cf116fce4c5c1b0d91b5054608d78be1762d4e7fc29dfb6f87e6c76996f"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu01",
+            "coreIconName": "hugeicons/menu01-stroke-rounded",
+            "label": "Menu01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu01"
+            ],
+            "path": "stroke-rounded/menu01.svg",
+            "sha256": "e0f5605aadb1fbe40cad87556c2e91ed3ed758d1abe09447b8c330beeb175afc"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu02",
+            "coreIconName": "hugeicons/menu02-stroke-rounded",
+            "label": "Menu02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu02"
+            ],
+            "path": "stroke-rounded/menu02.svg",
+            "sha256": "12b9874a9b0f4067221faaedd2fbd96d215f1ea58daf3000c1ad6da7cef4bed4"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu03",
+            "coreIconName": "hugeicons/menu03-stroke-rounded",
+            "label": "Menu03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu03"
+            ],
+            "path": "stroke-rounded/menu03.svg",
+            "sha256": "18d9faae2afd028a01f260ff16809dfb9922542aea9386ed4f73a35f92fc4f20"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu04",
+            "coreIconName": "hugeicons/menu04-stroke-rounded",
+            "label": "Menu04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu04"
+            ],
+            "path": "stroke-rounded/menu04.svg",
+            "sha256": "737f3208f42d057607de4a8a88b7b21dae2b41bb3058d78ecb482b58d67c40d9"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu05",
+            "coreIconName": "hugeicons/menu05-stroke-rounded",
+            "label": "Menu05",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu05"
+            ],
+            "path": "stroke-rounded/menu05.svg",
+            "sha256": "799dfe6ecb18dc5cccff3c45e8d6aad5a6b0c416c23f571a95ebc228aba5fadf"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu06",
+            "coreIconName": "hugeicons/menu06-stroke-rounded",
+            "label": "Menu06",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu06"
+            ],
+            "path": "stroke-rounded/menu06.svg",
+            "sha256": "990b2952ad20062083a2a488636f6eac63d8f4f99864f657aea7a49b818f3f3a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu07",
+            "coreIconName": "hugeicons/menu07-stroke-rounded",
+            "label": "Menu07",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu07"
+            ],
+            "path": "stroke-rounded/menu07.svg",
+            "sha256": "769278bd8928b4423efc8328fd97a34489bdea7c5f1e4ef336c3528a1862b763"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu08",
+            "coreIconName": "hugeicons/menu08-stroke-rounded",
+            "label": "Menu08",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu08"
+            ],
+            "path": "stroke-rounded/menu08.svg",
+            "sha256": "3bb584c8476482de943e158c4181483e98ec6129ff9d8287ede2e2b4193b009b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu09",
+            "coreIconName": "hugeicons/menu09-stroke-rounded",
+            "label": "Menu09",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu09"
+            ],
+            "path": "stroke-rounded/menu09.svg",
+            "sha256": "60cfda6fb060421c036ebd3bfc303c9704b70beda2c9d0fea4be37458c440529"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu11",
+            "coreIconName": "hugeicons/menu11-stroke-rounded",
+            "label": "Menu11",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu11"
+            ],
+            "path": "stroke-rounded/menu11.svg",
+            "sha256": "0a33243ddfa0f8fc9305a4928e0df2dae37985b87462604b71ea9a6365e1c91c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu-collapse",
+            "coreIconName": "hugeicons/menu-collapse-stroke-rounded",
+            "label": "Menu Collapse",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu",
+                "collapse"
+            ],
+            "path": "stroke-rounded/menu-collapse.svg",
+            "sha256": "fdd1a33e5c5ed46b39ea70938923aa3d674f22a28ff4facbb856f683aad57cba"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu",
+            "coreIconName": "hugeicons/menu-stroke-rounded",
+            "label": "Menu",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu"
+            ],
+            "path": "stroke-rounded/menu.svg",
+            "sha256": "2a38a534a2c877a1ec85bd9655eb11025a71d675f136c60807458fb249166096"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu-restaurant",
+            "coreIconName": "hugeicons/menu-restaurant-stroke-rounded",
+            "label": "Menu Restaurant",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu",
+                "restaurant"
+            ],
+            "path": "stroke-rounded/menu-restaurant.svg",
+            "sha256": "68ee3c7e360e4b48cbedea16c60ee911e6549639236899e8db80edf4cb2a191f"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/menu-two-line",
+            "coreIconName": "hugeicons/menu-two-line-stroke-rounded",
+            "label": "Menu Two Line",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "menu",
+                "two",
+                "line"
+            ],
+            "path": "stroke-rounded/menu-two-line.svg",
+            "sha256": "eb2d089948b4d2ec08b863fcc3084950a04baa11af06c13963aea6d335285654"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search01",
+            "coreIconName": "hugeicons/search01-stroke-rounded",
+            "label": "Search01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search01"
+            ],
+            "path": "stroke-rounded/search01.svg",
+            "sha256": "904d1490bc8b9e8ed5d76c8100dfe9e130e09ceee7ba0c3ca5e47e075da92a28"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-add",
+            "coreIconName": "hugeicons/search-add-stroke-rounded",
+            "label": "Search Add",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "add"
+            ],
+            "path": "stroke-rounded/search-add.svg",
+            "sha256": "999ad6e41279003e084b11585340a2a2059ea7af25b074bdbb2daabcf60682dd"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-area",
+            "coreIconName": "hugeicons/search-area-stroke-rounded",
+            "label": "Search Area",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "area"
+            ],
+            "path": "stroke-rounded/search-area.svg",
+            "sha256": "3ee82d65f14bb1ed08acc68023e0cc14a8860b5e8123cd79f918285823ea4cd8"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-circle",
+            "coreIconName": "hugeicons/search-circle-stroke-rounded",
+            "label": "Search Circle",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "circle"
+            ],
+            "path": "stroke-rounded/search-circle.svg",
+            "sha256": "ff64dc21861fcd258b0e7728b0a832f3ea5136524ed6131b7c18be3738afbf4c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-code",
+            "coreIconName": "hugeicons/search-code-stroke-rounded",
+            "label": "Search Code",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "code"
+            ],
+            "path": "stroke-rounded/search-code.svg",
+            "sha256": "5c81817d383230c1458c1f7185531ae5e24b9a87ba1f00fedb95d89b78b2cc15"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-focus",
+            "coreIconName": "hugeicons/search-focus-stroke-rounded",
+            "label": "Search Focus",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "focus"
+            ],
+            "path": "stroke-rounded/search-focus.svg",
+            "sha256": "28697cb8dcd685089709a5e7d3c18e4ccf2e8e26d7cb7fe217eb381ff6ea1590"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-list01",
+            "coreIconName": "hugeicons/search-list01-stroke-rounded",
+            "label": "Search List01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "list01"
+            ],
+            "path": "stroke-rounded/search-list01.svg",
+            "sha256": "216c06209ca48432c41dac667256fa0926c992fc6122826bd16de98b782fa01b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-list02",
+            "coreIconName": "hugeicons/search-list02-stroke-rounded",
+            "label": "Search List02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "list02"
+            ],
+            "path": "stroke-rounded/search-list02.svg",
+            "sha256": "b66bf4837f3edda79c6315e5790d5018b47ba0bd9b483c9a1d078b9028b4c770"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-minus",
+            "coreIconName": "hugeicons/search-minus-stroke-rounded",
+            "label": "Search Minus",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "minus"
+            ],
+            "path": "stroke-rounded/search-minus.svg",
+            "sha256": "46bb4ccd779f8913f49a86eb0c99cfdabe27bd375f7a82aa6ae72cbe8356ee0a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-remove",
+            "coreIconName": "hugeicons/search-remove-stroke-rounded",
+            "label": "Search Remove",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "remove"
+            ],
+            "path": "stroke-rounded/search-remove.svg",
+            "sha256": "0f9fb46f1639d5f9596e33d4e1aec397a825376e0fc98d3bdff10e5936834015"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-replace",
+            "coreIconName": "hugeicons/search-replace-stroke-rounded",
+            "label": "Search Replace",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "replace"
+            ],
+            "path": "stroke-rounded/search-replace.svg",
+            "sha256": "fca89fab932ae62a5963fabfb55b66e0b74f0bfca39cf10999eafc8175fb5302"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-slash",
+            "coreIconName": "hugeicons/search-slash-stroke-rounded",
+            "label": "Search Slash",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "slash"
+            ],
+            "path": "stroke-rounded/search-slash.svg",
+            "sha256": "d6b223f4d7975c4b0591ca1656893efd788f1646b22288e6d9d0dbcae8cde4b8"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-square",
+            "coreIconName": "hugeicons/search-square-stroke-rounded",
+            "label": "Search Square",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "square"
+            ],
+            "path": "stroke-rounded/search-square.svg",
+            "sha256": "e3749b0143454ab2b6c4f9259e8df70f36b1797774964d227b2e323aa361b600"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-visual",
+            "coreIconName": "hugeicons/search-visual-stroke-rounded",
+            "label": "Search Visual",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "visual"
+            ],
+            "path": "stroke-rounded/search-visual.svg",
+            "sha256": "9c2c91d8a9b8a5c6392dbd61e06a26b1ffb29b49edadaf3781c8ec991ee5351e"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/search-x",
+            "coreIconName": "hugeicons/search-x-stroke-rounded",
+            "label": "Search X",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "search",
+                "x"
+            ],
+            "path": "stroke-rounded/search-x.svg",
+            "sha256": "7239ab29352361aa84da4ece3476806471a7d6c66b901fafe3be12bb312d3677"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/searching",
+            "coreIconName": "hugeicons/searching-stroke-rounded",
+            "label": "Searching",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "searching"
+            ],
+            "path": "stroke-rounded/searching.svg",
+            "sha256": "4cc16295e207a9bbe1d4d83f3e5f17564ea5f5c1912baeb298be741a7a874084"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload01",
+            "coreIconName": "hugeicons/upload01-stroke-rounded",
+            "label": "Upload01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload01"
+            ],
+            "path": "stroke-rounded/upload01.svg",
+            "sha256": "0ae3a09e068357b624e154f6416db45b347a1f76d3ed71b41913fd615eeb5f1b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload02",
+            "coreIconName": "hugeicons/upload02-stroke-rounded",
+            "label": "Upload02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload02"
+            ],
+            "path": "stroke-rounded/upload02.svg",
+            "sha256": "be85173f5eaaccd009ea61a3e1f67decf56e722fa69607f2215744715848c52c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload03",
+            "coreIconName": "hugeicons/upload03-stroke-rounded",
+            "label": "Upload03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload03"
+            ],
+            "path": "stroke-rounded/upload03.svg",
+            "sha256": "0cb1ba85bf303e37708f63311f8c9085b8e069c85078550000363cd05b531422"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload04",
+            "coreIconName": "hugeicons/upload04-stroke-rounded",
+            "label": "Upload04",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload04"
+            ],
+            "path": "stroke-rounded/upload04.svg",
+            "sha256": "bbcc1f3f500d809fd761edbe9c75c31819df95fd4f0ca3f1f3db0d279ac0c433"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload05",
+            "coreIconName": "hugeicons/upload05-stroke-rounded",
+            "label": "Upload05",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload05"
+            ],
+            "path": "stroke-rounded/upload05.svg",
+            "sha256": "30bb9ffb912eb5de9863ad30f65b6db4c74a2251eba39cccb45b3fd0d46bc8aa"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload06",
+            "coreIconName": "hugeicons/upload06-stroke-rounded",
+            "label": "Upload06",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload06"
+            ],
+            "path": "stroke-rounded/upload06.svg",
+            "sha256": "bf085f6348bc5a2e8312f9c4a23af0b0c24f2da32117bc53cf228a47eb2dcf5c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload-circle01",
+            "coreIconName": "hugeicons/upload-circle01-stroke-rounded",
+            "label": "Upload Circle01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload",
+                "circle01"
+            ],
+            "path": "stroke-rounded/upload-circle01.svg",
+            "sha256": "956eef7eb7cc670362edf855f2e12faab5530ac37e5ec7f4bfd5c874a5d1795f"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload-circle02",
+            "coreIconName": "hugeicons/upload-circle02-stroke-rounded",
+            "label": "Upload Circle02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload",
+                "circle02"
+            ],
+            "path": "stroke-rounded/upload-circle02.svg",
+            "sha256": "9ab0ead9fe4e383f9fc4d8e18025bd77e8e2cbeae49d094e2279dfd497d58070"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload-square01",
+            "coreIconName": "hugeicons/upload-square01-stroke-rounded",
+            "label": "Upload Square01",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload",
+                "square01"
+            ],
+            "path": "stroke-rounded/upload-square01.svg",
+            "sha256": "d5e3433fa46149c57055b3c479885c71bdaa8c0167a54f4452cc63eed436ea9c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/upload-square02",
+            "coreIconName": "hugeicons/upload-square02-stroke-rounded",
+            "label": "Upload Square02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "upload",
+                "square02"
+            ],
+            "path": "stroke-rounded/upload-square02.svg",
+            "sha256": "497acb4925a11fb30c14c57abd02a8661bd00913aaf31e1000eed3e5c60622bf"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user03",
+            "coreIconName": "hugeicons/user03-stroke-rounded",
+            "label": "User03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user03"
+            ],
+            "path": "stroke-rounded/user03.svg",
+            "sha256": "1e9f494e18f3012133e95fb71ade6c01cbf633ed5d8256392f2318c2f3cbe654"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-account",
+            "coreIconName": "hugeicons/user-account-stroke-rounded",
+            "label": "User Account",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "account"
+            ],
+            "path": "stroke-rounded/user-account.svg",
+            "sha256": "1be6f269e9ed592244ca70c91f8f8a129acd76fedec65a62e7a77d0c92acecbb"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-ai",
+            "coreIconName": "hugeicons/user-ai-stroke-rounded",
+            "label": "User Ai",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "ai"
+            ],
+            "path": "stroke-rounded/user-ai.svg",
+            "sha256": "cd26df8443b4395fa7e9ffa849cec7b377318ad5664dd7b0c43c50497548298c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-circle",
+            "coreIconName": "hugeicons/user-circle-stroke-rounded",
+            "label": "User Circle",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "circle"
+            ],
+            "path": "stroke-rounded/user-circle.svg",
+            "sha256": "6f0589db63e891862195349ebf817d4cd65fa4af29f652384f405fb8455a3b9a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-group03",
+            "coreIconName": "hugeicons/user-group03-stroke-rounded",
+            "label": "User Group03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "group03"
+            ],
+            "path": "stroke-rounded/user-group03.svg",
+            "sha256": "b97a6e4563a03a60772efbea63bfd6965b5b00b1946550a8ff2c1264994ed939"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-group",
+            "coreIconName": "hugeicons/user-group-stroke-rounded",
+            "label": "User Group",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "group"
+            ],
+            "path": "stroke-rounded/user-group.svg",
+            "sha256": "bcd1b935437e7c8afd61463d1b54a5e0fd9eee0a127f97a55561c90b0a22936c"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-multiple02",
+            "coreIconName": "hugeicons/user-multiple02-stroke-rounded",
+            "label": "User Multiple02",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "multiple02"
+            ],
+            "path": "stroke-rounded/user-multiple02.svg",
+            "sha256": "00e6f2f687210a4f0495b28072c940897033a15a6cfa420042b34fa95d05aa6a"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-multiple03",
+            "coreIconName": "hugeicons/user-multiple03-stroke-rounded",
+            "label": "User Multiple03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "multiple03"
+            ],
+            "path": "stroke-rounded/user-multiple03.svg",
+            "sha256": "6a36f21ed9491dae2e3527f14806d271e6395887c2e52a438b57b1005ae28656"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-multiple",
+            "coreIconName": "hugeicons/user-multiple-stroke-rounded",
+            "label": "User Multiple",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "multiple"
+            ],
+            "path": "stroke-rounded/user-multiple.svg",
+            "sha256": "e9d5367af9db709c5ea53ce13ecb11fbc4127033b7edf39e18ec2fa154e4ad3e"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-round-check",
+            "coreIconName": "hugeicons/user-round-check-stroke-rounded",
+            "label": "User Round Check",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "round",
+                "check"
+            ],
+            "path": "stroke-rounded/user-round-check.svg",
+            "sha256": "4ab528d0ef8ca4099d288ba288bd36cc38c0beee23a260ca906370de6021182b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-round-cog",
+            "coreIconName": "hugeicons/user-round-cog-stroke-rounded",
+            "label": "User Round Cog",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "round",
+                "cog"
+            ],
+            "path": "stroke-rounded/user-round-cog.svg",
+            "sha256": "ed982e2c7a282238a5cfb5bad38c7018c45ec5901d7758d7a13ec0e8cf29f0ac"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-round",
+            "coreIconName": "hugeicons/user-round-stroke-rounded",
+            "label": "User Round",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "round"
+            ],
+            "path": "stroke-rounded/user-round.svg",
+            "sha256": "3cec68d00a3d1dfd97edfe6e97ea09a52c7611d0b5f68283de82a355bf32b31b"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-round-key",
+            "coreIconName": "hugeicons/user-round-key-stroke-rounded",
+            "label": "User Round Key",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "round",
+                "key"
+            ],
+            "path": "stroke-rounded/user-round-key.svg",
+            "sha256": "5f88e0d8c4e17ac84c9be73b0f4935277ae63c7dff3d824d40ed52d77cb9ce35"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-round-minus",
+            "coreIconName": "hugeicons/user-round-minus-stroke-rounded",
+            "label": "User Round Minus",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "round",
+                "minus"
+            ],
+            "path": "stroke-rounded/user-round-minus.svg",
+            "sha256": "660ee58b3552e3507cb3e9133804ecb15680d2180dd9407d2452e9a572372f49"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-round-pen",
+            "coreIconName": "hugeicons/user-round-pen-stroke-rounded",
+            "label": "User Round Pen",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "round",
+                "pen"
+            ],
+            "path": "stroke-rounded/user-round-pen.svg",
+            "sha256": "376f8039429afe088b7d7dd9d9225d7a1270529d97581a7332af4884c4e47f6e"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-round-plus",
+            "coreIconName": "hugeicons/user-round-plus-stroke-rounded",
+            "label": "User Round Plus",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "round",
+                "plus"
+            ],
+            "path": "stroke-rounded/user-round-plus.svg",
+            "sha256": "ed22012fd510ebc63e02d1db04bc2a5b178fb8eba6b6d91ede70e263e7d496c2"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-round-search",
+            "coreIconName": "hugeicons/user-round-search-stroke-rounded",
+            "label": "User Round Search",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "round",
+                "search"
+            ],
+            "path": "stroke-rounded/user-round-search.svg",
+            "sha256": "3833674a0dca2aeb23667a26e23c554682e99f94c57f23784c3f17b9959b848d"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-round-x",
+            "coreIconName": "hugeicons/user-round-x-stroke-rounded",
+            "label": "User Round X",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "round",
+                "x"
+            ],
+            "path": "stroke-rounded/user-round-x.svg",
+            "sha256": "91f282c040a77b06fc89aaa6ab5dad7ecae361716d98c55dab69562a57f28b2e"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-sharing",
+            "coreIconName": "hugeicons/user-sharing-stroke-rounded",
+            "label": "User Sharing",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "sharing"
+            ],
+            "path": "stroke-rounded/user-sharing.svg",
+            "sha256": "a78f23daff4b07db170c411ecc2d580362ca94373f8d4669d23c8b919e00a8b3"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-square",
+            "coreIconName": "hugeicons/user-square-stroke-rounded",
+            "label": "User Square",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "square"
+            ],
+            "path": "stroke-rounded/user-square.svg",
+            "sha256": "082e1f89111e50d3effec27db92b62bda13dfc64de1e865bab0dd7c107f92008"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-status",
+            "coreIconName": "hugeicons/user-status-stroke-rounded",
+            "label": "User Status",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "status"
+            ],
+            "path": "stroke-rounded/user-status.svg",
+            "sha256": "bd08642d3090e66f44bb6d379920338485c1907d81093386c8a1502a75129558"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-story",
+            "coreIconName": "hugeicons/user-story-stroke-rounded",
+            "label": "User Story",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "story"
+            ],
+            "path": "stroke-rounded/user-story.svg",
+            "sha256": "528bc42f78bb91d2e530e1c3b8529dffaa96312b56ea49283883778add5953c7"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-time03",
+            "coreIconName": "hugeicons/user-time03-stroke-rounded",
+            "label": "User Time03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "time03"
+            ],
+            "path": "stroke-rounded/user-time03.svg",
+            "sha256": "5641feb8c965876b509dda3a27b1d33cc2015371b191fc780ad5a92979c156c0"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/user-warning03",
+            "coreIconName": "hugeicons/user-warning03-stroke-rounded",
+            "label": "User Warning03",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "user",
+                "warning03"
+            ],
+            "path": "stroke-rounded/user-warning03.svg",
+            "sha256": "8627ae30c3e124b7f7709b1ecf080afbf838dea7cbef4790372805e5310589ca"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/users-round",
+            "coreIconName": "hugeicons/users-round-stroke-rounded",
+            "label": "Users Round",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "users",
+                "round"
+            ],
+            "path": "stroke-rounded/users-round.svg",
+            "sha256": "b2457e511ec20d8352f60a0d3f24e0e1f3a9f3f62cce7a133c6a6f29c8acfefa"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/zoom",
+            "coreIconName": "hugeicons/zoom-stroke-rounded",
+            "label": "Zoom",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "zoom"
+            ],
+            "path": "stroke-rounded/zoom.svg",
+            "sha256": "b4b2515f6cec6d9081a88e03c725137db638f13f0b967123525eaaf4d2cc8397"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/zoom-in-area",
+            "coreIconName": "hugeicons/zoom-in-area-stroke-rounded",
+            "label": "Zoom In Area",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "zoom",
+                "in",
+                "area"
+            ],
+            "path": "stroke-rounded/zoom-in-area.svg",
+            "sha256": "c69b84fe343b47969aabcfe698e88b4954873b7bbe47947bff120375ab5101bf"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/zoom-in",
+            "coreIconName": "hugeicons/zoom-in-stroke-rounded",
+            "label": "Zoom In",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "zoom",
+                "in"
+            ],
+            "path": "stroke-rounded/zoom-in.svg",
+            "sha256": "999ad6e41279003e084b11585340a2a2059ea7af25b074bdbb2daabcf60682dd"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/zoom-out-area",
+            "coreIconName": "hugeicons/zoom-out-area-stroke-rounded",
+            "label": "Zoom Out Area",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "zoom",
+                "out",
+                "area"
+            ],
+            "path": "stroke-rounded/zoom-out-area.svg",
+            "sha256": "ad17629c998512ce5fffb9c1db9e812990ca0da24cbbe92fcfe7849344390d8e"
+        },
+        {
+            "id": "hugeicons/stroke-rounded/zoom-out",
+            "coreIconName": "hugeicons/zoom-out-stroke-rounded",
+            "label": "Zoom Out",
+            "variant": "stroke-rounded",
+            "categories": [
+                "general"
+            ],
+            "keywords": [
+                "zoom",
+                "out"
+            ],
+            "path": "stroke-rounded/zoom-out.svg",
+            "sha256": "46bb4ccd779f8913f49a86eb0c99cfdabe27bd375f7a82aa6ae72cbe8356ee0a"
+        }
+    ]
+}

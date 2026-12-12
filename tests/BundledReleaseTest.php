@@ -13,6 +13,22 @@ use PHPUnit\Framework\TestCase;
 
 /** Bundled release tests. */
 class BundledReleaseTest extends TestCase {
+	/** New imports must not reintroduce screened marks under another style. */
+	public function test_curated_additions_omit_flagged_symbols() {
+		$loader = new ManifestLoader( ICON_LIBRARY_DIR . 'assets/icons' );
+		foreach ( array( 'fluent-ui', 'hugeicons', 'keyline', 'lucide' ) as $slug ) {
+			$manifest = $loader->get_manifest( $slug );
+			foreach ( $manifest['icons'] as $icon ) {
+				$stem = basename( $icon['path'], '.svg' );
+				$this->assertDoesNotMatchRegularExpression(
+					'/(^|-)(airplay|airpods|app-store|approvals-app|bluetooth|cast|creative-commons|document-pdf|document-word|fluent|ios|javascript|mac|nfc|phone-link-setup|vision-pro)(-|$)/',
+					$stem
+				);
+				$this->assertDoesNotMatchRegularExpression( '/^(?:(?:speaker|tv|video)-)?usb(?:-off|-stick|-plug)?(?:-24)?$/', $stem );
+			}
+		}
+	}
+
 	/** Provider discovery does not persist inferred compatibility ownership. */
 	public function test_provider_discovery_does_not_write_legacy_ownership() {
 		unset( $GLOBALS['icon_library_test_options'][ IconLibrary\Plugin::OPTION_LEGACY_COLLECTIONS ] );
@@ -25,15 +41,15 @@ class BundledReleaseTest extends TestCase {
 		$this->assertFalse( array_key_exists( IconLibrary\Plugin::OPTION_LEGACY_COLLECTIONS, $GLOBALS['icon_library_test_options'] ) );
 	}
 
-	/** All ten bundled families are discoverable and disabled by default. */
-	public function test_release_bundle_contains_ten_discoverable_disabled_families() {
+	/** All bundled families are discoverable and disabled by default. */
+	public function test_release_bundle_contains_all_discoverable_disabled_families() {
 		$GLOBALS['icon_library_test_options'][ IconLibrary\Plugin::OPTION_ENABLED_COLLECTIONS ] = array();
 		$loader   = new ManifestLoader( ICON_LIBRARY_DIR . 'assets/icons' );
 		$registry = new CollectionRegistry( $loader, new CustomIconRepository( new SvgSanitizer() ) );
 		$slugs    = $loader->get_collection_slugs();
 
 		$this->assertSame(
-			array( 'bootstrap-icons', 'font-awesome', 'heroicons', 'iconoir', 'ionicons', 'material-icons', 'phosphor', 'radix', 'rune', 'tabler-icons' ),
+			array( 'bootstrap-icons', 'fluent-ui', 'font-awesome', 'heroicons', 'hugeicons', 'iconoir', 'ionicons', 'keyline', 'lucide', 'material-icons', 'phosphor', 'radix', 'rune', 'tabler-icons' ),
 			$slugs
 		);
 		$this->assertSame( $slugs, array_keys( $registry->get_collections() ) );
