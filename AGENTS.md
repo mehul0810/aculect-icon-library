@@ -43,6 +43,7 @@ before treating a feature or validation result as delivered.
 | WordPress hook wiring | `src/Plugin.php` |
 | Collection selection, variants, and queries | `src/CollectionRegistry.php` |
 | Core registration and bounded discovery | `src/CoreIconRegistrar.php`, `src/CoreDiscoveryFilter.php`, `src/CoreIconMetadataReader.php` |
+| Icon block picker and paginated results | `assets/bounded-picker.js`, `src/CorePickerEndpoint.php`, `src/CorePickerPage.php` |
 | Custom artwork, metadata, and listing | `src/CustomIconRepository.php`, `src/CustomIconListing.php` |
 | Transaction ownership and option mutation | `src/DatabaseTransaction.php`, `src/OptionMutationLock.php` |
 | Guarded Icon block edits | `src/IconBlockService.php`, `src/PostContentWriter.php`, `src/BlockTreeEditor.php` |
@@ -107,6 +108,11 @@ npm run test:js
 npm run build
 composer package
 ```
+
+For picker changes, run `node --test tests/bounded-picker.test.js` for focused
+coverage and `npm run test:js` for the full JavaScript suite. The harness
+simulates editor components. Verify save, reopen and frontend rendering in
+WordPress as described in the [release checklist](docs/release-checklist.md).
 
 For runtime changes, use an available disposable WordPress 7.1+ environment:
 
