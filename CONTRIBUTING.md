@@ -59,8 +59,15 @@ npm run build
 composer package
 ```
 
-Use `npm run start` while developing the admin JavaScript. Run the smallest
-relevant checks during implementation and the full applicable checks before
+Use `npm run start` while developing the admin JavaScript. Run `npm run build`
+before committing both generated scripts and their dependency metadata.
+`npm run check:bundle` verifies the production JavaScript file set and enforces
+raw and gzip budgets for initial and total Upload assets. Keep the package
+allowlist in sync. For timing comparisons, run `npm run benchmark:build` on the
+same machine and Node version. It warms up once and reports the median of three
+production builds, including the size check. CI gates sizes, not timings.
+
+Run the smallest relevant checks during implementation and the full set before
 opening a pull request. Runtime smoke testing requires a WordPress installation:
 
 ```bash

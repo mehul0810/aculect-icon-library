@@ -5,7 +5,7 @@ const path = require( 'node:path' );
 const vm = require( 'node:vm' );
 const babel = require( '@babel/core' );
 
-function createHarness() {
+function createHarness( loadTable = () => ( { DataViews: 'dataviews' } ) ) {
 	const requests = [];
 	const heading = {
 		attributes: {},
@@ -32,6 +32,7 @@ function createHarness() {
 		configFile: false,
 		plugins: [
 			[ require.resolve( '@babel/plugin-transform-react-jsx' ), { pragma: 'h', pragmaFrag: 'Fragment' } ],
+			require.resolve( '@babel/plugin-transform-dynamic-import' ),
 			require.resolve( '@babel/plugin-transform-modules-commonjs' ),
 		],
 	} ).code;
@@ -49,9 +50,8 @@ function createHarness() {
 		},
 		wp: { element: { createRoot: () => ( { render: ( tree ) => { component = tree.type; }, unmount() {} } ) } },
 		exports: {},
-		require: ( name ) => ( {
+		require: ( name ) => name === '@wordpress/dataviews/wp' ? loadTable() : ( {
 			'@wordpress/components': { Button: 'button', TextControl: 'text-control' },
-			'@wordpress/dataviews/wp': { DataViews: 'dataviews' },
 			'@wordpress/element': element,
 			'@wordpress/i18n': { __: ( text ) => text, _n: ( one, many, count ) => count === 1 ? one : many, sprintf: ( format, value ) => format.replace( '%s', value ) },
 			'@wordpress/api-fetch': { __esModule: true, default: apiFetch },
@@ -107,6 +107,80 @@ function createHarness() {
 	return { render, mountComponent, requests, find, heading, tick, listeners };
 }
 
+async function loadedHarness() {
+	const harness = createHarness();
+	harness.render();
+	harness.requests[ 0 ].resolve( { items: [ { name: 'seed', label: 'Seed' } ], total: 1 } );
+	await harness.tick();
+	return harness;
+}
+
+test( 'an empty library skips the table until the first upload and keeps controls on empty search', async () => {
+	let loads = 0;
+	const { render, requests, listeners, find, tick } = createHarness( () => {
+		loads++;
+		return { DataViews: 'dataviews' };
+	} );
+	const table = () => find( render(), ( node ) => node.type === 'dataviews' );
+	assert.ok( find( render(), ( node ) => node.props.role === 'status' && node.children[ 0 ].startsWith( 'Loading' ) ) );
+	requests[ 0 ].resolve( { items: [], total: 0 } );
+	await tick();
+	assert.ok( find( render(), ( node ) => node.props.role === 'status' && node.children[ 0 ] === 'No icons uploaded yet.' ) );
+	assert.equal( table(), null );
+	assert.equal( loads, 0 );
+	listeners[ 'icon-library:custom-icon-created' ]();
+	render();
+	requests[ 1 ].resolve( { items: [ { name: 'first' } ], total: 1 } );
+	await tick();
+	const loaded = table();
+	assert.equal( loaded.props.data[ 0 ].name, 'first' );
+	loaded.props.onChangeView( { ...loaded.props.view, search: 'missing' } );
+	render();
+	requests[ 2 ].resolve( { items: [], total: 0 } );
+	await tick();
+	assert.equal( table().props.data.length, 0 );
+	assert.equal( table().props.view.search, 'missing' );
+	assert.equal( loads, 1 );
+} );
+
+test( 'failed table download can be retried without showing the script URL', async () => {
+	let attempts = 0;
+	const { render, requests, find, heading, tick } = createHarness( () => {
+		if ( ! attempts++ ) {
+			throw Object.assign( Error( 'Failed: /plugins/chunk.js' ), { name: 'ChunkLoadError' } );
+		}
+		return { DataViews: 'dataviews' };
+	} );
+	const response = { items: [ { name: 'first' } ], total: 1 };
+	render();
+	requests[ 0 ].resolve( response );
+	await tick();
+	const error = find( render(), ( node ) => node.props.role === 'alert' );
+	assert.equal( error.children[ 0 ].children[ 0 ], 'The uploaded icons table could not be loaded.' );
+	find( error, ( node ) => node.type === 'button' ).props.onClick();
+	render();
+	requests[ 1 ].resolve( response );
+	await tick();
+	assert.ok( find( render(), ( node ) => node.type === 'dataviews' ) );
+	assert.equal( attempts, 2 );
+	assert.equal( heading.focused, true );
+} );
+
+test( 'a refresh while loading the table cannot restore stale rows', async () => {
+	const { render, requests, listeners, find, tick } = createHarness( () => {
+		listeners[ 'icon-library:custom-icon-created' ]();
+		render();
+		return { DataViews: 'dataviews' };
+	} );
+	render();
+	requests[ 0 ].resolve( { items: [ { name: 'stale' } ], total: 1 } );
+	await tick();
+	assert.equal( requests[ 0 ].options.signal.aborted, true );
+	requests[ 1 ].resolve( { items: [], total: 0 } );
+	await tick();
+	assert.equal( find( render(), ( node ) => node.type === 'dataviews' ), null );
+} );
+
 test( 'new icon notification refreshes the current query', () => {
 	const { render, requests, listeners } = createHarness();
 	render();
@@ -116,8 +190,8 @@ test( 'new icon notification refreshes the current query', () => {
 	assert.equal( requests.length, 2 );
 } );
 
-test( 'the icon column combines artwork and label and keeps actions in the menu', () => {
-	const { render, find } = createHarness();
+test( 'the icon column combines artwork and label and keeps actions in the menu', async () => {
+	const { render, find } = await loadedHarness();
 	const view = find( render(), ( node ) => node.type === 'dataviews' );
 	assert.deepEqual( Array.from( view.props.view.fields ), [ 'label', 'iconName' ] );
 	const field = view.props.fields.find( ( entry ) => entry.id === 'label' );
@@ -128,8 +202,8 @@ test( 'the icon column combines artwork and label and keeps actions in the menu'
 	assert.ok( view.props.actions.every( ( action ) => ! action.isPrimary ) );
 } );
 
-test( 'the inline identifier follows the same column visibility as View options', () => {
-	const { render, find } = createHarness();
+test( 'the inline identifier follows the same column visibility as View options', async () => {
+	const { render, find } = await loadedHarness();
 	const table = () => find( render(), ( node ) => node.type === 'dataviews' );
 	const item = { label: 'Folder', iconName: 'custom-icons/folder', svg: '<svg/>' };
 	for ( const fields of [ [ 'label', 'iconName' ], [ 'iconName', 'label' ], [ 'label' ] ] ) {
@@ -142,7 +216,7 @@ test( 'the inline identifier follows the same column visibility as View options'
 } );
 
 test( 'identifier sorting requests name order in both directions and displays the returned order', async () => {
-	const { render, find, requests, tick } = createHarness();
+	const { render, find, requests, tick } = await loadedHarness();
 	const table = () => find( render(), ( node ) => node.type === 'dataviews' );
 	const alpha = { name: 'alpha', label: 'Zebra' }, zulu = { name: 'zulu', label: 'Apple' };
 	for ( const [ index, direction, sorted ] of [ [ 1, 'asc', [ alpha, zulu ] ], [ 2, 'desc', [ zulu, alpha ] ] ] ) {
@@ -159,8 +233,8 @@ test( 'identifier sorting requests name order in both directions and displays th
 	}
 } );
 
-test( 'an unavailable preview keeps its row label without inserting markup', () => {
-	const { render, find } = createHarness();
+test( 'an unavailable preview keeps its row label without inserting markup', async () => {
+	const { render, find } = await loadedHarness();
 	const table = find( render(), ( node ) => node.type === 'dataviews' );
 	const row = table.props.fields[ 0 ].render( { item: { label: 'Saved icon', svg: '' } } );
 	assert.ok( find( row, ( node ) => node.props[ 'aria-label' ] === 'Preview unavailable' ) );
@@ -169,7 +243,7 @@ test( 'an unavailable preview keeps its row label without inserting markup', () 
 } );
 
 test( 'rename validates the same untrimmed Unicode label that REST receives', async () => {
-	const { render, mountComponent, find, requests } = createHarness();
+	const { render, mountComponent, find, requests } = await loadedHarness();
 	const table = find( render(), ( node ) => node.type === 'dataviews' );
 	const modal = table.props.actions.find( ( action ) => action.id === 'rename' ).RenderModal( { items: [ { name: 'a', label: 'A' } ] } );
 	// The modal has its own React hook state, independent of the list.
@@ -210,7 +284,7 @@ test( 'a successful Upload list Retry keeps keyboard focus on the stable heading
 } );
 
 test( 'deleting the final row on page two fetches page one and preserves the query', async () => {
-	const { render, requests, find, tick } = createHarness();
+	const { render, requests, find, tick } = await loadedHarness();
 	const dataView = () => find( render(), ( node ) => node.type === 'dataviews' );
 	const initial = dataView();
 	initial.props.onChangeView( { ...initial.props.view, page: 2, search: 'badge', sort: { field: 'label', direction: 'desc' } } );
@@ -251,7 +325,7 @@ test( 'deleting the only icon keeps page one and renders a genuine empty result'
 } );
 
 test( 'concurrent deletions recover to the last valid page using the selected page size', async () => {
-	const { render, requests, find, tick } = createHarness();
+	const { render, requests, find, tick } = await loadedHarness();
 	const dataView = () => find( render(), ( node ) => node.type === 'dataviews' );
 	const initial = dataView();
 	initial.props.onChangeView( { ...initial.props.view, page: 5, perPage: 10 } );
@@ -271,7 +345,7 @@ test( 'concurrent deletions recover to the last valid page using the selected pa
 } );
 
 test( 'an obsolete empty response cannot reset a newer page selection', async () => {
-	const { render, requests, find, tick } = createHarness();
+	const { render, requests, find, tick } = await loadedHarness();
 	const dataView = () => find( render(), ( node ) => node.type === 'dataviews' );
 	const initial = dataView();
 	initial.props.onChangeView( { ...initial.props.view, page: 3 } );
