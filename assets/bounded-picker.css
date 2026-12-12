@@ -11,6 +11,7 @@
 .icon-library-picker-pagination span { margin-right: auto; }
 .icon-library-picker-pagination span:focus { outline: 2px solid var(--wp-admin-theme-color, #3858e9); outline-offset: 3px; }
 .icon-library-picker-loading { display: flex; justify-content: center; padding: 24px; }
+/* Keep this breakpoint aligned with bounded-picker.js. */
 @media (max-width: 781px) {
 	.icon-library-bounded-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
 	.icon-library-bounded-layout .wp-block-icon__inserter-sidebar { max-height: 210px; padding: 4px; }

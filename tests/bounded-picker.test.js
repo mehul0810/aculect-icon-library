@@ -12,6 +12,8 @@ test('bootstrap recovery keeps the appropriate collection controls: ' + recovery
 	const focused = [];
 	let wrapped;
 	let current;
+	let orientationListener;
+	const media = { matches: false, addEventListener(type, listener) { assert.equal(type, 'change'); orientationListener = listener; }, removeEventListener(type, listener) { assert.equal(type, 'change'); assert.equal(listener, orientationListener); orientationListener = undefined; } };
 	const wp = {
 		apiFetch: options => new Promise((resolve, reject) => requests.push({ options, resolve, reject })),
 		element: {
@@ -27,7 +29,7 @@ test('bootstrap recovery keeps the appropriate collection controls: ' + recovery
 		compose: { createHigherOrderComponent: component => component },
 		data: { dispatch: () => ({ receiveEntityRecords() {} }) }
 	};
-	const root = { wp, iconLibraryPicker: { path: '/picker', perPage: 48 }, AbortController, setTimeout, clearTimeout,
+	const root = { wp, matchMedia(query) { assert.equal(query, '(max-width: 781px)'); return media; }, iconLibraryPicker: { path: '/picker', perPage: 48 }, AbortController, setTimeout, clearTimeout,
 		document: { addEventListener: (name, callback) => { listeners[name] = callback; }, removeEventListener() {} } };
 	vm.runInNewContext(fs.readFileSync(require.resolve('../assets/bounded-picker.js'), 'utf8'), { window: root, URLSearchParams, Promise });
 	function runner(component) {
@@ -128,7 +130,27 @@ test('bootstrap recovery keeps the appropriate collection controls: ' + recovery
 	await tick();
 	picker.render(pickerProps);
 	assert.equal(focused.at(-1), 'Next');
+	const tablist = () => find(tree, node => node.props.role === 'tablist');
+	assert.equal(tablist().props['aria-orientation'], 'vertical');
+	const activeTab = () => find(tree, node => node.props.role === 'tab' && node.props['aria-selected']);
+	let consumed = false;
+	const key = direction => ({
+		key: direction,
+		preventDefault() { consumed = true; },
+		currentTarget: { parentElement: { querySelectorAll: () => [{ focus() {} }, { focus() {} }] } }
+	});
+	activeTab().props.onKeyDown(key('ArrowRight'));
+	assert.equal(consumed, false, 'vertical tabs do not consume horizontal arrows');
+	media.matches = true; orientationListener();
+	tree = picker.render(pickerProps);
+	assert.equal(tablist().props['aria-orientation'], 'horizontal');
+	assert.equal(activeTab().props.id, 'ail-tab-' + targetCollection, 'resize preserves the selection');
+	activeTab().props.onKeyDown(key('ArrowDown'));
+	assert.equal(consumed, false, 'horizontal tabs do not intercept vertical scrolling');
+	activeTab().props.onKeyDown(key('ArrowRight'));
+	assert.equal(consumed, true, 'horizontal arrow navigates horizontal tabs');
 	picker.unmount(); edit.unmount();
+	assert.equal(orientationListener, undefined);
 });
 }
 

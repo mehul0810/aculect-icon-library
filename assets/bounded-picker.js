@@ -6,8 +6,11 @@
 	var wp = root.wp, config = root.iconLibraryPicker, h = wp.element.createElement;
 	var useState = wp.element.useState, useEffect = wp.element.useEffect, useRef = wp.element.useRef;
 	var __ = wp.i18n.__, sprintf = wp.i18n.sprintf;
+	// Keep this breakpoint aligned with bounded-picker.css.
+	var narrowPicker = typeof root.matchMedia === 'function' ? root.matchMedia('(max-width: 781px)') : null;
 
 	function Picker(props) {
+		var orientation = useState(!!(narrowPicker && narrowPicker.matches)), horizontal = orientation[0], setHorizontal = orientation[1];
 		var groups = useState(null), collections = groups[0], setCollections = groups[1];
 		var scope = useState(null), collection = scope[0], setCollection = scope[1];
 		var input = useState(''), searchInput = input[0], setSearchInput = input[1];
@@ -27,6 +30,13 @@
 		var paginationStatus = useRef(null);
 		var retryButton = useRef(null);
 		if (!gate.current) { gate.current = helpers.createGate(wp.apiFetch, root.AbortController); }
+		useEffect(function () {
+			if (!narrowPicker || typeof narrowPicker.addEventListener !== 'function') { return; }
+			function updateOrientation() { setHorizontal(narrowPicker.matches); }
+			narrowPicker.addEventListener('change', updateOrientation);
+			updateOrientation();
+			return function () { narrowPicker.removeEventListener('change', updateOrientation); };
+		}, []);
 		useEffect(function () {
 			if (!inputSequence) { return; }
 			var timer = root.setTimeout(function () { setSearch(searchInput); setPage(0); setAttempt(function (value) { return value + 1; }); }, 250);
@@ -72,7 +82,7 @@
 		function changePage(value, direction) { paginationFocus.current = direction; gate.current.cancel(); setLoading(true); setPage(value); }
 		function changeSearch(value) { gate.current.cancel(); setLoading(true); setSearchInput(value); setInputSequence(function (old) { return old + 1; }); }
 		function moveTab(event, index) {
-			var delta = ['ArrowDown', 'ArrowRight'].indexOf(event.key) >= 0 ? 1 : ['ArrowUp', 'ArrowLeft'].indexOf(event.key) >= 0 ? -1 : 0;
+			var delta = event.key === (horizontal ? 'ArrowRight' : 'ArrowDown') ? 1 : event.key === (horizontal ? 'ArrowLeft' : 'ArrowUp') ? -1 : 0;
 			var next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : delta ? (index + delta + tabs.length) % tabs.length : null;
 			if (next === null) { return; }
 			event.preventDefault(); chooseTab(tabs[next].slug);
@@ -83,7 +93,7 @@
 			h('div', { className: 'icon-library-bounded-layout' },
 				h('aside', { className: 'wp-block-icon__inserter-sidebar' },
 					h(wp.components.SearchControl, { label: __('Search'), value: searchInput, onChange: changeSearch, __nextHasNoMarginBottom: true }),
-					h('div', { role: 'tablist', 'aria-label': __('Icon collections', 'aculect-icon-library'), 'aria-orientation': 'vertical' }, tabs.map(function (tab, index) {
+					h('div', { role: 'tablist', 'aria-label': __('Icon collections', 'aculect-icon-library'), 'aria-orientation': horizontal ? 'horizontal' : 'vertical' }, tabs.map(function (tab, index) {
 							return h(wp.components.Button, { key: tab.slug, role: 'tab', id: 'ail-tab-' + (tab.slug || 'all'), disabled: !collections, 'aria-selected': activeCollection === tab.slug, tabIndex: activeCollection === tab.slug ? 0 : -1, className: 'icon-library-picker-tab', variant: activeCollection === tab.slug ? 'primary' : 'tertiary', onClick: function () { chooseTab(tab.slug); }, onKeyDown: function (event) { moveTab(event, index); } }, tab.label);
 					}))),
 				h('section', { role: 'tabpanel', 'aria-labelledby': 'ail-tab-' + (activeCollection || 'all'), className: 'icon-library-picker-panel', 'aria-busy': loading },

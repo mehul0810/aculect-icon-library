@@ -2,9 +2,9 @@
 Contributors: mehul0810, alkesh7
 Tags: block, icon, icon-block, SVG, SVG block
 Requires at least: 7.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,6 +129,14 @@ Bundled libraries remain under their upstream terms:
 * Ionicons, compatible style subset: https://github.com/ionic-team/ionicons (MIT license; bundled license and exclusions; brand marks remain their owners' trademarks).
 
 == Changelog ==
+
+= 1.2.4 =
+
+* Use the arrow keys to switch icon collections: left and right on narrow screens, up and down on wide screens. Resizing the picker keeps the current collection selected.
+* Find icons by their registered keywords in the WordPress 7.2 Icon block picker. Collections marked private by WordPress stay out of the picker.
+* Let tools using the WordPress Abilities API find built-in Core icons by their names, labels, and available keywords without loading SVG artwork.
+* Preserve accessible labels of up to 200 Unicode characters when tools insert, replace, or list Icon blocks. The block list also reports the content hash tools can use to detect stale edits.
+* Avoid a PHP 8.6 deprecation when saving library settings in a database transaction.
 
 = 1.2.3 =
 
