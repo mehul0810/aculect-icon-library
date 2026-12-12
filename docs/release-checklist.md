@@ -49,6 +49,17 @@
 
 ## Runtime
 
+- Use the same verified ZIP for fresh activation and a separate upgrade from
+  the previous stable package. Compare installed files with the archive,
+  including the picker script and bundled indexes. Record the ZIP SHA-256
+  and the WordPress and PHP versions for each run.
+- On a fresh site, confirm no family is selected. Install a bundled family
+  with multiple pages of icons, confirm it starts disabled, then enable it.
+  Choose an icon beyond page one in a native Icon block. Save, reopen and
+  check the same icon name, picker page and rendered artwork.
+- On the upgrade site, save a block before replacing the plugin through
+  WordPress. Reopen it after the update, then disable the family. Verify
+  the icon disappears from new choices while the saved block still renders.
 - Verify the standard plugin update preserves bundled manifests, licenses,
   Heroicons aliases, enabled-library preferences, and saved icon resolution.
 - Verify no runtime installer, discovery/preview network request, or legacy

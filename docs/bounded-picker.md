@@ -19,7 +19,8 @@ from new selection; exact saved-name reads retain their existing behavior.
 
 Read permission matches Core (edit-post capabilities, including REST post
 types). Cookie/nonce checks stay in WordPress REST handling. Page size is at most
-48, query length 200, collection length 100 and selected-name length 256. SVG
+48, query length 200 and collection length 100. The [picker endpoint](../src/CorePickerEndpoint.php)
+allows a selected name up to 264 characters to accommodate legacy custom icon IDs. SVG
 content passes normal Core registration/sanitization; response data includes no
 filesystem paths. Missing artwork returns an explicit retryable error. On an
 initial-page artwork failure, the error retains successfully authorized collection
