@@ -307,11 +307,11 @@ and fail if the approved source or exclusion counts change.
 Install the development tools with `composer install`. Tests use WordPress's
 real block parser and serializer. Set `WP_CORE_DIR` to a WordPress 7.1+ checkout
 when the plugin is not inside a site's `wp-content/plugins` directory.
-Build tooling requires Node.js 20.19+ and npm 10.2.3+.
+Use the Node.js 24 version pinned in `.nvmrc` and its bundled npm 11 for builds.
 
 ```bash
 composer install
-npm ci
+npm ci --ignore-scripts --prefer-offline
 composer check
 npm run test:js
 npm run build
