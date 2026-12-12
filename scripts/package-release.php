@@ -61,6 +61,7 @@ $files           = array(
 		'assets/admin.js',
 		'assets/build/custom-icons-dataviews.asset.php',
 		'assets/build/custom-icons-dataviews.js',
+		'assets/build/uploaded-icons-table.js',
 		'assets/src/custom-icons-dataviews.js',
 		'assets/icons.css',
 		'assets/picker-compat.css',

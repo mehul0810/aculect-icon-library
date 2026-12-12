@@ -61,6 +61,10 @@ class LeanPackageTest extends TestCase {
 		$this->assertTrue( true === $zip->open( $archive ) );
 		$names = $this->zip_names( $zip );
 		$this->assertLessThan( 250, count( $names ) );
+		foreach ( array( 'custom-icons-dataviews.asset.php', 'custom-icons-dataviews.js', 'uploaded-icons-table.js' ) as $asset ) {
+			$path = 'assets/build/' . $asset;
+			$this->assertSame( file_get_contents( $this->source_root . '/' . $path ), $zip->getFromName( 'aculect-icon-library/' . $path ) );
+		}
 		$this->assertTrue( $zip->extractTo( $this->root . '/extracted' ) );
 		$families = array();
 		$loader   = new \IconLibrary\ManifestLoader( $this->root . '/extracted/aculect-icon-library/assets/icons/' );
@@ -228,7 +232,7 @@ class LeanPackageTest extends TestCase {
 			$this->copy_tree( $this->source_root . '/' . $directory, $this->root . '/' . $directory );
 		}
 		copy( $this->source_root . '/scripts/package-release.php', $this->root . '/scripts/package-release.php' );
-		foreach ( array( 'assets/admin.css', 'assets/aculect-icon.svg', 'assets/admin.js', 'assets/library-installer.js', 'assets/build/custom-icons-dataviews.asset.php', 'assets/build/custom-icons-dataviews.js', 'assets/src/custom-icons-dataviews.js', 'assets/icons.css', 'assets/picker-compat.css', 'assets/bounded-picker.js', 'assets/bounded-picker.css' ) as $file ) {
+		foreach ( array( 'assets/admin.css', 'assets/aculect-icon.svg', 'assets/admin.js', 'assets/library-installer.js', 'assets/build/custom-icons-dataviews.asset.php', 'assets/build/custom-icons-dataviews.js', 'assets/build/uploaded-icons-table.js', 'assets/src/custom-icons-dataviews.js', 'assets/icons.css', 'assets/picker-compat.css', 'assets/bounded-picker.js', 'assets/bounded-picker.css' ) as $file ) {
 			$destination = $this->root . '/' . $file;
 			if ( ! is_dir( dirname( $destination ) ) ) {
 				mkdir( dirname( $destination ), 0700, true );

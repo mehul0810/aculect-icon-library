@@ -729,6 +729,13 @@ body.appearance_page_icon-library #wpfooter {
 	padding-inline: var(--wpds-dimension-padding-md, 12px);
 }
 
+/* DataViews 22 adds a scroll-fade column, but older Core styles omit its
+ * matching pseudo-cell. This fixed-width table folds fields on small screens. */
+#icon-library-custom-dataviews .dataviews-view-table__col-scroll-fade,
+#icon-library-custom-dataviews .dataviews-view-table:has(.dataviews-view-table__col-scroll-fade) tr::before {
+	display: none;
+}
+
 #icon-library-custom-dataviews .dataviews-view-table__col-label {
 	width: 45%;
 }

@@ -318,6 +318,9 @@ npm run build
 composer package
 ```
 
+`npm run build` also checks raw and gzip sizes for the Upload entry and the
+complete table. Run `npm run benchmark:build` to compare local production builds.
+
 Deterministic packaging needs a build PHP whose Zip extension supports
 `ZipArchive::setMtimeName()`. See [Contributing](CONTRIBUTING.md#development-setup)
 for the separate builder used with older PHP 7.4 Zip extensions.

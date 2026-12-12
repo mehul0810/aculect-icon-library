@@ -64,7 +64,10 @@ consequence stated before confirmation. Keep these labels and behaviors distinct
   them when a mutation starts and finishes or the window loses focus, and never
   cache failed responses. Cold visits and expired entries still require a request.
   The first visit to Upload uses normal page navigation so WordPress can load its
-  DataViews dependencies there only. Already loaded Upload views can be remounted.
+  DataViews dependencies there only. Defer the local table script until the
+  first nonempty list response. Show an empty status before the first upload;
+  after the table loads, keep search available even for zero matches. A failed
+  table download must be retryable. Already loaded Upload views can be remounted.
 - Navigation must ignore stale responses and tear down abandoned requests,
   dialogs, and document listeners. Do not leave an upload dialog on another tab.
 - Preserve keyboard focus through pagination and retry recovery. Dialogs need

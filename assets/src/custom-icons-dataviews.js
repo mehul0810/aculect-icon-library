@@ -1,5 +1,4 @@
 import { Button, TextControl } from '@wordpress/components';
-import { DataViews } from '@wordpress/dataviews/wp';
 import { createPortal, useCallback, useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
@@ -93,6 +92,7 @@ function DeleteModal( { items, closeModal, onDone, onPartialDelete } ) {
 }
 
 function CustomIconsDataView() {
+	const [ DataViews, setDataViews ] = useState( null );
 	const [ view, setView ] = useState( {
 		type: 'table',
 		page: 1,
@@ -129,18 +129,29 @@ function CustomIconsDataView() {
 		setIsLoading( true );
 		setListError( '' );
 		apiFetch( { path: `${ config.customPath }?${ queryKey }`, signal: controller.signal } )
-			.then( ( response ) => {
-				if ( active ) {
-						const lastPage = Math.max( 1, Math.ceil( response.total / ( view.perPage || 20 ) ) );
-						if ( view.page > lastPage ) {
-							setView( ( currentView ) => ( { ...currentView, page: lastPage } ) );
-							return;
-						}
-					setData( response.items );
-					setTotal( response.total );
-					setHideData( false );
-					lastSuccessfulQuery.current = queryKey;
+			.then( async ( response ) => {
+				if ( ! active ) {
+					return;
 				}
+				const lastPage = Math.max( 1, Math.ceil( response.total / ( view.perPage || 20 ) ) );
+				if ( view.page > lastPage ) {
+					setView( ( currentView ) => ( { ...currentView, page: lastPage } ) );
+					return;
+				}
+
+				// First-time uploaders don't need the table. Once loaded, keep
+				// its controls available even when a search returns no results.
+				if ( ! DataViews && response.items.length ) {
+					const table = await import( /* webpackChunkName: "uploaded-icons-table" */ '@wordpress/dataviews/wp' );
+					if ( ! active ) {
+						return;
+					}
+					setDataViews( () => table.DataViews );
+				}
+				setData( response.items );
+				setTotal( response.total );
+				setHideData( false );
+				lastSuccessfulQuery.current = queryKey;
 			} )
 			.catch( ( error ) => {
 				if ( active ) {
@@ -149,7 +160,9 @@ function CustomIconsDataView() {
 						setTotal( 0 );
 						setHideData( true );
 					}
-					setListError( error?.message || __( 'Uploaded icons could not be loaded.', 'aculect-icon-library' ) );
+					setListError( error?.name === 'ChunkLoadError'
+						? __( 'The uploaded icons table could not be loaded.', 'aculect-icon-library' )
+						: error?.message || __( 'Uploaded icons could not be loaded.', 'aculect-icon-library' ) );
 				}
 			} )
 			.finally( () => active && setIsLoading( false ) );
@@ -233,7 +246,10 @@ function CustomIconsDataView() {
 				<p>{ listError }</p>
 				<Button variant="secondary" onClick={ retryList }>{ __( 'Retry', 'aculect-icon-library' ) }</Button>
 			</div> }
-			{ ! hideData && <DataViews
+			{ ! DataViews && ! listError && <p role="status">
+				{ isLoading ? __( 'Loading uploaded icons…', 'aculect-icon-library' ) : __( 'No icons uploaded yet.', 'aculect-icon-library' ) }
+			</p> }
+			{ DataViews && ! hideData && <DataViews
 			data={ data }
 			fields={ fields }
 			view={ view }
