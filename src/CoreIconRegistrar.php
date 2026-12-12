@@ -1225,6 +1225,9 @@ class CoreIconRegistrar {
 		if ( ! in_array( 'icon-library-stroked', $classes, true ) ) {
 			$classes[] = 'icon-library-stroked';
 		}
+		if ( in_array( $collection_slug, array( 'lucide', 'keyline', 'hugeicons' ), true ) ) {
+			$classes[] = 'icon-library-stroked-' . $collection_slug;
+		}
 		$root->setAttribute( 'class', implode( ' ', $classes ) );
 
 		$marked = $document->saveXML( $root );

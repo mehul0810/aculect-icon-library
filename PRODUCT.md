@@ -14,6 +14,11 @@ Check the current source, package, and release receipts before readiness claims.
 
 ## Scope
 
+The following list describes 1.2.0. The 1.3.0 development package retains
+these families and adds selected Lucide, Keyline, Hugeicons Free and Fluent UI
+styles. See the [import record](docs/curated-130.md) for the precise scope.
+These additions use the same local selection and saved-artwork contract.
+
 - WordPress 7.1+ and PHP 7.4+.
 - One plugin ZIP containing ten curated families: Heroicons, Bootstrap Icons,
   Font Awesome Free, Tabler Icons, Radix Icons, Google Material Icons, Iconoir,

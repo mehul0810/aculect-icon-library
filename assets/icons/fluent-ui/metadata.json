@@ -1,0 +1,40 @@
+{
+    "schemaVersion": 2,
+    "slug": "fluent-ui",
+    "name": "Fluent UI System Icons",
+    "description": "Compatible 24px Filled and Regular Fluent UI System Icons.",
+    "version": "1.1.341",
+    "license": {
+        "name": "MIT",
+        "url": "https://github.com/microsoft/fluentui-system-icons/blob/9cf8af0f95a555918a60b8147a2f33a6a1248442/LICENSE"
+    },
+    "source": {
+        "name": "microsoft/fluentui-system-icons",
+        "url": "https://github.com/microsoft/fluentui-system-icons",
+        "revision": "9cf8af0f95a555918a60b8147a2f33a6a1248442"
+    },
+    "variants": [
+        {
+            "slug": "filled",
+            "label": "Filled",
+            "coreCompatible": true,
+            "defaultEnabled": false,
+            "iconCount": 2428
+        },
+        {
+            "slug": "regular",
+            "label": "Regular",
+            "coreCompatible": true,
+            "defaultEnabled": true,
+            "iconCount": 2428
+        }
+    ],
+    "categories": [
+        {
+            "slug": "general",
+            "label": "General",
+            "iconCount": 4856
+        }
+    ],
+    "iconCount": 4856
+}

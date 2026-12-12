@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "slug": "lucide",
+    "version": "1.47.0",
+    "sourceRevision": "3b9ea6d08707edc439f25a4c354cb0d6b8bee973",
+    "includedIconCount": 1837,
+    "excludedIconCount": 11,
+    "exclusions": [
+        {
+            "name": "airplay",
+            "reason": "Third-party AirPlay mark."
+        },
+        {
+            "name": "app-window-mac",
+            "reason": "Third-party platform-specific name."
+        },
+        {
+            "name": "bluetooth",
+            "reason": "Third-party Bluetooth symbol."
+        },
+        {
+            "name": "bluetooth-connected",
+            "reason": "Third-party Bluetooth symbol."
+        },
+        {
+            "name": "bluetooth-off",
+            "reason": "Third-party Bluetooth symbol."
+        },
+        {
+            "name": "bluetooth-searching",
+            "reason": "Third-party Bluetooth symbol."
+        },
+        {
+            "name": "cast",
+            "reason": "Third-party cast mark."
+        },
+        {
+            "name": "creative-commons",
+            "reason": "Third-party Creative Commons mark."
+        },
+        {
+            "name": "nfc",
+            "reason": "Contactless symbol pending rights review."
+        },
+        {
+            "name": "smartphone-nfc",
+            "reason": "Contactless symbol pending rights review."
+        },
+        {
+            "name": "usb",
+            "reason": "USB trident symbol pending rights review."
+        }
+    ]
+}

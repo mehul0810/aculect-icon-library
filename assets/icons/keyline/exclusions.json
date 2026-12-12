@@ -1,0 +1,41 @@
+{
+    "schemaVersion": 1,
+    "slug": "keyline",
+    "sourceRevision": "0a4385b467690653498a67917e554d1de6a6bfd1",
+    "includedIconCount": 992,
+    "excludedIconCount": 8,
+    "exclusions": [
+        {
+            "name": "airplay",
+            "reason": "Third-party AirPlay mark."
+        },
+        {
+            "name": "airpods",
+            "reason": "Third-party product-specific imagery."
+        },
+        {
+            "name": "airpods-open",
+            "reason": "Third-party product-specific imagery."
+        },
+        {
+            "name": "bluetooth",
+            "reason": "Third-party Bluetooth mark."
+        },
+        {
+            "name": "cast",
+            "reason": "Third-party cast mark."
+        },
+        {
+            "name": "smartphone-cast",
+            "reason": "Third-party cast mark."
+        },
+        {
+            "name": "usb",
+            "reason": "USB trident symbol pending rights review."
+        },
+        {
+            "name": "vision-pro",
+            "reason": "Third-party product-specific imagery."
+        }
+    ]
+}

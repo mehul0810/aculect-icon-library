@@ -196,14 +196,35 @@ foreach ( glob( $icons_root . '/*/manifest.json' ) as $manifest_path ) {
 		}
 		$generated_files[ $json_path ] = $compact . "\n";
 	}
-	$files['.'][]               = 'assets/icons/' . $collection . '/LICENSE';
+	$files['.'][] = 'assets/icons/' . $collection . '/LICENSE';
+	if ( 'fluent-ui' === $collection ) {
+		$source_file( 'NOTICE' );
+		$files['.'][] = 'assets/icons/fluent-ui/NOTICE';
+	}
 	$profile['icon_families'][] = $collection;
 }
 
 sort( $profile['icon_families'] );
-if ( 10 !== count( $profile['icon_families'] ) ) {
-	fwrite( STDERR, "Exactly ten bundled icon families are required for this package.\n" );
+$reviewed_families = array( 'bootstrap-icons', 'fluent-ui', 'font-awesome', 'heroicons', 'hugeicons', 'iconoir', 'ionicons', 'keyline', 'lucide', 'material-icons', 'phosphor', 'radix', 'rune', 'tabler-icons' );
+if ( $profile['icon_families'] !== $reviewed_families ) {
+	fwrite( STDERR, "Bundled families differ from the reviewed package inventory.\n" );
 	exit( 1 );
+}
+
+// The new importers pin their sources. Do not silently omit or replace notices on repack.
+$notices = array(
+	'fluent-ui/LICENSE' => '69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f',
+	'fluent-ui/NOTICE'  => '2fb367a84df52c8b6f8401119708014b327f595554d41712d7407151c9ce73ef',
+	'hugeicons/LICENSE' => '1658d8213209df7b9b86dfc05d724ede48d00dbc27abc15976ec7adec9601cde',
+	'keyline/LICENSE'   => 'c9eaf07fee7f7eed72daec177408132b0a48eca8db0c831e1f7bf28e3b1ccefc',
+	'lucide/LICENSE'    => 'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57',
+);
+foreach ( $notices as $name => $expected ) {
+	$notice = CollectionBuild::get_contained_source_file( $icons_root, $name );
+	if ( ! hash_equals( $expected, hash_file( 'sha256', $notice ) ) ) {
+		fwrite( STDERR, "Review the changed upstream notice before packaging: $name\n" );
+		exit( 1 );
+	}
 }
 
 $profile_json = json_encode( $profile, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );

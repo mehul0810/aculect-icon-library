@@ -3,7 +3,7 @@
 Remote library discovery and sample preview are not included in the bundled
 1.2.0 production package. The package does not ship the runtime catalog JSON,
 network transport, remote discovery endpoints, or download-installation UI.
-The Install Library tab previews and selects from the ten bundled families
+The Install Library tab previews and selects from the bundled families
 using local manifests; those previews do not contact a remote catalog.
 
 The source tree may retain earlier implementation and planning material for

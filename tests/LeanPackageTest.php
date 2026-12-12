@@ -50,7 +50,7 @@ class LeanPackageTest extends TestCase {
 		$this->assertSame( 0, $this->run_packager( array() ) );
 		$archive = $this->root . '/build/aculect-icon-library.' . $this->version . '.zip';
 		$this->assertFileExists( $archive );
-		$this->assertLessThan( 3000000, filesize( $archive ) );
+		$this->assertLessThan( 5000000, filesize( $archive ) );
 		$hash = hash_file( 'sha256', $archive );
 		$this->assertSame( 0, $this->run_packager( array() ) );
 		$this->assertSame( $hash, hash_file( 'sha256', $archive ) );
@@ -59,13 +59,37 @@ class LeanPackageTest extends TestCase {
 
 		$zip = new ZipArchive();
 		$this->assertTrue( true === $zip->open( $archive ) );
-		$names           = $this->zip_names( $zip );
-		$installed_bytes = 0;
+		$names = $this->zip_names( $zip );
+		// Keep the existing ten-library budget independent of new, separately capped families.
+		$limits   = array(
+			'fluent-ui' => array( 1800000, 8500000 ),
+			'hugeicons' => array( 115000, 850000 ),
+			'keyline'   => array( 170000, 850000 ),
+			'lucide'    => array( 270000, 1400000 ),
+		);
+		$base_zip = filesize( $archive );
+		$base_raw = 0;
+		$usage    = array_fill_keys( array_keys( $limits ), array( 0, 0 ) );
 		foreach ( $names as $name ) {
-			$installed_bytes += $zip->statName( $name )['size'];
+			$stat = $zip->statName( $name );
+			if ( preg_match( '~^aculect-icon-library/assets/icons/([^/]+)/~', $name, $match ) && isset( $limits[ $match[1] ] ) ) {
+				$base_zip              -= $stat['comp_size'];
+				$usage[ $match[1] ][0] += $stat['comp_size'];
+				$usage[ $match[1] ][1] += $stat['size'];
+			} else {
+				$base_raw += $stat['size'];
+			}
 		}
-		$this->assertLessThan( 13000000, $installed_bytes );
+		$this->assertLessThan( 3000000, $base_zip );
+		$this->assertLessThan( 13000000, $base_raw );
+		$this->assertLessThan( 22000000, $base_raw + array_sum( array_column( $usage, 1 ) ) );
+		foreach ( $limits as $slug => $limit ) {
+			$this->assertGreaterThan( 0, $usage[ $slug ][0], $slug );
+			$this->assertLessThan( $limit[0], $usage[ $slug ][0], $slug );
+			$this->assertLessThan( $limit[1], $usage[ $slug ][1], $slug );
+		}
 		$this->assertLessThan( 250, count( $names ) );
+		$this->assertSame( file_get_contents( $this->root . '/assets/icons/fluent-ui/NOTICE' ), $zip->getFromName( 'aculect-icon-library/assets/icons/fluent-ui/NOTICE' ) );
 		foreach ( array( 'custom-icons-dataviews.asset.php', 'custom-icons-dataviews.js', 'uploaded-icons-table.js' ) as $asset ) {
 			$path = 'assets/build/' . $asset;
 			$this->assertSame( file_get_contents( $this->source_root . '/' . $path ), $zip->getFromName( 'aculect-icon-library/' . $path ) );
@@ -162,7 +186,7 @@ class LeanPackageTest extends TestCase {
 			}
 		}
 		sort( $families );
-		$this->assertCount( 10, $families );
+		$this->assertCount( 14, $families );
 		$actual_icons = array_values(
 			array_filter(
 				$names,
