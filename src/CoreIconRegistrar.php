@@ -196,6 +196,17 @@ class CoreIconRegistrar {
 	 * @param bool   $metadata_only Whether to skip icon registration.
 	 */
 	public function register_icons( $requested_namespace = '', $metadata_only = false ) {
+		$this->register_matching_icons( $requested_namespace, $metadata_only, '' );
+	}
+
+	/**
+	 * Limits registration to the requested Core collection and search.
+	 *
+	 * @param string $requested_namespace Optional namespace restriction.
+	 * @param bool   $metadata_only Whether to skip icon registration.
+	 * @param string $search Sanitized Core REST search.
+	 */
+	private function register_matching_icons( $requested_namespace, $metadata_only, $search ) {
 		if ( ! function_exists( 'wp_register_icon_collection' ) || ! function_exists( 'wp_register_icon' ) ) {
 			return;
 		}
@@ -242,11 +253,8 @@ class CoreIconRegistrar {
 				if ( $requested_namespace && $requested_namespace !== $collection_slug && ( $styles[ $variant ] ?? '' ) !== $requested_namespace ) {
 					continue;
 				}
-				if ( $variant && isset( $styles[ $variant ] ) ) {
-					$this->register_icon( $collection_slug, $icon, $styles[ $variant ] );
-				} else {
-					$this->register_icon( $collection_slug, $icon );
-				}
+				$style = $variant ? ( $styles[ $variant ] ?? '' ) : '';
+				$this->register_icon( $collection_slug, $icon, $style, $search );
 			}
 		}
 	}
@@ -568,17 +576,20 @@ class CoreIconRegistrar {
 		$route = $request->get_route();
 		if ( '/wp/v2/icon-collections' === $route ) {
 			$this->register_icons( '', true );
-		} elseif ( '/wp/v2/icons' === $route ) {
+		} elseif ( '/wp/v2/icons' === $route || 1 === preg_match( '#^/wp/v2/icons/([^/]+)$#', $route, $matches ) ) {
 			// Native editor browsing returns a complete collection of SVG data.
 			// Respect WordPress's existing admin allowance after the read check;
 			// public saved-icon rendering keeps the normal frontend limit.
-			if ( function_exists( 'wp_raise_memory_limit' ) ) {
+			if ( '/wp/v2/icons' === $route && function_exists( 'wp_raise_memory_limit' ) ) {
 				wp_raise_memory_limit( 'admin' );
 			}
-			$requested_collection = $request->get_param( 'collection' );
-			$this->register_icons( is_string( $requested_collection ) ? $requested_collection : '' );
-		} elseif ( 1 === preg_match( '#^/wp/v2/icons/([^/]+)$#', $route, $matches ) ) {
-			$this->register_icons( rawurldecode( $matches[1] ) );
+			$requested_collection = isset( $matches[1] ) ? rawurldecode( $matches[1] ) : $request->get_param( 'collection' );
+			$search               = $request->get_param( 'search' );
+			$this->register_matching_icons(
+				is_string( $requested_collection ) ? $requested_collection : '',
+				false,
+				is_string( $search ) ? sanitize_text_field( $search ) : ''
+			);
 		} elseif ( 1 === preg_match( '#^/wp/v2/icons/([^/]+/[^/]+)$#', $route, $matches ) ) {
 			$this->register_icon_by_name( rawurldecode( $matches[1] ) );
 		}
@@ -1093,8 +1104,9 @@ class CoreIconRegistrar {
 	 * @param string $collection_slug Collection slug.
 	 * @param array  $icon            Manifest icon row.
 	 * @param string $style_slug      Optional Core style collection namespace.
+	 * @param string $search          Sanitized Core REST search.
 	 */
-	private function register_icon( $collection_slug, $icon, $style_slug = '' ) {
+	private function register_icon( $collection_slug, $icon, $style_slug = '', $search = '' ) {
 		if ( ! is_string( $collection_slug ) || 1 !== preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $collection_slug ) || ! is_array( $icon ) || ! isset( $icon['coreIconName'], $icon['label'], $icon['path'] ) || ! is_string( $icon['coreIconName'] ) || ! is_string( $icon['label'] ) || ! is_string( $icon['path'] ) || '' === trim( $icon['coreIconName'] ) || '' === trim( $icon['label'] ) || '' === trim( $icon['path'] ) || ! is_string( $style_slug ) ) {
 			return;
 		}
@@ -1103,27 +1115,8 @@ class CoreIconRegistrar {
 		}
 
 		$core_icon_name = sanitize_text_field( $icon['coreIconName'] );
-		$file_path      = $this->collection_registry->get_svg_path( $collection_slug, $icon['path'] );
-		$svg_content    = null === $file_path ? $this->collection_registry->get_svg_content( $collection_slug, $icon['path'] ) : null;
-
-		if ( 0 !== strpos( $core_icon_name, $collection_slug . '/' ) || ( null === $file_path && ( ! is_string( $svg_content ) || '' === trim( $svg_content ) ) ) ) {
+		if ( 0 !== strpos( $core_icon_name, $collection_slug . '/' ) ) {
 			return;
-		}
-
-		$icon_args = array(
-			'label' => sanitize_text_field( $icon['label'] ),
-		);
-
-		if ( $this->is_core_incompatible_icon( $collection_slug, $icon ) ) {
-			$content = $this->get_marked_stroked_content( $collection_slug, $icon['path'] );
-			if ( null === $content ) {
-				return;
-			}
-			$icon_args['content'] = $content;
-		} elseif ( null !== $file_path ) {
-			$icon_args['file_path'] = $file_path;
-		} else {
-			$icon_args['content'] = $svg_content;
 		}
 
 		if ( $style_slug ) {
@@ -1141,8 +1134,34 @@ class CoreIconRegistrar {
 			}
 		}
 
+		$icon_args = array( 'label' => sanitize_text_field( $icon['label'] ) );
+		// Core filters before it opens file paths, but sanitizes inline artwork
+		// immediately. Our registrations supply name and label, no keywords.
+		// Match Core's empty('0') behavior and leave other providers to Core.
+		if ( ! empty( $search ) && false === stripos( $core_icon_name, $search ) && false === stripos( $icon_args['label'], $search ) ) {
+			return;
+		}
+
+		$stroked   = $this->is_core_incompatible_icon( $collection_slug, $icon );
+		$file_path = $stroked ? null : $this->collection_registry->get_svg_path( $collection_slug, $icon['path'] );
+		if ( null !== $file_path ) {
+			$icon_args['file_path'] = $file_path;
+		} else {
+			$content = $stroked ? $this->get_marked_stroked_content( $collection_slug, $icon['path'] ) : $this->collection_registry->get_svg_content( $collection_slug, $icon['path'] );
+			if ( ! is_string( $content ) || '' === trim( $content ) ) {
+				return;
+			}
+			$icon_args['content'] = $content;
+		}
+
 		$this->registered_icons[ $core_icon_name ] = (bool) wp_register_icon( $core_icon_name, $icon_args );
 		if ( $this->registered_icons[ $core_icon_name ] ) {
+			// Core sanitizes inline artwork on registration. Track that exact value
+			// for ownership checks on blog switches, without hydrating file paths.
+			if ( isset( $icon_args['content'], $registry ) && method_exists( $registry, 'get_registered_icon' ) ) {
+				$registered           = $registry->get_registered_icon( $core_icon_name );
+				$icon_args['content'] = $registered['content'] ?? $icon_args['content'];
+			}
 			$this->owned_icons[ $core_icon_name ] = $icon_args;
 		}
 	}

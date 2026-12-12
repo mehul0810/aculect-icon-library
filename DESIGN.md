@@ -134,7 +134,9 @@ If initial artwork cannot load, retain the authorized collection tabs alongside
 the visible error so editors can switch to a healthy collection or retry. Do not
 turn permission, collection-discovery, or unsupported-registry errors into success.
 Generated bundled indexes retain manifest order; dynamic providers and filtered
-manifests keep using their live rows. Only the returned page hydrates SVG files.
+manifests keep using their live rows. Only the returned page loads SVG artwork.
+The release ZIP resolves bundled paths from local family packs. The picker
+still works with registered icon names and does not download an artwork pack.
 
 Within `admin.js`, cache helpers own retention, the API middleware owns mutation
 invalidation, and navigation coordinates request ordering separately from fetch,

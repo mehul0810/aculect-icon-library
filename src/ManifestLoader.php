@@ -23,6 +23,13 @@ class ManifestLoader {
 	private $base_dir;
 
 	/**
+	 * Production readers, or null for source trees with separate SVG files.
+	 *
+	 * @var array<string,ArtworkPack|null>
+	 */
+	private $packs = array();
+
+	/**
 	 * In-request manifest cache.
 	 *
 	 * @var array
@@ -297,13 +304,36 @@ class ManifestLoader {
 	}
 
 	/**
-	 * Returns sanitized SVG file contents from a manifest path.
+	 * Opens only the requested family's local pack. A broken pack never
+	 * falls back to a stray SVG left behind by an older installation.
+	 *
+	 * @param string $slug Validated family slug.
+	 * @return ArtworkPack|null
+	 */
+	private function get_pack( $slug ) {
+		if ( ! array_key_exists( $slug, $this->packs ) ) {
+			$directory            = $this->base_dir . $slug;
+			$path                 = $directory . '/artwork.json';
+			$this->packs[ $slug ] = file_exists( $path ) || is_link( $path ) ? new ArtworkPack( $directory ) : null;
+		}
+		return $this->packs[ $slug ];
+	}
+
+	/**
+	 * Returns SVG contents from a bundled manifest path.
 	 *
 	 * @param string $collection_slug Collection slug.
 	 * @param string $relative_path   Manifest-relative SVG path.
 	 * @return string|null
 	 */
 	public function get_svg_content( $collection_slug, $relative_path ) {
+		if ( ! $this->is_valid_slug( $collection_slug ) ) {
+			return null;
+		}
+		$pack = $this->get_pack( $collection_slug );
+		if ( null !== $pack ) {
+			return $pack->read( $relative_path );
+		}
 		$file = $this->get_svg_path( $collection_slug, $relative_path );
 
 		if ( null === $file ) {
@@ -329,7 +359,7 @@ class ManifestLoader {
 		$collection_slug = sanitize_key( $collection_slug );
 		$relative_path   = ltrim( str_replace( '\\', '/', (string) $relative_path ), '/' );
 
-		if ( ! $this->is_valid_slug( $collection_slug ) || false !== strpos( $relative_path, '..' ) ) {
+		if ( ! $this->is_valid_slug( $collection_slug ) || false !== strpos( $relative_path, '..' ) || null !== $this->get_pack( $collection_slug ) ) {
 			return null;
 		}
 

@@ -4,7 +4,7 @@ Tags: block, icon, icon-block, SVG, SVG block
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Select **Live Preview** on WordPress.org to try the library before installing it
 
 = Choose icons from bundled libraries =
 
-In **Appearance → Icons**, preview a library before adding it. Enable just the styles you want editors to see, such as Heroicons Outline for navigation or Font Awesome Free Brands for social links. The SVG files are included with the plugin and served from your site. You don't need an icon service account, an API key, or a CDN.
+In **Appearance → Icons**, preview a library before adding it. Enable just the styles you want editors to see, such as Heroicons Outline for navigation or Font Awesome Free Brands for social links. The SVG artwork is included with the plugin and served from your site. You don't need an icon service account, an API key, or a CDN.
 
 Available libraries and styles:
 
@@ -84,7 +84,7 @@ Yes. When you search the uploaded icons list, matching ignores case for internat
 
 = Will existing posts keep their icons if I disable a style or remove a library? =
 
-Yes, for bundled icons. Disabling a style or removing a library from your selection hides those icons from new selections. Saved Icon blocks still show their artwork as long as the plugin is active and the bundled SVG files are available.
+Yes, for bundled icons. Disabling a style or removing a library from your selection hides those icons from new selections. Saved Icon blocks still show their artwork as long as the plugin is active and the bundled artwork is available.
 
 = What happens if I delete an uploaded icon? =
 
@@ -129,6 +129,10 @@ Bundled libraries remain under their upstream terms:
 * Ionicons, compatible style subset: https://github.com/ionic-team/ionicons (MIT license; bundled license and exclusions; brand marks remain their owners' trademarks).
 
 == Changelog ==
+
+= 1.3.0 =
+
+* Download a smaller plugin with all the same icon libraries included. Existing Icon blocks keep their artwork without a migration or an extra download.
 
 = 1.2.4 =
 

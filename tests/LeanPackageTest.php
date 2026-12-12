@@ -50,7 +50,7 @@ class LeanPackageTest extends TestCase {
 		$this->assertSame( 0, $this->run_packager( array() ) );
 		$archive = $this->root . '/build/aculect-icon-library.' . $this->version . '.zip';
 		$this->assertFileExists( $archive );
-		$this->assertLessThan( 10000000, filesize( $archive ) );
+		$this->assertLessThan( 4000000, filesize( $archive ) );
 		$hash = hash_file( 'sha256', $archive );
 		$this->assertSame( 0, $this->run_packager( array() ) );
 		$this->assertSame( $hash, hash_file( 'sha256', $archive ) );
@@ -59,9 +59,12 @@ class LeanPackageTest extends TestCase {
 
 		$zip = new ZipArchive();
 		$this->assertTrue( true === $zip->open( $archive ) );
-		$names          = $this->zip_names( $zip );
-		$families       = array();
-		$expected_icons = array();
+		$names = $this->zip_names( $zip );
+		$this->assertLessThan( 250, count( $names ) );
+		$this->assertTrue( $zip->extractTo( $this->root . '/extracted' ) );
+		$families = array();
+		$loader   = new \IconLibrary\ManifestLoader( $this->root . '/extracted/aculect-icon-library/assets/icons/' );
+		require_once $this->source_root . '/scripts/lib/CollectionBuild.php';
 		foreach ( glob( $this->root . '/assets/icons/*/manifest.json' ) as $manifest_path ) {
 			$family     = basename( dirname( $manifest_path ) );
 			$families[] = $family;
@@ -71,16 +74,65 @@ class LeanPackageTest extends TestCase {
 			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/metadata.json', $names );
 			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/picker-index.json', $names );
 			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/saved-index.json', $names );
+			$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/artwork.json', $names );
+			foreach ( array( 'LICENSE', 'picker-index.json', 'saved-index.json' ) as $preserved_file ) {
+				$this->assertSame( file_get_contents( dirname( $manifest_path ) . '/' . $preserved_file ), $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/' . $preserved_file ) );
+			}
+			foreach ( array( 'manifest.json', 'metadata.json' ) as $json_file ) {
+				$this->assertEquals( json_decode( file_get_contents( dirname( $manifest_path ) . '/' . $json_file ) ), json_decode( $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/' . $json_file ) ) );
+			}
 			if ( is_file( dirname( $manifest_path ) . '/exclusions.json' ) ) {
 				$this->assertContains( 'aculect-icon-library/assets/icons/' . $family . '/exclusions.json', $names );
+				$this->assertEquals( json_decode( file_get_contents( dirname( $manifest_path ) . '/exclusions.json' ) ), json_decode( $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/exclusions.json' ) ) );
 			}
+			$records = array();
 			foreach ( $manifest['icons'] as $icon ) {
-				$expected_icons[] = 'aculect-icon-library/assets/icons/' . $family . '/' . $icon['path'];
+				$records[ $icon['path'] ] = file_get_contents( dirname( $manifest_path ) . '/' . $icon['path'] );
 			}
-		}
-		foreach ( array( '16-solid', '20-solid', '24-solid' ) as $legacy_variant ) {
-			foreach ( glob( $this->root . '/assets/icons/heroicons/' . $legacy_variant . '/*.svg' ) as $legacy_file ) {
-				$expected_icons[] = 'aculect-icon-library/assets/icons/heroicons/' . $legacy_variant . '/' . basename( $legacy_file );
+			if ( 'heroicons' === $family ) {
+				foreach ( array( '16-solid', '20-solid', '24-solid' ) as $legacy_variant ) {
+					foreach ( glob( $this->root . '/assets/icons/heroicons/' . $legacy_variant . '/*.svg' ) as $legacy_file ) {
+						$records[ $legacy_variant . '/' . basename( $legacy_file ) ] = \IconLibrary\Build\CollectionBuild::normalize_svg( file_get_contents( $legacy_file ), true ) . "\n";
+					}
+				}
+			}
+			$pack = json_decode( $zip->getFromName( 'aculect-icon-library/assets/icons/' . $family . '/artwork.json' ), true );
+			$this->assertIsArray( $pack );
+			$this->assertCount( \IconLibrary\ArtworkPack::BUCKETS + 2, $pack );
+			$this->assertCount( 3, $pack[0] );
+			$this->assertSame( \IconLibrary\ArtworkPack::VERSION, $pack[0][0] );
+			$mapped = array();
+			foreach ( array_slice( $pack, 1, \IconLibrary\ArtworkPack::BUCKETS ) as $bucket_number => $bucket ) {
+				foreach ( $bucket as $path => $offset ) {
+					$this->assertArrayNotHasKey( $path, $mapped );
+					$this->assertSame( $bucket_number, \IconLibrary\ArtworkPack::bucket( $path ) );
+					$mapped[ $path ] = $offset;
+				}
+			}
+			ksort( $records );
+			ksort( $mapped );
+			$this->assertSame( array_keys( $records ), array_keys( $mapped ) );
+			$this->assertCount(
+				count(
+					array_unique(
+						array_map(
+							static function ( $content ) {
+								return hash( 'sha256', $content );
+							},
+							$records
+						)
+					)
+				),
+				end( $pack )
+			);
+			$references = array();
+			foreach ( $records as $path => $content ) {
+				$this->assertSame( $content, $loader->get_svg_content( $family, $path ), $family . '/' . $path );
+				$digest = hash( 'sha256', $content );
+				if ( isset( $references[ $digest ] ) ) {
+					$this->assertSame( $references[ $digest ], $mapped[ $path ] );
+				}
+				$references[ $digest ] = $mapped[ $path ];
 			}
 		}
 		sort( $families );
@@ -93,15 +145,7 @@ class LeanPackageTest extends TestCase {
 				}
 			)
 		);
-		sort( $expected_icons );
-		sort( $actual_icons );
-		$this->assertSame( $expected_icons, $actual_icons );
-		foreach ( $expected_icons as $icon_path ) {
-			$this->assertContains( $icon_path, $names );
-		}
-		$this->assertContains( 'aculect-icon-library/assets/icons/heroicons/16-solid/academic-cap.svg', $names );
-		$this->assertContains( 'aculect-icon-library/assets/icons/heroicons/20-solid/academic-cap.svg', $names );
-		$this->assertContains( 'aculect-icon-library/assets/icons/heroicons/24-solid/academic-cap.svg', $names );
+		$this->assertSame( array(), $actual_icons );
 		$this->assertContains( 'aculect-icon-library/src/InstalledLibraryRepository.php', $names );
 		$this->assertContains( 'aculect-icon-library/src/LibraryJobStore.php', $names );
 		$this->assertContains( 'aculect-icon-library/src/CoreIconMetadataReader.php', $names );

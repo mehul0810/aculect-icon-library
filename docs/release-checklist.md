@@ -12,10 +12,11 @@
   `ZipArchive::setMtimeName()`, and confirm identical SHA-256 hashes.
 - Confirm the package is one `bundled` profile and that `--bridge` fails with
   usage error rather than creating another artifact.
-- Inspect the ZIP: it must include the ten bundled families, each manifest-
-  referenced SVG, every applicable license and exclusion file, generated picker
-  and saved-name indexes, and Heroicons legacy aliases. Verify the current
-  manifest-derived SVG count rather than relying on a stale hard-coded count.
+- Inspect the ZIP: it must include ten bundled families, each with one local
+  `artwork.json` and no loose library SVGs. Read every manifest path and
+  legacy Heroicons alias through the production loader. Compare with the
+  validated source bytes (normalized for legacy artwork). Verify the derived
+  count, licenses, exclusions and generated picker and saved-name indexes.
 - Confirm deterministic `data/package-profile.json` metadata identifies the
   `bundled` profile.
 - Confirm runtime migration/install/discovery/transport code, `assets/library-installer.js`,
@@ -24,7 +25,9 @@
   are present only for the read-only saved-runtime provider closure and that
   packaged wiring cannot reach write/install methods.
 - Run Plugin Check against the extracted production ZIP.
-- Confirm the ZIP is below 10,000,000 bytes and contains all package assets.
+- Confirm the packed ZIP stays under its 4,000,000-byte regression budget
+  and retains all package assets. The independent distribution ceiling remains
+  10,000,000 bytes.
 
 ## WordPress.org Package
 
