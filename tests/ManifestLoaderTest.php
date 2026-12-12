@@ -74,6 +74,38 @@ class ManifestLoaderTest extends TestCase {
 		);
 	}
 
+	/** Releasing the last scan must not hide a corrupt pack or evict shared entries. */
+	public function test_packed_scan_releases_local_data_only() {
+		$source                 = $this->fixture_manifest();
+		list( $json, $compact ) = BundledIndexBuilder::build( $source, $this->fixture_artwork() );
+		$root                   = $this->directory . '/test/';
+		file_put_contents( $root . 'manifest.json', json_encode( $compact ) );
+		file_put_contents( $root . 'catalog-index.json', $json );
+		$loader = new ManifestLoader( $this->directory );
+		$this->assertSame( $source, $loader->get_manifest( 'test' ) );
+		$loader->release_scan_data( 'test' );
+		$this->assertSame( array(), $GLOBALS['icon_library_test_cache'] );
+		file_put_contents( $root . 'catalog-index.json', str_replace( '"test"', '"other"', $json ) );
+		$this->assertNull( $loader->get_manifest( 'test' ) );
+		$loader->release_scan_data( 'test' );
+		file_put_contents( $root . 'catalog-index.json', $json );
+		$GLOBALS['icon_library_test_external_cache'] = true;
+		try {
+			$this->assertSame( $source, $loader->get_manifest( 'test' ) );
+			$loader->release_scan_data( 'test' );
+			$this->assertCount( 1, $GLOBALS['icon_library_test_cache'] );
+			$warm = new ManifestLoader( $this->directory );
+			$this->assertSame( $source, $warm->get_manifest( 'test' ) );
+			$warm->release_scan_data( 'test' );
+			$this->assertCount( 1, $GLOBALS['icon_library_test_cache'] );
+			$GLOBALS['icon_library_test_cache'] = array();
+			file_put_contents( $root . 'catalog-index.json', '{}' );
+			$this->assertNull( $warm->get_manifest( 'test' ) );
+		} finally {
+			unset( $GLOBALS['icon_library_test_external_cache'] );
+		}
+	}
+
 	/** Extensions see the complete source schema, not the packed columns. */
 	public function test_packed_manifest_filters_receive_exact_unfiltered_data() {
 		$source                 = $this->fixture_manifest();
@@ -91,6 +123,8 @@ class ManifestLoaderTest extends TestCase {
 			$loader = new ManifestLoader( $this->directory );
 			$this->assertNull( $loader->get_picker_rows( 'test' ) );
 			$this->assertNull( $loader->get_saved_icon( 'test', 'test/0-solid' ) );
+			$this->assertSame( 'Filtered', $loader->get_manifest( 'test' )['icons'][0]['label'] );
+			$loader->release_scan_data( 'test' );
 			$this->assertSame( 'Filtered', $loader->get_manifest( 'test' )['icons'][0]['label'] );
 		} finally {
 			unset( $GLOBALS['icon_library_test_filters']['icon_library_icon_manifest'] );

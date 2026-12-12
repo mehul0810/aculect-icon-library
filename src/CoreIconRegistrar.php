@@ -124,8 +124,8 @@ class CoreIconRegistrar {
 		$owned = $this->owned_icons[ $name ] ?? null;
 		if ( ! is_array( $owned ) || ! is_array( $icon ) ) {
 			return false; }
-		foreach ( $owned as $key => $value ) {
-			if ( ( $icon[ $key ] ?? null ) !== $value ) {
+		foreach ( array( 'label', 'content', 'file_path' ) as $key ) {
+			if ( array_key_exists( $key, $owned ) && ( $icon[ $key ] ?? null ) !== $owned[ $key ] ) {
 				return false; }
 		}
 		return true;
@@ -211,51 +211,70 @@ class CoreIconRegistrar {
 			return;
 		}
 
-		foreach ( $this->collection_registry->get_enabled_collection_slugs() as $collection_slug ) {
+		$enabled = $this->collection_registry->get_enabled_collection_slugs();
+		$bulk    = ! $metadata_only && ! $requested_namespace && count( $enabled ) > 1;
+		foreach ( $enabled as $collection_slug ) {
 			if ( ! is_string( $collection_slug ) || '' === $collection_slug ) {
 				continue;
 			}
 			if ( $requested_namespace && $requested_namespace !== $collection_slug && 0 !== strpos( $requested_namespace, $collection_slug . '-' ) ) {
 				continue;
 			}
-			$metadata         = $metadata_only && ! has_filter( 'icon_library_icon_manifest' ) ? $this->collection_registry->get_bundled_metadata( $collection_slug ) : null;
-			$manifest         = $metadata ?? $this->collection_registry->get_manifest( $collection_slug );
-			$enabled_variants = $this->collection_registry->get_enabled_variants( $collection_slug );
-			if ( ! is_array( $enabled_variants ) ) {
-				$enabled_variants = array();
+			$this->register_matching_family( $collection_slug, $requested_namespace, $metadata_only, $search );
+			if ( $bulk ) {
+				// Core retains its sanitized artwork through response serialization.
+				$this->stroked_content_cache = array();
+				$this->collection_registry->release_scan_data( $collection_slug );
 			}
+		}
+	}
 
-			if ( ! $this->manifest_has_enabled_icons( $manifest, $enabled_variants, null !== $metadata ) ) {
+	/**
+	 * Keep the hydrated manifest local to one family, including early returns.
+	 *
+	 * @param string $collection_slug     Enabled family.
+	 * @param string $requested_namespace Optional Core namespace restriction.
+	 * @param bool   $metadata_only       Whether to skip icon registration.
+	 * @param string $search              Sanitized Core REST search.
+	 */
+	private function register_matching_family( $collection_slug, $requested_namespace, $metadata_only, $search ) {
+		$metadata         = $metadata_only && ! has_filter( 'icon_library_icon_manifest' ) ? $this->collection_registry->get_bundled_metadata( $collection_slug ) : null;
+		$manifest         = $metadata ?? $this->collection_registry->get_manifest( $collection_slug );
+		$enabled_variants = $this->collection_registry->get_enabled_variants( $collection_slug );
+		if ( ! is_array( $enabled_variants ) ) {
+			$enabled_variants = array();
+		}
+
+		if ( ! $this->manifest_has_enabled_icons( $manifest, $enabled_variants, null !== $metadata ) ) {
+			return;
+		}
+
+		if ( ! $this->register_collection( $collection_slug, $manifest ) ) {
+			return;
+		}
+		$this->set_core_incompatible_variants( $collection_slug, $manifest );
+
+		$styles = $this->register_style_collections( $collection_slug, $manifest, $enabled_variants );
+		if ( $metadata_only ) {
+			return;
+		}
+
+		foreach ( $manifest['icons'] as $icon ) {
+			if ( ! is_array( $icon ) ) {
 				continue;
 			}
-
-			if ( ! $this->register_collection( $collection_slug, $manifest ) ) {
+			if ( ! empty( $icon['archived'] ) ) {
 				continue;
 			}
-			$this->set_core_incompatible_variants( $collection_slug, $manifest );
-
-			$styles = $this->register_style_collections( $collection_slug, $manifest, $enabled_variants );
-			if ( $metadata_only ) {
+			$variant = isset( $icon['variant'] ) && is_string( $icon['variant'] ) ? sanitize_key( $icon['variant'] ) : '';
+			if ( $variant && ! in_array( $variant, $enabled_variants, true ) ) {
 				continue;
 			}
-
-			foreach ( $manifest['icons'] as $icon ) {
-				if ( ! is_array( $icon ) ) {
-					continue;
-				}
-				if ( ! empty( $icon['archived'] ) ) {
-					continue;
-				}
-				$variant = isset( $icon['variant'] ) && is_string( $icon['variant'] ) ? sanitize_key( $icon['variant'] ) : '';
-				if ( $variant && ! in_array( $variant, $enabled_variants, true ) ) {
-					continue;
-				}
-				if ( $requested_namespace && $requested_namespace !== $collection_slug && ( $styles[ $variant ] ?? '' ) !== $requested_namespace ) {
-					continue;
-				}
-				$style = $variant ? ( $styles[ $variant ] ?? '' ) : '';
-				$this->register_icon( $collection_slug, $icon, $style, $search );
+			if ( $requested_namespace && $requested_namespace !== $collection_slug && ( $styles[ $variant ] ?? '' ) !== $requested_namespace ) {
+				continue;
 			}
+			$style = $variant ? ( $styles[ $variant ] ?? '' ) : '';
+			$this->register_icon( $collection_slug, $icon, $style, $search );
 		}
 	}
 
@@ -1159,8 +1178,13 @@ class CoreIconRegistrar {
 			// Core sanitizes inline artwork on registration. Track that exact value
 			// for ownership checks on blog switches, without hydrating file paths.
 			if ( isset( $icon_args['content'], $registry ) && method_exists( $registry, 'get_registered_icon' ) ) {
-				$registered           = $registry->get_registered_icon( $core_icon_name );
-				$icon_args['content'] = $registered['content'] ?? $icon_args['content'];
+				$registered = $registry->get_registered_icon( $core_icon_name );
+				// Share Core's array by value (copy-on-write) where possible.
+				if ( isset( $registered['content'], $registered['label'] ) && $registered['label'] === $icon_args['label'] && ! array_key_exists( 'file_path', $registered ) ) {
+					$icon_args = $registered;
+				} else {
+					$icon_args['content'] = $registered['content'] ?? $icon_args['content'];
+				}
 			}
 			$this->owned_icons[ $core_icon_name ] = $icon_args;
 		}

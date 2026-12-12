@@ -267,6 +267,10 @@ function wp_has_ability( $name ) {
 	return isset( $GLOBALS['icon_library_test_abilities'][ $name ] );
 }
 
+function wp_using_ext_object_cache() {
+	return ! empty( $GLOBALS['icon_library_test_external_cache'] );
+}
+
 function wp_cache_get( $key, $group = '' ) {
 	$cache_key = $group . ':' . $key;
 	return array_key_exists( $cache_key, $GLOBALS['icon_library_test_cache'] ) ? $GLOBALS['icon_library_test_cache'][ $cache_key ] : false;

@@ -94,6 +94,10 @@ class CoreDiscoveryFilter {
 					}
 				}
 			}
+			if ( count( $candidate_slugs ) > 1 ) {
+				$this->collection_registry->release_scan_data( $slug );
+				unset( $manifest );
+			}
 		}
 		foreach ( $style_collections as $style_slug => $library_slug ) {
 			$variant          = substr( $style_slug, strlen( $library_slug ) + 1 );

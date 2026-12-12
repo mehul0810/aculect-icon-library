@@ -1081,6 +1081,17 @@ class CollectionRegistry {
 		unset( $this->provider_manifests[ $slug ], $this->name_indexes[ $slug ] );
 	}
 
+	/**
+	 * Finish a bundled family scan without invalidating custom providers.
+	 *
+	 * @param string $slug Scanned family.
+	 */
+	public function release_scan_data( $slug ) {
+		if ( $this->manifest_loader instanceof ManifestLoader ) {
+			$this->manifest_loader->release_scan_data( $slug );
+		}
+	}
+
 	/** Clears request-local derived data after a state mutation. */
 	public function clear_request_caches() {
 		$this->collection_summaries = array();

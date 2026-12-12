@@ -65,6 +65,49 @@ class ManifestLoader {
 	private $bundled_indexes = array();
 
 	/**
+	 * Drop only the working data for a completed bundled discovery scan.
+	 * A filtered manifest must keep its request-specific result. Never evict
+	 * another request's copy from a persistent object cache.
+	 *
+	 * @param string $slug Scanned family.
+	 */
+	public function release_scan_data( $slug ) {
+		if ( ! isset( $this->manifests[ $slug ] ) && ! isset( $this->bundled_indexes[ $slug ] ) ) {
+			return;
+		}
+		// A warm object cache may have supplied the manifest without an index read.
+		if ( has_filter( 'icon_library_icon_manifest' ) || ! $this->has_pack( $slug ) ) {
+			return;
+		}
+		unset( $this->manifests[ $slug ], $this->bundled_indexes[ $slug ], $this->packs[ $slug ] );
+		if ( ! wp_using_ext_object_cache() ) {
+			wp_cache_delete( $this->manifest_cache_key( $slug ), 'icon_library' );
+		}
+	}
+
+	/**
+	 * Separate deterministic package timestamps across plugin upgrades.
+	 *
+	 * @param string $slug Validated family.
+	 * @return string
+	 */
+	private function manifest_cache_key( $slug ) {
+		return 'manifest_' . md5( $this->base_dir ) . '_' . $slug . '_' . ( defined( 'ICON_LIBRARY_VERSION' ) ? ICON_LIBRARY_VERSION : 'dev' );
+	}
+
+	/**
+	 * Even partial packages must not pick up obsolete loose indexes.
+	 *
+	 * @param string $slug Validated slug.
+	 * @return bool
+	 */
+	private function has_pack( $slug ) {
+		$directory = $this->base_dir . $slug;
+		$path      = $directory . '/catalog-index.json';
+		return file_exists( $path ) || is_link( $path ) || file_exists( $directory . '/artwork.json' ) || is_link( $directory . '/artwork.json' );
+	}
+
+	/**
 	 * Source checkouts still use the separate generated indexes.
 	 *
 	 * @param string $slug Validated slug.
@@ -74,10 +117,8 @@ class ManifestLoader {
 		if ( ! array_key_exists( $slug, $this->bundled_indexes ) ) {
 			$directory = $this->base_dir . $slug;
 			$path      = $directory . '/catalog-index.json';
-			// A partial package must not pick up obsolete loose indexes.
-			$packed = file_exists( $path ) || is_link( $path ) || file_exists( $directory . '/artwork.json' ) || is_link( $directory . '/artwork.json' );
-			$index  = null;
-			if ( $packed ) {
+			$index     = null;
+			if ( $this->has_pack( $slug ) ) {
 				$available = ! is_link( $directory ) && ! is_link( $path ) && is_file( $path ) && is_readable( $path );
 				$index     = new BundledIconIndex( $slug, $available ? (string) file_get_contents( $path ) : '' );
 			}
@@ -316,9 +357,7 @@ class ManifestLoader {
 			return null;
 		}
 
-		// Include the package version so deterministic build timestamps cannot
-		// preserve an older manifest in a persistent object cache after upgrade.
-		$cache_key = 'manifest_' . md5( $this->base_dir ) . '_' . $slug . '_' . ( defined( 'ICON_LIBRARY_VERSION' ) ? ICON_LIBRARY_VERSION : 'dev' );
+		$cache_key = $this->manifest_cache_key( $slug );
 		$modified  = (int) filemtime( $path );
 		$cached    = wp_cache_get( $cache_key, 'icon_library' );
 		$manifest  = is_array( $cached ) && isset( $cached['modified'], $cached['manifest'] ) && $modified === $cached['modified'] ? $cached['manifest'] : false;
