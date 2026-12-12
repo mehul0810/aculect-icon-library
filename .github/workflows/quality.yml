@@ -79,7 +79,7 @@ jobs:
           if-no-files-found: error
 
   wordpress-72:
-    name: WordPress 7.2 RC3 / PHP 8.6
+    name: WordPress 7.2 / PHP 8.6
     runs-on: ubuntu-latest
     services:
       mysql:
@@ -102,12 +102,12 @@ jobs:
           extensions: dom, libxml, mysqli, zip
           coverage: none
       - run: composer install --no-interaction --prefer-dist
-      - name: Install pinned WordPress release candidate
+      - name: Install pinned WordPress 7.2
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --location https://wordpress.org/wordpress-7.2-RC3.zip -o /tmp/wordpress-72.zip
-          echo "59262c84d871e2cfbad5efd637a09ee5fdf8731e9764324f5df70d26a607fb40  /tmp/wordpress-72.zip" | sha256sum -c -
+          curl --fail --silent --show-error --location https://wordpress.org/wordpress-7.2.zip -o /tmp/wordpress-72.zip
+          echo "1c2cc8b25bf47aedc0bf5efcdd3188280cadab326ef40f2f90f84940517889a7  /tmp/wordpress-72.zip" | sha256sum -c -
           unzip -q /tmp/wordpress-72.zip -d /tmp
           echo "WP_CORE_DIR=/tmp/wordpress" >> "$GITHUB_ENV"
       - run: composer check
