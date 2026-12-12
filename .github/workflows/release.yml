@@ -52,6 +52,9 @@ jobs:
             package-lock.json
             .github/plugin-check/package-lock.json
 
+      - name: Validate Composer manifest and lockfile
+        run: composer validate --strict --no-interaction
+
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
